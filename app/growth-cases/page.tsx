@@ -7,6 +7,8 @@ import { GROWTH_CASES, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, type GrowthCase
 const CARD = 'bg-white border border-[#f2ebdd] rounded-[6px] shadow-[0_4px_16px_rgba(30,41,59,.06)]'
 const man = (v: number) => (v >= 100_000_000 ? `${(v / 100_000_000).toFixed(2)}억` : `${Math.round(v / 10_000).toLocaleString('ko-KR')}만`)
 const pct = (v: number | null) => (v === null ? '–' : `${v > 0 ? '+' : ''}${v.toFixed(0)}%`)
+/** 12,345 → 1.2만, 2,445,041 → 245만 */
+const short = (v: number) => (v >= 10_000 ? `${(v / 10_000).toFixed(v >= 1_000_000 ? 0 : 1).replace(/\.0$/, '')}만` : v.toLocaleString('ko-KR'))
 const mLabel = (m: string) => `${Number(m.slice(5))}월`
 const PF: Record<string, string> = { instagram: 'IG', xiaohongshu: '샤오홍슈', tiktok: '틱톡' }
 
@@ -98,8 +100,8 @@ function Inner() {
 /** 브랜드별: 월 콘텐츠 게시 수(막대) + 월 매출(꺾은선) 한 그래프 */
 function PostsVsSales({ c }: { c: GrowthCase }) {
   const W = 300
-  const H = 170
-  const pad = { l: 8, r: 8, t: 22, b: 26 }
+  const H = 200
+  const pad = { l: 8, r: 8, t: 22, b: 56 }
   const maxP = Math.max(1, ...MONTHS.map(m => c.posts[m]))
   const maxS = Math.max(...MONTHS.map(m => c.sales[m]))
   const cw = (W - pad.l - pad.r) / MONTHS.length
@@ -117,7 +119,14 @@ function PostsVsSales({ c }: { c: GrowthCase }) {
           ) : (
             <text x={cx(i)} y={H - pad.b - ph(c.posts[m]) - 4} textAnchor="middle" fontSize="10" fill="#92400e" fontWeight="700">{c.posts[m]}건</text>
           )}
-          <text x={cx(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="#64748b">{mLabel(m)}</text>
+          <text x={cx(i)} y={H - pad.b + 15} textAnchor="middle" fontSize="11" fill="#64748b">{mLabel(m)}</text>
+          {c.eng[m] ? (
+            <g>
+              <title>{`${mLabel(m)} · 조회 ${c.eng[m]!.v.toLocaleString('ko-KR')} · 좋아요 ${c.eng[m]!.l.toLocaleString('ko-KR')} · 저장 ${c.eng[m]!.s.toLocaleString('ko-KR')} · 공유 ${c.eng[m]!.sh.toLocaleString('ko-KR')} · 댓글 ${c.eng[m]!.c.toLocaleString('ko-KR')}`}</title>
+              <text x={cx(i)} y={H - pad.b + 30} textAnchor="middle" fontSize="9.5" fill="#475569">조회 {short(c.eng[m]!.v)}</text>
+              <text x={cx(i)} y={H - pad.b + 43} textAnchor="middle" fontSize="9.5" fill="#b45309">인게이지 {short(c.eng[m]!.l + c.eng[m]!.s + c.eng[m]!.sh + c.eng[m]!.c)}</text>
+            </g>
+          ) : null}
         </g>
       ))}
       <polyline points={MONTHS.map((m, i) => `${cx(i)},${sy(c.sales[m])}`).join(' ')} fill="none" stroke="#3557d6" strokeWidth="2.5" />
@@ -140,6 +149,7 @@ function PostsVsSalesSection() {
         <span className="flex gap-3 text-[11px] text-[#64748b]">
           <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#fbbf24]" />우리 콘텐츠 게시 수</span>
           <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[#3557d6]" />OWM 월 매출</span>
+          <span className="text-[#b45309]">인게이지 = 좋아요+저장+공유+댓글 (숫자에 마우스를 올리면 내역)</span>
         </span>
       </div>
       <p className="mt-1 text-[12px] text-[#64748b]">노란 막대가 높은 달(콘텐츠 집중) 다음 달에 파란 매출 선이 올라가는지 보세요.</p>
