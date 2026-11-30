@@ -102,7 +102,9 @@ function PostsVsSales({ c }: { c: GrowthCase }) {
   const W = 300
   const H = 200
   const pad = { l: 8, r: 8, t: 22, b: 56 }
-  const maxP = Math.max(1, ...MONTHS.map(m => c.posts[m]))
+  // 막대 = 그 달 콘텐츠 조회수
+  const vOf = (m: Month) => c.eng[m]?.v ?? 0
+  const maxP = Math.max(1, ...MONTHS.map(vOf))
   const maxS = Math.max(...MONTHS.map(m => c.sales[m]))
   const cw = (W - pad.l - pad.r) / MONTHS.length
   const cx = (i: number) => pad.l + cw * i + cw / 2
@@ -112,18 +114,18 @@ function PostsVsSales({ c }: { c: GrowthCase }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${c.brand} 콘텐츠 게시 수와 매출`}>
       {MONTHS.map((m, i) => (
         <g key={m}>
-          <rect x={cx(i) - 16} y={H - pad.b - ph(c.posts[m])} width="32" height={Math.max(1, ph(c.posts[m]))} rx="3" fill="#fbbf24" fillOpacity="0.75" />
+          <rect x={cx(i) - 16} y={H - pad.b - ph(vOf(m))} width="32" height={Math.max(1, ph(vOf(m)))} rx="3" fill="#fbbf24" fillOpacity="0.75" />
           {/* 막대 안쪽 아래에 건수 — 매출 선 라벨과 안 겹치게. 막대가 낮으면 위에 */}
-          {ph(c.posts[m]) > 18 ? (
-            <text x={cx(i)} y={H - pad.b - 6} textAnchor="middle" fontSize="10" fill="#78350f" fontWeight="700">{c.posts[m]}건</text>
+          {ph(vOf(m)) > 18 ? (
+            <text x={cx(i)} y={H - pad.b - 6} textAnchor="middle" fontSize="10" fill="#78350f" fontWeight="700">▶{short(vOf(m))}</text>
           ) : (
-            <text x={cx(i)} y={H - pad.b - ph(c.posts[m]) - 4} textAnchor="middle" fontSize="10" fill="#92400e" fontWeight="700">{c.posts[m]}건</text>
+            <text x={cx(i)} y={H - pad.b - ph(vOf(m)) - 4} textAnchor="middle" fontSize="10" fill="#92400e" fontWeight="700">{vOf(m) ? `▶${short(vOf(m))}` : '–'}</text>
           )}
           <text x={cx(i)} y={H - pad.b + 15} textAnchor="middle" fontSize="11" fill="#64748b">{mLabel(m)}</text>
           {c.eng[m] ? (
             <g>
               <title>{`${mLabel(m)} · 조회 ${c.eng[m]!.v.toLocaleString('ko-KR')} · 좋아요 ${c.eng[m]!.l.toLocaleString('ko-KR')} · 저장 ${c.eng[m]!.s.toLocaleString('ko-KR')} · 공유 ${c.eng[m]!.sh.toLocaleString('ko-KR')} · 댓글 ${c.eng[m]!.c.toLocaleString('ko-KR')}`}</title>
-              <text x={cx(i)} y={H - pad.b + 30} textAnchor="middle" fontSize="10.5" fill="#475569">▶ {short(c.eng[m]!.v)}</text>
+              <text x={cx(i)} y={H - pad.b + 30} textAnchor="middle" fontSize="10.5" fill="#475569">{c.posts[m]}건</text>
               <text x={cx(i)} y={H - pad.b + 43} textAnchor="middle" fontSize="10.5" fill="#b45309">♥ {short(c.eng[m]!.l + c.eng[m]!.s + c.eng[m]!.sh + c.eng[m]!.c)}</text>
             </g>
           ) : null}
@@ -147,12 +149,12 @@ function PostsVsSalesSection() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-[15px] font-bold">콘텐츠 게시 수 vs 매출</h2>
         <span className="flex gap-3 text-[11px] text-[#64748b]">
-          <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#fbbf24]" />우리 콘텐츠 게시 수</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#fbbf24]" />우리 콘텐츠 조회수</span>
           <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[#3557d6]" />OWM 월 매출</span>
-          <span className="text-[#b45309]">▶ 조회수 · ♥ 인게이지(좋아요+저장+공유+댓글) — 숫자에 마우스를 올리면 내역</span>
+          <span className="text-[#b45309]">건 = 게시 수 · ♥ 인게이지(좋아요+저장+공유+댓글) — 숫자에 마우스를 올리면 내역</span>
         </span>
       </div>
-      <p className="mt-1 text-[12px] text-[#64748b]">노란 막대가 높은 달(콘텐츠 집중) 다음 달에 파란 매출 선이 올라가는지 보세요.</p>
+      <p className="mt-1 text-[12px] text-[#64748b]">노란 막대(그 달 콘텐츠 조회수)가 높은 달 다음 달에 파란 매출 선이 올라가는지 보세요. 아래 숫자는 게시 건수와 인게이지.</p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         {GROWTH_CASES.map(c => {
           return (
