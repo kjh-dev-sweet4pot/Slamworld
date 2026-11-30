@@ -156,3 +156,53 @@ export const growth = (s: Record<Month, number>, m: Month) => {
   if (i <= 0 || !s[MONTHS[i - 1]]) return null
   return (s[m] / s[MONTHS[i - 1]] - 1) * 100
 }
+
+/**
+ * 콘텐츠 → 다음 달 매출 상관 (브랜드·월 단위).
+ * x = 그 달 BrandSlam 콘텐츠 조회수 합(발행완료, 게시일 기준, 링크 중복 제거)
+ * y = 다음 달 브랜드 성장률 − 같은 달 OWM 전체 성장률 (%p, 지점 개점 효과 제거)
+ * 대상: OWM 월 매출 1,000만 원 이상 회원사. 옵티팜 8→9월(입점 달)은 제외.
+ */
+export interface LagPoint {
+  brand: string
+  period: string
+  views: number
+  excess: number
+}
+export const LAG_POINTS: LagPoint[] = [
+  { brand: 'RXme', period: '8→9월', views: 0, excess: -23 },
+  { brand: 'RXme', period: '9→10월', views: 2_445_041, excess: 14 },
+  { brand: 'RXme', period: '10→11월', views: 3_113_486, excess: -5 },
+  { brand: '토코보', period: '8→9월', views: 0, excess: -3 },
+  { brand: '토코보', period: '9→10월', views: 375_560, excess: 27 },
+  { brand: '토코보', period: '10→11월', views: 9_711, excess: 1 },
+  { brand: '트러블레스', period: '8→9월', views: 0, excess: -18 },
+  { brand: '트러블레스', period: '9→10월', views: 0, excess: 6 },
+  { brand: '트러블레스', period: '10→11월', views: 726_105, excess: -6 },
+  { brand: '옵티팜', period: '9→10월', views: 2_742_401, excess: 26 },
+  { brand: '옵티팜', period: '10→11월', views: 534_241, excess: -21 },
+  { brand: '닥터리엔장', period: '8→9월', views: 1_729_892, excess: -21 },
+  { brand: '닥터리엔장', period: '9→10월', views: 2_667_562, excess: -27 },
+  { brand: '닥터리엔장', period: '10→11월', views: 503_789, excess: -12 },
+  { brand: '리포데이', period: '8→9월', views: 0, excess: -23 },
+  { brand: '리포데이', period: '9→10월', views: 0, excess: -13 },
+  { brand: '리포데이', period: '10→11월', views: 717_584, excess: -11 },
+  { brand: '헤브블루', period: '8→9월', views: 0, excess: -19 },
+  { brand: '헤브블루', period: '9→10월', views: 0, excess: -31 },
+  { brand: '헤브블루', period: '10→11월', views: 711_688, excess: -3 },
+]
+
+export function pearson(pts: { views: number; excess: number }[]) {
+  const n = pts.length
+  const mx = pts.reduce((a, p) => a + p.views, 0) / n
+  const my = pts.reduce((a, p) => a + p.excess, 0) / n
+  let sxy = 0
+  let sxx = 0
+  let syy = 0
+  for (const p of pts) {
+    sxy += (p.views - mx) * (p.excess - my)
+    sxx += (p.views - mx) ** 2
+    syy += (p.excess - my) ** 2
+  }
+  return sxy / Math.sqrt(sxx * syy)
+}

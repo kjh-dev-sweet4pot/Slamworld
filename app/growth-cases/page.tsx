@@ -2,7 +2,7 @@
 
 import LoginGate from '@/components/LoginGate'
 import { useAccess } from '@/lib/access-context'
-import { GROWTH_CASES, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, type GrowthCase, type Month } from '@/lib/growth-cases'
+import { GROWTH_CASES, LAG_POINTS, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, pearson, type GrowthCase, type Month } from '@/lib/growth-cases'
 
 const CARD = 'bg-white border border-[#f2ebdd] rounded-[6px] shadow-[0_4px_16px_rgba(30,41,59,.06)]'
 const man = (v: number) => (v >= 100_000_000 ? `${(v / 100_000_000).toFixed(2)}억` : `${Math.round(v / 10_000).toLocaleString('ko-KR')}만`)
@@ -46,6 +46,8 @@ function Inner() {
         </div>
       </section>
 
+      <CorrelationSection />
+
       {GROWTH_CASES.map(c => (
         <CaseCard key={c.key} c={c} />
       ))}
@@ -85,6 +87,85 @@ function Inner() {
         제외: 닥터리엔장·리포데이(노출 많았으나 매출 감소/정체), 나인위시스·가쉬·텐더가든(매장 매출 규모가 작음). 숫자 수정은 lib/growth-cases.ts.
       </p>
     </main>
+  )
+}
+
+const BRAND_COLOR: Record<string, string> = {
+  RXme: '#3557d6',
+  토코보: '#0e9f6e',
+  트러블레스: '#7c3aed',
+  옵티팜: '#ea580c',
+  닥터리엔장: '#dc2626',
+  리포데이: '#64748b',
+  헤브블루: '#0891b2',
+}
+
+/** 콘텐츠 조회수(그 달) ↔ 다음 달 초과 성장률 산점도 */
+function CorrelationSection() {
+  const W = 560
+  const H = 300
+  const pad = { l: 44, r: 16, t: 16, b: 36 }
+  const maxX = 3_200_000
+  const minY = -35
+  const maxY = 30
+  const x = (v: number) => pad.l + (v / maxX) * (W - pad.l - pad.r)
+  const y = (v: number) => pad.t + ((maxY - v) / (maxY - minY)) * (H - pad.t - pad.b)
+  const rAll = pearson(LAG_POINTS)
+  const rEx = pearson(LAG_POINTS.filter(p => p.brand !== '닥터리엔장'))
+  const brands = [...new Set(LAG_POINTS.map(p => p.brand))]
+  return (
+    <section className={`${CARD} p-5`}>
+      <h2 className="text-[15px] font-bold">콘텐츠 ↔ 매출 상관관계</h2>
+      <p className="mt-1 text-[12px] leading-relaxed text-[#64748b]">
+        점 하나 = 회원사 한 곳의 한 달. 가로 = 그 달 우리 콘텐츠 조회수 합, 세로 = <b>다음 달</b> 매출 성장률에서 같은 달 OWM 전체 성장률을 뺀 값(%p).
+        0 위면 시장보다 빨리 성장.
+      </p>
+      <div className="mt-3 grid gap-4 md:grid-cols-[1fr_220px]">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="콘텐츠 조회수와 다음 달 초과 성장률 산점도">
+          {[-30, -20, -10, 0, 10, 20, 30].map(v => (
+            <g key={v}>
+              <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke={v === 0 ? '#64748b' : '#e2e8f0'} strokeDasharray={v === 0 ? '4 3' : undefined} />
+              <text x={pad.l - 6} y={y(v) + 4} textAnchor="end" fontSize="10" fill="#94a3b8">{v > 0 ? `+${v}` : v}</text>
+            </g>
+          ))}
+          {[0, 1_000_000, 2_000_000, 3_000_000].map(v => (
+            <text key={v} x={x(v)} y={H - pad.b + 16} textAnchor="middle" fontSize="10" fill="#94a3b8">{v / 10_000}만</text>
+          ))}
+          <text x={(W + pad.l) / 2} y={H - 4} textAnchor="middle" fontSize="11" fill="#64748b">그 달 콘텐츠 조회수</text>
+          {LAG_POINTS.map(p => (
+            <g key={p.brand + p.period}>
+              <circle cx={x(p.views)} cy={y(p.excess)} r="6" fill={BRAND_COLOR[p.brand]} fillOpacity="0.85">
+                <title>{`${p.brand} ${p.period} · 조회 ${p.views.toLocaleString('ko-KR')} · 다음 달 ${p.excess > 0 ? '+' : ''}${p.excess}%p`}</title>
+              </circle>
+              {Math.abs(p.excess) >= 20 || p.views > 1_000_000 ? (
+                <text x={x(p.views) + 8} y={y(p.excess) + 4} fontSize="10" fill="#334155">{`${p.brand} ${p.period}`}</text>
+              ) : null}
+            </g>
+          ))}
+        </svg>
+        <div className="space-y-3 text-[13px]">
+          <div className="rounded-[6px] bg-[#f8fafc] p-3">
+            <p className="text-[12px] text-[#64748b]">상관계수 r (7개사 · 20개 점)</p>
+            <p className="text-[22px] font-extrabold">{rAll.toFixed(2)}</p>
+            <p className="text-[12px] text-[#64748b]">닥터리엔장 제외 시 <b className="text-[#1e293b]">{rEx.toFixed(2)}</b></p>
+          </div>
+          <ul className="space-y-1">
+            {brands.map(b => (
+              <li key={b} className="flex items-center gap-2">
+                <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: BRAND_COLOR[b] }} />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <ul className="mt-3 list-disc space-y-1 pl-4 text-[13px] leading-relaxed">
+        <li>콘텐츠 조회가 많았던 다음 달, RXme(+14%p)·토코보(+27%p)·옵티팜(+26%p)은 시장보다 크게 성장.</li>
+        <li>콘텐츠가 거의 없던 달 다음엔 대부분 시장보다 느림(리포데이·헤브블루 −13~−31%p).</li>
+        <li>예외: 닥터리엔장은 조회 170~270만에도 다음 달 −21~−27%p — 경쟁 브랜드(피더린 +97~126%) 급성장 영향으로 보임.</li>
+        <li>점이 20개뿐이고 월 단위라 약~중간 정도의 양(+)의 관계(r {rAll.toFixed(2)}, 닥터리엔장 제외 {rEx.toFixed(2)})로만 말할 수 있음 — 인과 증명은 아님.</li>
+      </ul>
+    </section>
   )
 }
 
