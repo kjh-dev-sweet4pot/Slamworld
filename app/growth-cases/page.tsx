@@ -106,7 +106,12 @@ function PostsVsSales({ c }: { c: GrowthCase }) {
       {MONTHS.map((m, i) => (
         <g key={m}>
           <rect x={cx(i) - 16} y={H - pad.b - ph(c.posts[m])} width="32" height={Math.max(1, ph(c.posts[m]))} rx="3" fill="#fbbf24" fillOpacity="0.75" />
-          <text x={cx(i)} y={H - pad.b - ph(c.posts[m]) - 4} textAnchor="middle" fontSize="10" fill="#92400e" fontWeight="700">{c.posts[m]}건</text>
+          {/* 막대 안쪽 아래에 건수 — 매출 선 라벨과 안 겹치게. 막대가 낮으면 위에 */}
+          {ph(c.posts[m]) > 18 ? (
+            <text x={cx(i)} y={H - pad.b - 6} textAnchor="middle" fontSize="10" fill="#78350f" fontWeight="700">{c.posts[m]}건</text>
+          ) : (
+            <text x={cx(i)} y={H - pad.b - ph(c.posts[m]) - 4} textAnchor="middle" fontSize="10" fill="#92400e" fontWeight="700">{c.posts[m]}건</text>
+          )}
           <text x={cx(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="#64748b">{mLabel(m)}</text>
         </g>
       ))}
@@ -114,7 +119,7 @@ function PostsVsSales({ c }: { c: GrowthCase }) {
       {MONTHS.map((m, i) => (
         <g key={m + 's'}>
           <circle cx={cx(i)} cy={sy(c.sales[m])} r="4" fill="#3557d6" />
-          <text x={cx(i)} y={sy(c.sales[m]) - 8} textAnchor="middle" fontSize="10" fill="#1e3a8a" fontWeight="700">{man(c.sales[m])}</text>
+          <text x={cx(i)} y={sy(c.sales[m]) - 8} textAnchor="middle" fontSize="10" fill="#1e3a8a" fontWeight="700" stroke="#fff" strokeWidth="3" paintOrder="stroke">{man(c.sales[m])}</text>
         </g>
       ))}
     </svg>
