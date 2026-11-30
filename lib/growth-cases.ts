@@ -280,3 +280,49 @@ export function pearson(pts: { views: number; excess: number }[]) {
   }
   return sxy / Math.sqrt(sxx * syy)
 }
+
+/**
+ * 실제 구매 의향 댓글 (slamworld.content_comments 에서 2026-12-01 직접 선별).
+ * OWM 공식 계정·인플루언서 본인 답글 제외. ko = 번역.
+ */
+export interface IntentComment {
+  group: 'bought' | 'asking' | 'spread'
+  body: string
+  ko?: string
+  platform: '샤오홍슈' | 'IG'
+  brand: string
+  likes?: number
+}
+export const INTENT_COMMENTS: IntentComment[] = [
+  { group: 'bought', body: '我在這裡買的 OWM 江南店 🏠地址：首爾市江南區江南大路102街42 B1、1F ⏰營業時間：每日10:00~22:00 🚇新論峴站 6號出口', ko: '여기서 샀어요 — 강남점 주소·영업시간·지하철까지 공유', platform: 'IG', brand: '피더린' },
+  { group: 'bought', body: 'TOCOBO好像每家店的库存都不太一样🥲 我去的那家TOCOBO已经全部卖光了，所以没能再多买几个呜呜😭', ko: '매장마다 재고가 달라요, 제가 간 곳은 토코보가 다 팔려서 더 못 샀어요', platform: '샤오홍슈', brand: '토코보' },
+  { group: 'bought', body: 'Optipharm 买了！', ko: '옵티팜 샀어요!', platform: '샤오홍슈', brand: '옵티팜' },
+  { group: 'bought', body: '我有買一條快用完 好用', ko: '하나 사서 거의 다 썼어요, 좋아요', platform: 'IG', brand: '피더린' },
+  { group: 'bought', body: '嗯今天逛了这家药局，确实一应俱全', ko: '오늘 이 약국 가봤는데 정말 다 있어요', platform: '샤오홍슈', brand: '5개 브랜드 합동' },
+  { group: 'bought', body: 'ohhhh I’m definitely going back again 😂❤️ you going to see me a lot', ko: '꼭 또 갈게요, 자주 보게 될 거예요 (명동센트럴)', platform: 'IG', brand: '옵티팜' },
+  { group: 'bought', body: '一定會回訪的❤️🥰🛍️', ko: '꼭 재방문할게요', platform: 'IG', brand: '옵티팜' },
+  { group: 'bought', body: 'Я видела но не купила, надо приобрести', ko: '봤는데 못 샀어요, 꼭 사야겠어요', platform: 'IG', brand: '텔로액트' },
+  { group: 'asking', body: '想要，多少钱呀？', ko: '갖고 싶어요, 얼마예요?', platform: '샤오홍슈', brand: '닥터리엔장' },
+  { group: 'asking', body: '用这个多久能有效果？想买这个试试', ko: '얼마나 써야 효과 있어요? 사서 써보고 싶어요', platform: '샤오홍슈', brand: '옵티팜' },
+  { group: 'asking', body: '美女防脱安瓶有链接吗', ko: '그 탈모 방지 앰플 링크 있나요?', platform: '샤오홍슈', brand: '텔로액트' },
+  { group: 'asking', body: '店里这台黑色仪器是做头皮检测的吗？在哪家店呀', ko: '두피 검사 기계 있는 곳이 어느 지점이에요?', platform: '샤오홍슈', brand: '텔로액트' },
+  { group: 'asking', body: '请问唇膜在哪里买？', ko: '그 립마스크 어디서 사요?', platform: '샤오홍슈', brand: '토코보' },
+  { group: 'asking', body: 'I need to go to Korean pharmacy soon. My must try list is growing and this is definitely on it. Wanna try this duo ❤️', platform: 'IG', brand: 'RXme' },
+  { group: 'asking', body: 'Saving my money already, i need to visit 😍', ko: '벌써 돈 모으는 중, 꼭 가야 해요', platform: 'IG', brand: '옵티팜' },
+  { group: 'asking', body: '我也好想去买，我是不会放弃去小韩的', ko: '나도 사러 가고 싶어요, 한국 가는 거 절대 포기 안 해요', platform: '샤오홍슈', brand: '옵티팜 · RXme · 토코보' },
+  { group: 'asking', body: 'Bisa di beli di indo kah kak?', ko: '인도네시아에서도 살 수 있어요?', platform: 'IG', brand: '옵티팜 · 텔로액트' },
+  { group: 'asking', body: 'А можно ли где-нибудь купить такие маски в России', ko: '이 마스크 러시아에서 살 수 있나요?', platform: 'IG', brand: '텔로액트' },
+  { group: 'spread', body: '📍 옵티마 웰니스 뮤지엄 약국 강남점 複製上面就可以查到了 如果沒辦法複製 可以私訊我傳給你地址！！', ko: '위 이름 복사하면 찾을 수 있어요, 안 되면 DM 주세요!', platform: 'IG', brand: '피더린', likes: 28 },
+  { group: 'spread', body: '📍OWM 부산남포점 부산 중구 광복로70 · 原来釜山也有OWM啦', ko: '부산에도 OWM이 있었네', platform: '샤오홍슈', brand: '텔로액트' },
+  { group: 'spread', body: '店铺: OPTIMA WELLNESS MUSEUM 位置: 서울 중구 명동10길 25-1 1층', ko: '명동점 주소 공유', platform: '샤오홍슈', brand: '텔로액트 · 옵티팜 · 닥터리엔장' },
+]
+
+/** 회원사별 구매 의향 댓글(구매처문의+구매인증) — 많았던 달 → 다음 달 매출 */
+export const INTENT_MATCH: { brand: string; peak: string; next: string; after: string; ok: boolean }[] = [
+  { brand: '토코보', peak: '9월 10개', next: '10월 +42% (시장 대비 +27%p)', after: '10월 2개 → 11월 +7%', ok: true },
+  { brand: '옵티팜', peak: '8월 33개 · 9월 28개', next: '10월 +41% (+26%p)', after: '10월 20개 → 11월 −13%', ok: true },
+  { brand: 'RXme', peak: '9월 16개', next: '10월 +29% (+14%p)', after: '11월 21개로 다시 증가', ok: true },
+  { brand: '텔로액트', peak: '8월 44개', next: '9월 +62% (+45%p)', after: '10월 3개 → 11월 −32%', ok: true },
+  { brand: '피더린', peak: '8월 21개', next: '9월 +59% (+42%p)', after: '이후 성장 지속', ok: true },
+  { brand: '닥터리엔장', peak: '8월 35개', next: '9월 −4% (−21%p)', after: '예외 — 경쟁 브랜드에 밀림', ok: false },
+]

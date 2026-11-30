@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
 import { useAccess } from '@/lib/access-context'
-import { GROWTH_CASES, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, type GrowthCase, type Month } from '@/lib/growth-cases'
+import { GROWTH_CASES, INTENT_COMMENTS, INTENT_MATCH, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, type GrowthCase, type Month } from '@/lib/growth-cases'
 
 const CARD = 'bg-white border border-[#f2ebdd] rounded-[6px] shadow-[0_4px_16px_rgba(30,41,59,.06)]'
 const man = (v: number) => (v >= 100_000_000 ? `${(v / 100_000_000).toFixed(2)}억` : `${Math.round(v / 10_000).toLocaleString('ko-KR')}만`)
@@ -62,6 +62,8 @@ function Inner() {
       </section>
 
       <PostsVsSalesSection />
+
+      <IntentSection />
 
       <h2 className="pt-2 text-[18px] font-extrabold">A · 매출 전환 근거가 강한 브랜드</h2>
       {GROWTH_CASES.filter(c => c.tier === 'A').map(c => (
@@ -328,5 +330,65 @@ function RefCard({ r }: { r: GrowthCase['refs'][number] }) {
       </div>
       {play ? <video src={video} controls autoPlay playsInline className="mt-2 max-h-[420px] w-full rounded-[6px] bg-black" /> : null}
     </div>
+  )
+}
+
+const GROUPS: { key: 'bought' | 'asking' | 'spread'; title: string }[] = [
+  { key: 'bought', title: '실제로 사거나 매장에 다녀온 사람' },
+  { key: 'asking', title: '가격·구매처를 묻는 사람 (구매 직전)' },
+  { key: 'spread', title: '다른 사람 구매를 끌어온 댓글' },
+]
+
+/** 댓글 분석: 구매 의향 댓글 ↔ 다음 달 매출, 실제 댓글 */
+function IntentSection() {
+  return (
+    <section className={`${CARD} p-5`}>
+      <h2 className="text-[15px] font-bold">댓글로 본 구매 전환</h2>
+      <p className="mt-1 text-[12px] leading-relaxed text-[#64748b]">
+        6개 회원사 콘텐츠 댓글 1,652개를 수집해 AI로 분류(검수 정확도 약 88%). 구매 의향 = 구매처 문의 + 구매 인증. 여러 브랜드가 함께 나온 콘텐츠 댓글은 각 브랜드에 모두 셈.
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[560px] text-[13px]">
+          <thead>
+            <tr className="border-b border-[#f2ebdd] text-left text-[12px] text-[#64748b]">
+              <th className="py-1.5">회원사</th>
+              <th>구매 의향 댓글이 많았던 달</th>
+              <th>다음 달 매출</th>
+              <th>그 뒤</th>
+            </tr>
+          </thead>
+          <tbody>
+            {INTENT_MATCH.map(r => (
+              <tr key={r.brand} className="border-b border-[#f8f4ec]">
+                <td className="py-1.5 font-semibold">{r.brand}</td>
+                <td>{r.peak}</td>
+                <td className={r.ok ? 'font-bold text-emerald-700' : 'text-red-600'}>{r.next}</td>
+                <td className="text-[#64748b]">{r.after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-[13px] font-semibold text-[#334155]">6곳 중 5곳: 구매 의향 댓글이 몰린 다음 달에 매출이 시장보다 14~45%p 더 성장 — 댓글이 매출보다 한 달 먼저 움직임.</p>
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        {GROUPS.map(g => (
+          <div key={g.key}>
+            <p className="mb-2 text-[12px] font-semibold text-[#64748b]">{g.title}</p>
+            <ul className="space-y-2">
+              {INTENT_COMMENTS.filter(c => c.group === g.key).map(c => (
+                <li key={c.body} className="rounded-[6px] border border-[#f2ebdd] px-3 py-2 text-[13px]">
+                  <p className="leading-snug">「{c.body}」</p>
+                  {c.ko ? <p className="mt-1 text-[12px] text-[#3557d6]">→ {c.ko}</p> : null}
+                  <p className="mt-1 text-[11px] text-[#94a3b8]">
+                    {c.platform} · {c.brand}
+                    {c.likes ? ` · 좋아요 ${c.likes}` : ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
