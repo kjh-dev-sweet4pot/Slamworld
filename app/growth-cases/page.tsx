@@ -132,7 +132,7 @@ function GrowthBars({ c }: { c: GrowthCase }) {
                 {bar(r.b, r.m === c.highlight ? 'bg-[#3557d6]' : 'bg-[#93a8ec]', true)}
                 {bar(r.k, 'bg-[#cbd5e1]', false)}
               </div>
-              <span className={`mt-1 text-[12px] ${win ? 'font-bold text-emerald-700' : 'text-[#64748b]'}`}>
+              <span className={`mt-5 text-[12px] ${win ? 'font-bold text-emerald-700' : 'text-[#64748b]'}`}>
                 {mLabel(r.m)}
                 {win ? ' ▲' : ''}
               </span>
