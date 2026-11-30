@@ -35,7 +35,7 @@ function Inner() {
 
       <section className={`${CARD} p-5`}>
         <h2 className="text-[15px] font-bold">기준선 · OWM 전체 브랜드 매출</h2>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {MONTHS.map(m => (
             <div key={m} className="rounded-[6px] bg-[#f8fafc] px-3 py-2.5">
               <p className="text-[12px] text-[#64748b]">{mLabel(m)}</p>
