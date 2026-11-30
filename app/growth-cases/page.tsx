@@ -123,8 +123,8 @@ function PostsVsSales({ c }: { c: GrowthCase }) {
           {c.eng[m] ? (
             <g>
               <title>{`${mLabel(m)} · 조회 ${c.eng[m]!.v.toLocaleString('ko-KR')} · 좋아요 ${c.eng[m]!.l.toLocaleString('ko-KR')} · 저장 ${c.eng[m]!.s.toLocaleString('ko-KR')} · 공유 ${c.eng[m]!.sh.toLocaleString('ko-KR')} · 댓글 ${c.eng[m]!.c.toLocaleString('ko-KR')}`}</title>
-              <text x={cx(i)} y={H - pad.b + 30} textAnchor="middle" fontSize="9.5" fill="#475569">조회 {short(c.eng[m]!.v)}</text>
-              <text x={cx(i)} y={H - pad.b + 43} textAnchor="middle" fontSize="9.5" fill="#b45309">인게이지 {short(c.eng[m]!.l + c.eng[m]!.s + c.eng[m]!.sh + c.eng[m]!.c)}</text>
+              <text x={cx(i)} y={H - pad.b + 30} textAnchor="middle" fontSize="10.5" fill="#475569">▶ {short(c.eng[m]!.v)}</text>
+              <text x={cx(i)} y={H - pad.b + 43} textAnchor="middle" fontSize="10.5" fill="#b45309">♥ {short(c.eng[m]!.l + c.eng[m]!.s + c.eng[m]!.sh + c.eng[m]!.c)}</text>
             </g>
           ) : null}
         </g>
@@ -149,7 +149,7 @@ function PostsVsSalesSection() {
         <span className="flex gap-3 text-[11px] text-[#64748b]">
           <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#fbbf24]" />우리 콘텐츠 게시 수</span>
           <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[#3557d6]" />OWM 월 매출</span>
-          <span className="text-[#b45309]">인게이지 = 좋아요+저장+공유+댓글 (숫자에 마우스를 올리면 내역)</span>
+          <span className="text-[#b45309]">▶ 조회수 · ♥ 인게이지(좋아요+저장+공유+댓글) — 숫자에 마우스를 올리면 내역</span>
         </span>
       </div>
       <p className="mt-1 text-[12px] text-[#64748b]">노란 막대가 높은 달(콘텐츠 집중) 다음 달에 파란 매출 선이 올라가는지 보세요.</p>
