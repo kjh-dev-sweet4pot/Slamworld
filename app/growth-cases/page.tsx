@@ -88,8 +88,63 @@ function Inner() {
   )
 }
 
+/** 월별로 브랜드·시장 성장률 막대 2개를 나란히 (0% 기준선, 음수는 아래로) */
+function GrowthBars({ c }: { c: GrowthCase }) {
+  const rows = MONTHS.slice(1).map((m: Month) => ({ m, b: growth(c.sales, m), k: growth(MARKET, m) }))
+  // 입점 첫 달(옵티팜 9월처럼 수백 배)은 막대 대신 「신규」 표시
+  const cap = (v: number | null) => (v === null || Math.abs(v) > 200 ? null : v)
+  const vals = rows.flatMap(r => [cap(r.b), cap(r.k)]).filter((v): v is number => v !== null)
+  const top = Math.max(10, ...vals)
+  const bot = Math.min(0, ...vals)
+  const H = 150
+  const y = (v: number) => ((top - v) / (top - bot)) * H
+  const zero = y(0)
+  const bar = (v: number | null, color: string, bold: boolean) => {
+    const cv = cap(v)
+    if (cv === null)
+      return (
+        <div className="flex w-9 flex-col items-center justify-end" style={{ height: zero }}>
+          <span className="text-[11px] font-bold text-amber-700">{v === null ? '–' : '신규'}</span>
+        </div>
+      )
+    const h = Math.max(2, Math.abs(y(cv) - zero))
+    return (
+      <div className="relative w-9" style={{ height: H }}>
+        <div className={`absolute left-0 right-0 rounded-[3px] ${color}`} style={cv >= 0 ? { top: zero - h, height: h } : { top: zero, height: h }} />
+        <span
+          className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] tabular-nums ${bold ? 'font-bold text-[#1e293b]' : 'text-[#64748b]'}`}
+          style={cv >= 0 ? { top: zero - h - 16 } : { top: zero + h + 2 }}
+        >
+          {pct(cv)}
+        </span>
+      </div>
+    )
+  }
+  return (
+    <div className="relative rounded-[6px] bg-[#f8fafc] px-3 pt-6 pb-2">
+      <div className="absolute left-3 right-3 border-t border-dashed border-[#94a3b8]" style={{ top: 24 + zero }} />
+      <div className="flex items-start justify-around">
+        {rows.map(r => {
+          const win = r.b !== null && r.k !== null && cap(r.b) !== null && r.b > r.k
+          return (
+            <div key={r.m} className="flex flex-col items-center">
+              <div className="flex items-start gap-1">
+                {bar(r.b, r.m === c.highlight ? 'bg-[#3557d6]' : 'bg-[#93a8ec]', true)}
+                {bar(r.k, 'bg-[#cbd5e1]', false)}
+              </div>
+              <span className={`mt-1 text-[12px] ${win ? 'font-bold text-emerald-700' : 'text-[#64748b]'}`}>
+                {mLabel(r.m)}
+                {win ? ' ▲' : ''}
+              </span>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function CaseCard({ c }: { c: GrowthCase }) {
-  const max = Math.max(...MONTHS.map(m => c.sales[m]))
   return (
     <section className={`${CARD} p-5`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -102,24 +157,18 @@ function CaseCard({ c }: { c: GrowthCase }) {
 
       <div className="mt-4 grid gap-5 md:grid-cols-2">
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-[#64748b]">월 매출 · 브랜드 성장률 vs 시장 성장률</p>
-          <div className="space-y-2">
-            {MONTHS.map((m: Month) => {
-              const g = growth(c.sales, m)
-              const mk = growth(MARKET, m)
-              const hot = m === c.highlight
-              return (
-                <div key={m} className="flex items-center gap-2 text-[13px]">
-                  <span className="w-8 text-[#64748b]">{mLabel(m)}</span>
-                  <div className="h-5 flex-1 rounded-[4px] bg-[#f1f5f9]">
-                    <div className={`h-5 rounded-[4px] ${hot ? 'bg-[#3557d6]' : 'bg-[#cbd5e1]'}`} style={{ width: `${Math.max(2, (c.sales[m] / max) * 100)}%` }} />
-                  </div>
-                  <span className="w-16 text-right tabular-nums font-semibold">{man(c.sales[m])}</span>
-                  <span className={`w-12 text-right tabular-nums ${g !== null && mk !== null && g > mk ? 'font-bold text-emerald-700' : 'text-[#64748b]'}`}>{pct(g)}</span>
-                  <span className="w-14 text-right text-[11px] tabular-nums text-[#94a3b8]">시장 {pct(mk)}</span>
-                </div>
-              )
-            })}
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[12px] font-semibold text-[#64748b]">전월 대비 성장률 · 브랜드 vs 시장</p>
+            <span className="flex gap-3 text-[11px] text-[#64748b]">
+              <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#3557d6]" />{c.brand.split(' ')[0]}</span>
+              <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#cbd5e1]" />OWM 전체</span>
+            </span>
+          </div>
+          <GrowthBars c={c} />
+          <div className="mt-2 flex justify-around text-[11px] tabular-nums text-[#64748b]">
+            {MONTHS.slice(1).map(m => (
+              <span key={m}>{mLabel(m)} {man(c.sales[m])}</span>
+            ))}
           </div>
           <ul className="mt-3 list-disc space-y-1 pl-4 text-[13px] leading-relaxed">
             {c.points.map(p => (
