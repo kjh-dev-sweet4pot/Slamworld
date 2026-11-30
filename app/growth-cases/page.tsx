@@ -137,8 +137,14 @@ function CorrelationSection() {
               <circle cx={x(p.views)} cy={y(p.excess)} r="6" fill={BRAND_COLOR[p.brand]} fillOpacity="0.85">
                 <title>{`${p.brand} ${p.period} · 조회 ${p.views.toLocaleString('ko-KR')} · 다음 달 ${p.excess > 0 ? '+' : ''}${p.excess}%p`}</title>
               </circle>
-              {Math.abs(p.excess) >= 20 || p.views > 1_000_000 ? (
-                <text x={x(p.views) + 8} y={y(p.excess) + 4} fontSize="10" fill="#334155">{`${p.brand} ${p.period}`}</text>
+              {p.views > 0 && (Math.abs(p.excess) >= 20 || p.views > 1_000_000) ? (
+                <text
+                  x={x(p.views) > W - 130 ? x(p.views) - 8 : x(p.views) + 8}
+                  y={y(p.excess) + 4}
+                  textAnchor={x(p.views) > W - 130 ? 'end' : 'start'}
+                  fontSize="10"
+                  fill="#334155"
+                >{`${p.brand} ${p.period}`}</text>
               ) : null}
             </g>
           ))}
