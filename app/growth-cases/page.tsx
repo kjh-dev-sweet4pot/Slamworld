@@ -2,7 +2,7 @@
 
 import LoginGate from '@/components/LoginGate'
 import { useAccess } from '@/lib/access-context'
-import { GROWTH_CASES, LAG_POINTS, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, pearson, type GrowthCase, type Month } from '@/lib/growth-cases'
+import { GROWTH_CASES, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, type GrowthCase, type Month } from '@/lib/growth-cases'
 
 const CARD = 'bg-white border border-[#f2ebdd] rounded-[6px] shadow-[0_4px_16px_rgba(30,41,59,.06)]'
 const man = (v: number) => (v >= 100_000_000 ? `${(v / 100_000_000).toFixed(2)}억` : `${Math.round(v / 10_000).toLocaleString('ko-KR')}만`)
@@ -46,7 +46,7 @@ function Inner() {
         </div>
       </section>
 
-      <CorrelationSection />
+      <PostsVsSalesSection />
 
       {GROWTH_CASES.map(c => (
         <CaseCard key={c.key} c={c} />
@@ -90,87 +90,69 @@ function Inner() {
   )
 }
 
-const BRAND_COLOR: Record<string, string> = {
-  RXme: '#3557d6',
-  토코보: '#0e9f6e',
-  트러블레스: '#7c3aed',
-  옵티팜: '#ea580c',
-  닥터리엔장: '#dc2626',
-  리포데이: '#64748b',
-  헤브블루: '#0891b2',
+/** 브랜드별: 월 콘텐츠 게시 수(막대) + 월 매출(꺾은선) 한 그래프 */
+function PostsVsSales({ c }: { c: GrowthCase }) {
+  const W = 300
+  const H = 170
+  const pad = { l: 8, r: 8, t: 22, b: 26 }
+  const maxP = Math.max(1, ...MONTHS.map(m => c.posts[m]))
+  const maxS = Math.max(...MONTHS.map(m => c.sales[m]))
+  const cw = (W - pad.l - pad.r) / MONTHS.length
+  const cx = (i: number) => pad.l + cw * i + cw / 2
+  const ph = (v: number) => (v / maxP) * (H - pad.t - pad.b) * 0.9
+  const sy = (v: number) => pad.t + (1 - v / maxS) * (H - pad.t - pad.b) * 0.9
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${c.brand} 콘텐츠 게시 수와 매출`}>
+      {MONTHS.map((m, i) => (
+        <g key={m}>
+          <rect x={cx(i) - 16} y={H - pad.b - ph(c.posts[m])} width="32" height={Math.max(1, ph(c.posts[m]))} rx="3" fill="#fbbf24" fillOpacity="0.75" />
+          <text x={cx(i)} y={H - pad.b - ph(c.posts[m]) - 4} textAnchor="middle" fontSize="10" fill="#92400e" fontWeight="700">{c.posts[m]}건</text>
+          <text x={cx(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="#64748b">{mLabel(m)}</text>
+        </g>
+      ))}
+      <polyline points={MONTHS.map((m, i) => `${cx(i)},${sy(c.sales[m])}`).join(' ')} fill="none" stroke="#3557d6" strokeWidth="2.5" />
+      {MONTHS.map((m, i) => (
+        <g key={m + 's'}>
+          <circle cx={cx(i)} cy={sy(c.sales[m])} r="4" fill="#3557d6" />
+          <text x={cx(i)} y={sy(c.sales[m]) - 8} textAnchor="middle" fontSize="10" fill="#1e3a8a" fontWeight="700">{man(c.sales[m])}</text>
+        </g>
+      ))}
+    </svg>
+  )
 }
 
-/** 콘텐츠 조회수(그 달) ↔ 다음 달 초과 성장률 산점도 */
-function CorrelationSection() {
-  const W = 560
-  const H = 300
-  const pad = { l: 44, r: 16, t: 16, b: 36 }
-  const maxX = 3_200_000
-  const minY = -35
-  const maxY = 30
-  const x = (v: number) => pad.l + (v / maxX) * (W - pad.l - pad.r)
-  const y = (v: number) => pad.t + ((maxY - v) / (maxY - minY)) * (H - pad.t - pad.b)
-  const rAll = pearson(LAG_POINTS)
-  const rEx = pearson(LAG_POINTS.filter(p => p.brand !== '닥터리엔장'))
-  const brands = [...new Set(LAG_POINTS.map(p => p.brand))]
+/** 4개 사례를 한눈에: 콘텐츠를 많이 올린 달 → 매출 선이 올라가는지 */
+function PostsVsSalesSection() {
   return (
     <section className={`${CARD} p-5`}>
-      <h2 className="text-[15px] font-bold">콘텐츠 ↔ 매출 상관관계</h2>
-      <p className="mt-1 text-[12px] leading-relaxed text-[#64748b]">
-        점 하나 = 회원사 한 곳의 한 달. 가로 = 그 달 우리 콘텐츠 조회수 합, 세로 = <b>다음 달</b> 매출 성장률에서 같은 달 OWM 전체 성장률을 뺀 값(%p).
-        0 위면 시장보다 빨리 성장.
-      </p>
-      <div className="mt-3 grid gap-4 md:grid-cols-[1fr_220px]">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="콘텐츠 조회수와 다음 달 초과 성장률 산점도">
-          {[-30, -20, -10, 0, 10, 20, 30].map(v => (
-            <g key={v}>
-              <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke={v === 0 ? '#64748b' : '#e2e8f0'} strokeDasharray={v === 0 ? '4 3' : undefined} />
-              <text x={pad.l - 6} y={y(v) + 4} textAnchor="end" fontSize="10" fill="#94a3b8">{v > 0 ? `+${v}` : v}</text>
-            </g>
-          ))}
-          {[0, 1_000_000, 2_000_000, 3_000_000].map(v => (
-            <text key={v} x={x(v)} y={H - pad.b + 16} textAnchor="middle" fontSize="10" fill="#94a3b8">{v / 10_000}만</text>
-          ))}
-          <text x={(W + pad.l) / 2} y={H - 4} textAnchor="middle" fontSize="11" fill="#64748b">그 달 콘텐츠 조회수</text>
-          {LAG_POINTS.map(p => (
-            <g key={p.brand + p.period}>
-              <circle cx={x(p.views)} cy={y(p.excess)} r="6" fill={BRAND_COLOR[p.brand]} fillOpacity="0.85">
-                <title>{`${p.brand} ${p.period} · 조회 ${p.views.toLocaleString('ko-KR')} · 다음 달 ${p.excess > 0 ? '+' : ''}${p.excess}%p`}</title>
-              </circle>
-              {p.views > 0 && (Math.abs(p.excess) >= 20 || p.views > 1_000_000) ? (
-                <text
-                  x={x(p.views) > W - 130 ? x(p.views) - 8 : x(p.views) + 8}
-                  y={y(p.excess) + 4}
-                  textAnchor={x(p.views) > W - 130 ? 'end' : 'start'}
-                  fontSize="10"
-                  fill="#334155"
-                >{`${p.brand} ${p.period}`}</text>
-              ) : null}
-            </g>
-          ))}
-        </svg>
-        <div className="space-y-3 text-[13px]">
-          <div className="rounded-[6px] bg-[#f8fafc] p-3">
-            <p className="text-[12px] text-[#64748b]">상관계수 r (7개사 · 20개 점)</p>
-            <p className="text-[22px] font-extrabold">{rAll.toFixed(2)}</p>
-            <p className="text-[12px] text-[#64748b]">닥터리엔장 제외 시 <b className="text-[#1e293b]">{rEx.toFixed(2)}</b></p>
-          </div>
-          <ul className="space-y-1">
-            {brands.map(b => (
-              <li key={b} className="flex items-center gap-2">
-                <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: BRAND_COLOR[b] }} />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-[15px] font-bold">콘텐츠 게시 수 vs 매출</h2>
+        <span className="flex gap-3 text-[11px] text-[#64748b]">
+          <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#fbbf24]" />우리 콘텐츠 게시 수</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[#3557d6]" />OWM 월 매출</span>
+        </span>
       </div>
-      <ul className="mt-3 list-disc space-y-1 pl-4 text-[13px] leading-relaxed">
-        <li>콘텐츠 조회가 많았던 다음 달, RXme(+14%p)·토코보(+27%p)·옵티팜(+26%p)은 시장보다 크게 성장.</li>
-        <li>콘텐츠가 거의 없던 달 다음엔 대부분 시장보다 느림(리포데이·헤브블루 −13~−31%p).</li>
-        <li>예외: 닥터리엔장은 조회 170~270만에도 다음 달 −21~−27%p — 경쟁 브랜드(피더린 +97~126%) 급성장 영향으로 보임.</li>
-        <li>점이 20개뿐이고 월 단위라 약~중간 정도의 양(+)의 관계(r {rAll.toFixed(2)}, 닥터리엔장 제외 {rEx.toFixed(2)})로만 말할 수 있음 — 인과 증명은 아님.</li>
-      </ul>
+      <p className="mt-1 text-[12px] text-[#64748b]">노란 막대가 높은 달(콘텐츠 집중) 다음 달에 파란 매출 선이 올라가는지 보세요.</p>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        {GROWTH_CASES.map(c => {
+          const peak = MONTHS.reduce((a, m) => (c.posts[m] > c.posts[a] ? m : a), MONTHS[0])
+          const next = MONTHS[MONTHS.indexOf(peak) + 1]
+          const g = next ? growth(c.sales, next) : null
+          return (
+            <div key={c.key} className="rounded-[6px] border border-[#f2ebdd] p-3">
+              <div className="flex items-baseline justify-between">
+                <p className="text-[14px] font-bold">{c.brand}</p>
+                {next && g !== null && Math.abs(g) < 200 ? (
+                  <p className="text-[12px] text-[#64748b]">
+                    {mLabel(peak)} {c.posts[peak]}건 → {mLabel(next)} 매출 <b className={g > 0 ? 'text-emerald-700' : 'text-red-600'}>{pct(g)}</b>
+                  </p>
+                ) : null}
+              </div>
+              <PostsVsSales c={c} />
+            </div>
+          )
+        })}
+      </div>
     </section>
   )
 }

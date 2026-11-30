@@ -38,6 +38,8 @@ export interface GrowthCase {
   /** 입점 직후 효과가 섞였는지 */
   launchEffect: boolean
   sales: Record<Month, number>
+  /** 그 달 BrandSlam 콘텐츠 게시 수 (발행완료, 게시일 기준) */
+  posts: Record<Month, number>
   /** 강조할 달 */
   highlight: Month
   headline: string
@@ -63,6 +65,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     entered: '2026-04',
     launchEffect: false,
     sales: { '2026-08': 26_740_000, '2026-09': 25_140_000, '2026-10': 32_380_000, '2026-11': 31_940_000 },
+    posts: { '2026-08': 0, '2026-09': 117, '2026-10': 18, '2026-11': 12 },
     highlight: '2026-10',
     headline: '입점 6개월 차, 대형 릴스 2건 직후 10월 +29% (시장 +15%의 약 2배)',
     points: [
@@ -82,6 +85,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     entered: '2026-04',
     launchEffect: false,
     sales: { '2026-08': 11_040_000, '2026-09': 12_550_000, '2026-10': 17_850_000, '2026-11': 19_120_000 },
+    posts: { '2026-08': 0, '2026-09': 100, '2026-10': 1, '2026-11': 5 },
     highlight: '2026-10',
     headline: '9월 말 다브랜드 콘텐츠 집중 직후 10월 +42% (시장 +15%의 약 3배), 11월도 +10%',
     points: [
@@ -101,6 +105,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     entered: '2025-12',
     launchEffect: false,
     sales: { '2026-08': 13_290_000, '2026-09': 13_150_000, '2026-10': 15_890_000, '2026-11': 15_900_000 },
+    posts: { '2026-08': 0, '2026-09': 0, '2026-10': 15, '2026-11': 1 },
     highlight: '2026-10',
     headline: '정체(9월 −1%) 후 10월 +21%, 입점 10개월 차 브랜드의 재성장',
     points: [
@@ -119,6 +124,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     entered: '2026-09',
     launchEffect: true,
     sales: { '2026-08': 490_000, '2026-09': 235_000_000, '2026-10': 331_000_000, '2026-11': 281_000_000 },
+    posts: { '2026-08': 118, '2026-09': 135, '2026-10': 29, '2026-11': 8 },
     highlight: '2026-10',
     headline: '입점 초기 + 9월 말 콘텐츠 132건 집중 → 점유율 최고, 콘텐츠 감소 후 하락',
     points: [
