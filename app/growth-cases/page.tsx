@@ -1,5 +1,6 @@
 'use client'
 
+import { createContext, useContext, useEffect, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
 import { useAccess } from '@/lib/access-context'
 import { GROWTH_CASES, MARKET, MONTHS, OPTIPHARM_WEEKLY, growth, type GrowthCase, type Month } from '@/lib/growth-cases'
@@ -20,11 +21,23 @@ export default function GrowthCasesPage() {
   )
 }
 
+/** 레퍼런스 링크 → 저장된 원본 영상 signed URL */
+const VideoCtx = createContext<Record<string, string>>({})
+
 function Inner() {
   const { showSales } = useAccess()
+  const [videos, setVideos] = useState<Record<string, string>>({})
+  useEffect(() => {
+    if (!showSales) return
+    fetch('/api/growth-cases/videos')
+      .then(r => r.json())
+      .then(d => setVideos(d.videos ?? {}))
+      .catch(() => {})
+  }, [showSales])
   if (!showSales)
     return <main className="mx-auto max-w-3xl px-4 py-16 text-center text-[15px] text-[#64748b]">내부 전용 페이지입니다.</main>
   return (
+    <VideoCtx.Provider value={videos}>
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 text-[#1e293b]">
       <header>
         <p className="text-[12px] font-bold tracking-wide text-[#3557d6]">INTERNAL · 매출 기여 사례</p>
@@ -94,6 +107,7 @@ function Inner() {
         제외: 리포데이·헤브블루·트러블레스·옵티마(콘텐츠 후 매출 정체/감소), 나인위시스·라보타치·텐더가든·스킨스탠다드(매출 규모가 작거나 11월 첫 게시라 판단 불가). 숫자 수정은 lib/growth-cases.ts.
       </p>
     </main>
+    </VideoCtx.Provider>
   )
 }
 
@@ -268,22 +282,51 @@ function CaseCard({ c }: { c: GrowthCase }) {
           <p className="mb-2 text-[12px] font-semibold text-[#64748b]">대표 레퍼런스</p>
           <div className="space-y-2">
             {c.refs.map(r => (
-              <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="block rounded-[6px] border border-[#f2ebdd] px-3 py-2 hover:border-[#3557d6]">
-                <div className="flex items-baseline justify-between gap-2 text-[13px]">
-                  <span className="truncate font-semibold">
-                    {r.handle} <span className="font-normal text-[#94a3b8]">· {PF[r.platform]} · {r.date.slice(5).replace('-', '/')}</span>
-                  </span>
-                  <span className="shrink-0 font-bold tabular-nums">{r.views.toLocaleString('ko-KR')}회</span>
-                </div>
-                <p className="mt-0.5 text-[11px] text-[#64748b]">
-                  {r.saves ? `저장 ${r.saves.toLocaleString('ko-KR')} · ` : ''}
-                  {r.shares ? `공유 ${r.shares.toLocaleString('ko-KR')} · ` : ''}원가 {man(r.cost)}원 · {r.brands}
-                </p>
-              </a>
+              <RefCard key={r.url} r={r} />
             ))}
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+/** 레퍼런스 카드 — 저장된 원본이 있으면 카드 안에서 바로 재생, 없으면 원 게시물 링크 */
+function RefCard({ r }: { r: GrowthCase['refs'][number] }) {
+  const video = useContext(VideoCtx)[r.url]
+  const [play, setPlay] = useState(false)
+  const head = (
+    <>
+      <div className="flex items-baseline justify-between gap-2 text-[13px]">
+        <span className="truncate font-semibold">
+          {r.handle} <span className="font-normal text-[#94a3b8]">· {PF[r.platform]} · {r.date.slice(5).replace('-', '/')}</span>
+        </span>
+        <span className="shrink-0 font-bold tabular-nums">{r.views.toLocaleString('ko-KR')}회</span>
+      </div>
+      <p className="mt-0.5 text-[11px] text-[#64748b]">
+        {r.saves ? `저장 ${r.saves.toLocaleString('ko-KR')} · ` : ''}
+        {r.shares ? `공유 ${r.shares.toLocaleString('ko-KR')} · ` : ''}원가 {man(r.cost)}원 · {r.brands}
+      </p>
+    </>
+  )
+  if (!video)
+    return (
+      <a href={r.url} target="_blank" rel="noreferrer" className="block rounded-[6px] border border-[#f2ebdd] px-3 py-2 hover:border-[#3557d6]">
+        {head}
+      </a>
+    )
+  return (
+    <div className="rounded-[6px] border border-[#f2ebdd] px-3 py-2">
+      {head}
+      <div className="mt-2 flex items-center gap-3 text-[12px]">
+        <button type="button" onClick={() => setPlay(v => !v)} className="rounded-[6px] bg-[#3557d6] px-2.5 py-1 font-semibold text-white">
+          {play ? '닫기' : '▶ 원본 재생'}
+        </button>
+        <a href={r.url} target="_blank" rel="noreferrer" className="text-[#64748b] hover:underline">
+          원 게시물 ↗
+        </a>
+      </div>
+      {play ? <video src={video} controls autoPlay playsInline className="mt-2 max-h-[420px] w-full rounded-[6px] bg-black" /> : null}
+    </div>
   )
 }

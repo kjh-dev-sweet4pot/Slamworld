@@ -134,8 +134,10 @@ async function classify() {
       body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 4000, messages: [{ role: 'user', content: prompt }] }),
     })
     if (!res.ok) throw new Error(`분류 실패 ${res.status} ${(await res.text()).slice(0, 200)}`)
-    const j = (await res.json()) as { content: { text: string }[] }
-    const arr = JSON.parse(j.content[0].text.match(/\[[\s\S]*\]/)?.[0] ?? '[]') as { id: number; c: string }[]
+    const j = (await res.json()) as { content?: { type: string; text?: string }[] }
+    const text = j.content?.find(b => b.type === 'text')?.text
+    if (!text) throw new Error('분류 응답 없음: ' + JSON.stringify(j).slice(0, 300))
+    const arr = JSON.parse(text.match(/\[[\s\S]*\]/)?.[0] ?? '[]') as { id: number; c: string }[]
     for (const r of arr) {
       const c = (CATS as readonly string[]).includes(r.c) ? r.c : '기타'
       await sw.from('content_comments').update({ category: c }).eq('id', r.id)
@@ -157,6 +159,10 @@ async function main() {
   console.table(est)
   console.log(`예상 상한 $${est.reduce((a, x) => a + x.usd, 0).toFixed(2)} (답글 1.5배 포함)`)
   if (DRY) return
+  if (process.argv.includes('--classify-only')) {
+    await classify()
+    return
+  }
   const spent = await collect(posts)
   await classify()
   const { data } = await sw.from('content_comments').select('company, category')
