@@ -305,7 +305,7 @@ function RefCard({ r }: { r: GrowthCase['refs'][number] }) {
       </div>
       <p className="mt-0.5 text-[11px] text-[#64748b]">
         {r.saves ? `저장 ${r.saves.toLocaleString('ko-KR')} · ` : ''}
-        {r.shares ? `공유 ${r.shares.toLocaleString('ko-KR')} · ` : ''}원가 {man(r.cost)}원 · {r.brands}
+        {r.shares ? `공유 ${r.shares.toLocaleString('ko-KR')} · ` : ''}{r.brands}
       </p>
     </>
   )
