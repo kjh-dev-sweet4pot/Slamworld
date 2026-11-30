@@ -147,7 +147,7 @@ function PostsVsSalesSection() {
   return (
     <section className={`${CARD} p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[15px] font-bold">콘텐츠 게시 수 vs 매출</h2>
+        <h2 className="text-[15px] font-bold">콘텐츠 조회수 vs 매출</h2>
         <span className="flex gap-3 text-[11px] text-[#64748b]">
           <span className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#fbbf24]" />우리 콘텐츠 조회수</span>
           <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-[#3557d6]" />OWM 월 매출</span>
