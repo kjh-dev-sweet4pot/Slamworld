@@ -48,7 +48,12 @@ function Inner() {
 
       <PostsVsSalesSection />
 
-      {GROWTH_CASES.map(c => (
+      <h2 className="pt-2 text-[18px] font-extrabold">A · 매출 전환 근거가 강한 브랜드</h2>
+      {GROWTH_CASES.filter(c => c.tier === 'A').map(c => (
+        <CaseCard key={c.key} c={c} />
+      ))}
+      <h2 className="pt-2 text-[18px] font-extrabold">B · 성장의 계기를 만든 브랜드</h2>
+      {GROWTH_CASES.filter(c => c.tier === 'B').map(c => (
         <CaseCard key={c.key} c={c} />
       ))}
 
@@ -84,7 +89,7 @@ function Inner() {
       </section>
 
       <p className="text-[11px] text-[#94a3b8]">
-        제외: 닥터리엔장·리포데이(노출 많았으나 매출 감소/정체), 나인위시스·가쉬·텐더가든(매장 매출 규모가 작음). 숫자 수정은 lib/growth-cases.ts.
+        제외: 리포데이·헤브블루·트러블레스·옵티마(콘텐츠 후 매출 정체/감소), 나인위시스·라보타치·텐더가든·스킨스탠다드(매출 규모가 작거나 11월 첫 게시라 판단 불가). 숫자 수정은 lib/growth-cases.ts.
       </p>
     </main>
   )
@@ -140,18 +145,14 @@ function PostsVsSalesSection() {
       <p className="mt-1 text-[12px] text-[#64748b]">노란 막대가 높은 달(콘텐츠 집중) 다음 달에 파란 매출 선이 올라가는지 보세요.</p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         {GROWTH_CASES.map(c => {
-          const peak = MONTHS.reduce((a, m) => (c.posts[m] > c.posts[a] ? m : a), MONTHS[0])
-          const next = MONTHS[MONTHS.indexOf(peak) + 1]
-          const g = next ? growth(c.sales, next) : null
           return (
             <div key={c.key} className="rounded-[6px] border border-[#f2ebdd] p-3">
-              <div className="flex items-baseline justify-between">
-                <p className="text-[14px] font-bold">{c.brand}</p>
-                {next && g !== null && Math.abs(g) < 200 ? (
-                  <p className="text-[12px] text-[#64748b]">
-                    {mLabel(peak)} {c.posts[peak]}건 → {mLabel(next)} 매출 <b className={g > 0 ? 'text-emerald-700' : 'text-red-600'}>{pct(g)}</b>
-                  </p>
-                ) : null}
+              <div className="flex flex-wrap items-baseline justify-between gap-1">
+                <p className="text-[14px] font-bold">
+                  <span className={`mr-1 rounded px-1 text-[10px] ${c.tier === 'A' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}`}>{c.tier}</span>
+                  {c.brand}
+                </p>
+                <p className="text-[12px] font-semibold text-[#334155]">{c.summary}</p>
               </div>
               <PostsVsSales c={c} />
             </div>
@@ -178,7 +179,7 @@ function GrowthBars({ c }: { c: GrowthCase }) {
     if (cv === null)
       return (
         <div className="flex w-9 flex-col items-center justify-end" style={{ height: zero }}>
-          <span className="text-[11px] font-bold text-amber-700">{v === null ? '–' : '신규'}</span>
+          <span className="text-[11px] font-bold text-amber-700">{v === null ? '–' : v > 200 ? `${pct(v)}↑` : '신규'}</span>
         </div>
       )
     const h = Math.max(2, Math.abs(y(cv) - zero))

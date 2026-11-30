@@ -6,11 +6,12 @@
  * 숫자를 바꿀 땐 OWM 리포트에서 다시 읽어 이 파일만 고친다.
  */
 
-export type Month = '2026-08' | '2026-09' | '2026-10' | '2026-11'
-export const MONTHS: Month[] = ['2026-08', '2026-09', '2026-10', '2026-11']
+export type Month = '2026-07' | '2026-08' | '2026-09' | '2026-10' | '2026-11'
+export const MONTHS: Month[] = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11']
 
 /** OWM 전체 ERP 브랜드 매출(원) — 지점 개점 효과를 빼고 보기 위한 기준선 */
 export const MARKET: Record<Month, number> = {
+  '2026-07': 1_320_000_000,
   '2026-08': 1_930_000_000,
   '2026-09': 2_260_000_000,
   '2026-10': 2_590_000_000,
@@ -40,6 +41,10 @@ export interface GrowthCase {
   sales: Record<Month, number>
   /** 그 달 BrandSlam 콘텐츠 게시 수 (발행완료, 게시일 기준) */
   posts: Record<Month, number>
+  /** A = 매출 전환 근거 강함, B = 가능성 있음(단서 포함) */
+  tier: 'A' | 'B'
+  /** 그래프 위 한 줄 요약 (예: 9월 100건 → 10월 +42%) */
+  summary: string
   /** 강조할 달 */
   highlight: Month
   headline: string
@@ -64,8 +69,10 @@ export const GROWTH_CASES: GrowthCase[] = [
     brand: '알엑스미 (RXme)',
     entered: '2026-04',
     launchEffect: false,
-    sales: { '2026-08': 26_740_000, '2026-09': 25_140_000, '2026-10': 32_380_000, '2026-11': 31_940_000 },
-    posts: { '2026-08': 0, '2026-09': 117, '2026-10': 18, '2026-11': 12 },
+    sales: { '2026-07': 17610000, '2026-08': 26_740_000, '2026-09': 25_140_000, '2026-10': 32_380_000, '2026-11': 31_940_000 },
+    posts: { '2026-07': 0, '2026-08': 0, '2026-09': 117, '2026-10': 18, '2026-11': 12 },
+    tier: 'A',
+    summary: '9월 117건 → 10월 +29% (시장 +15%)',
     highlight: '2026-10',
     headline: '입점 6개월 차, 대형 릴스 2건 직후 10월 +29% (시장 +15%의 약 2배)',
     points: [
@@ -84,8 +91,10 @@ export const GROWTH_CASES: GrowthCase[] = [
     brand: '토코보',
     entered: '2026-04',
     launchEffect: false,
-    sales: { '2026-08': 11_040_000, '2026-09': 12_550_000, '2026-10': 17_850_000, '2026-11': 19_120_000 },
-    posts: { '2026-08': 0, '2026-09': 100, '2026-10': 1, '2026-11': 5 },
+    sales: { '2026-07': 7750000, '2026-08': 11_040_000, '2026-09': 12_550_000, '2026-10': 17_850_000, '2026-11': 19_120_000 },
+    posts: { '2026-07': 0, '2026-08': 0, '2026-09': 100, '2026-10': 1, '2026-11': 5 },
+    tier: 'A',
+    summary: '9월 100건 → 10월 +42% (시장 +15%)',
     highlight: '2026-10',
     headline: '9월 말 다브랜드 콘텐츠 집중 직후 10월 +42% (시장 +15%의 약 3배), 11월도 +10%',
     points: [
@@ -100,31 +109,14 @@ export const GROWTH_CASES: GrowthCase[] = [
     ],
   },
   {
-    key: 'troubless',
-    brand: '트러블레스',
-    entered: '2025-12',
-    launchEffect: false,
-    sales: { '2026-08': 13_290_000, '2026-09': 13_150_000, '2026-10': 15_890_000, '2026-11': 15_900_000 },
-    posts: { '2026-08': 0, '2026-09': 0, '2026-10': 15, '2026-11': 1 },
-    highlight: '2026-10',
-    headline: '정체(9월 −1%) 후 10월 +21%, 입점 10개월 차 브랜드의 재성장',
-    points: [
-      '10월 중순~말 샤오홍슈 콘텐츠(트러블레스·리포데이·헤브블루) 연속 게시, 10/31 건은 42만 조회',
-      '10월 1,589만 원(+21%)으로 시장(+15%)보다 빠르게 성장, 11월 유지',
-    ],
-    refs: [
-      { date: '2026-10-31', handle: '5ee0e999…', platform: 'xiaohongshu', views: 423_200, saves: 601, cost: 1_600_000, url: 'https://xhslink.cn/o/6c1PhBWCljn', brands: '트러블레스 · 리포데이 · 헤브블루' },
-      { date: '2026-10-31', handle: '5d253aff…', platform: 'xiaohongshu', views: 74_600, saves: 90, cost: 1_750_000, url: 'https://xhslink.cn/o/8sTjfMiKouH', brands: '트러블레스 · 리포데이 · 헤브블루' },
-      { date: '2026-10-19', handle: '5fe5e6cc…', platform: 'xiaohongshu', views: 25_800, saves: 24, cost: 1_000_000, url: 'https://xhslink.cn/o/22n6YVJbv83', brands: '트러블레스 · 리포데이 · 헤브블루' },
-    ],
-  },
-  {
     key: 'optipharm',
     brand: '옵티팜 (PB)',
     entered: '2026-09',
     launchEffect: true,
-    sales: { '2026-08': 490_000, '2026-09': 235_000_000, '2026-10': 331_000_000, '2026-11': 281_000_000 },
-    posts: { '2026-08': 118, '2026-09': 135, '2026-10': 29, '2026-11': 8 },
+    sales: { '2026-07': 0, '2026-08': 490_000, '2026-09': 235_000_000, '2026-10': 331_000_000, '2026-11': 281_000_000 },
+    posts: { '2026-07': 0, '2026-08': 118, '2026-09': 135, '2026-10': 29, '2026-11': 8 },
+    tier: 'A',
+    summary: '9월 135건 → 10월 +41%, 콘텐츠 감소 후 11월 −13%',
     highlight: '2026-10',
     headline: '입점 초기 + 9월 말 콘텐츠 132건 집중 → 점유율 최고, 콘텐츠 감소 후 하락',
     points: [
@@ -136,6 +128,71 @@ export const GROWTH_CASES: GrowthCase[] = [
       correa,
       { date: '2026-09-21', handle: '라우루빙', platform: 'xiaohongshu', views: 214_000, saves: 672, cost: 1_500_000, url: 'http://xhslink.com/o/ADCQcSe4QEj', brands: 'RXme · 닥터리엔장 · 옵티팜' },
       { date: '2026-10-22', handle: '680b573b…', platform: 'xiaohongshu', views: 148_833, saves: 1_145, cost: 2_000_000, url: 'https://www.xiaohongshu.com/discovery/item/6ad9ce59000000002c01dcab', brands: '나인위시스 · 닥터리엔장 · 옵티팜' },
+    ],
+  },
+  {
+    key: 'pyderin',
+    brand: '피더린',
+    entered: '2026-03',
+    launchEffect: false,
+    sales: { '2026-07': 20_350_000, '2026-08': 48_780_000, '2026-09': 77_780_000, '2026-10': 154_000_000, '2026-11': 339_000_000 },
+    posts: { '2026-07': 9, '2026-08': 3, '2026-09': 0, '2026-10': 0, '2026-11': 0 },
+    tier: 'B',
+    summary: '6~7월 15건 → 8월 +140% (시장 +46%) — 초기 불씨',
+    highlight: '2026-08',
+    headline: '6~7월 콘텐츠로 정체를 깨고 8월 +140%, 이후 4개월 연속 급성장의 출발점',
+    points: [
+      '6월 urchin.sh 릴스 43만 조회·저장 3,792 등 6~7월 15건, 합계 약 105만 조회',
+      '7월 +2%로 정체하던 매출이 8월 4,878만 원(+140%, 시장 +46%의 3배)으로 점프',
+      '이후 9월 +59% → 10월 +97% → 11월 +126%로 OWM 브랜드 2위까지 성장 — 8월 이후 성장은 다른 요인도 커서 「초기 불씨」로 표현',
+    ],
+    refs: [
+      { date: '2026-06-12', handle: 'urchin.sh', platform: 'instagram', views: 432_399, saves: 3_792, shares: 367, cost: 0, url: 'https://www.instagram.com/reel/DaVBW_MS3QL/', brands: '피더린' },
+      { date: '2026-07-24', handle: 'ymmty30', platform: 'instagram', views: 105_772, saves: 251, cost: 0, url: 'https://www.instagram.com/reel/DdEN9cVzfjp/', brands: '피더린' },
+      { date: '2026-06-25', handle: 'non.choco', platform: 'instagram', views: 84_755, saves: 1_360, shares: 65, cost: 0, url: 'https://www.instagram.com/reel/Dayo9jizo51/', brands: '피더린' },
+    ],
+  },
+  {
+    key: 'drlienjang',
+    brand: '닥터리엔장',
+    entered: '2025-12',
+    launchEffect: false,
+    sales: { '2026-07': 271_000_000, '2026-08': 460_000_000, '2026-09': 441_000_000, '2026-10': 390_000_000, '2026-11': 365_000_000 },
+    posts: { '2026-07': 0, '2026-08': 123, '2026-09': 122, '2026-10': 20, '2026-11': 1 },
+    tier: 'B',
+    summary: '8월 123건 → 같은 달 +70% (시장 +46%), OWM 매출 1위 유지',
+    highlight: '2026-08',
+    headline: '8월 콘텐츠 123건 집중, 그 달 매출 +70% — 2.71억 → 4.6억으로 OWM 브랜드 1위 굳힘',
+    points: [
+      '8월 샤오홍슈 중심 123건 · 173만 조회 · 저장 6,295 (전 브랜드 중 최다 저장)',
+      '8월 매출 4.6억 원(+70%)으로 시장(+46%)보다 빠르게 성장, 이후에도 월 3.6억~4.4억 원대로 1위 유지',
+      '9~10월은 경쟁 브랜드(피더린) 급성장으로 소폭 하락 — 성장률보다 「1위 유지」로 설명',
+    ],
+    refs: [
+      { date: '2026-08-26', handle: '95497272171', platform: 'xiaohongshu', views: 273_200, saves: 767, cost: 0, url: 'http://xhslink.com/o/8b2WKQVRsEv', brands: '닥터리엔장 · 텔로액트 · 옵티팜' },
+      { date: '2026-08-26', handle: '6925530760', platform: 'xiaohongshu', views: 204_400, saves: 466, cost: 0, url: 'https://www.xiaohongshu.com/explore/6a8e5e21000000000402a022', brands: '닥터리엔장' },
+      { date: '2026-08-24', handle: '9476704632', platform: 'xiaohongshu', views: 104_000, saves: 242, cost: 0, url: 'http://xhslink.com/o/2Hdee6IAPPI', brands: '닥터리엔장' },
+    ],
+  },
+  {
+    key: 'telloact',
+    brand: '텔로액트',
+    entered: '2026-07',
+    launchEffect: true,
+    sales: { '2026-07': 300_000, '2026-08': 1_950_000, '2026-09': 3_150_000, '2026-10': 3_060_000, '2026-11': 2_010_000 },
+    posts: { '2026-07': 2, '2026-08': 158, '2026-09': 116, '2026-10': 0, '2026-11': 0 },
+    tier: 'B',
+    summary: '8월 158건 → 9월 +62% (시장 +17%), 콘텐츠 중단 후 11월 −32%',
+    highlight: '2026-09',
+    headline: '8~9월 274건으로 30만 원 → 315만 원(10배), 콘텐츠가 멈추자 하락',
+    points: [
+      '8월 샤오홍슈 珊珊来了·Nancy菜团子 각 43만 조회 등 158건 · 275만 조회',
+      '7월 30만 원(입점) → 8월 195만 → 9월 315만 원(+62%, 시장 +17%)',
+      '10월부터 콘텐츠 0건 → 11월 201만 원(−32%) — 콘텐츠와 매출이 함께 움직인 사례. 매출 규모는 아직 작음',
+    ],
+    refs: [
+      { date: '2026-08-03', handle: '珊珊来了', platform: 'xiaohongshu', views: 439_600, saves: 1_163, cost: 0, url: 'https://www.xiaohongshu.com/discovery/item/6a70237f000000002500e201', brands: '텔로액트' },
+      { date: '2026-08-03', handle: 'Nancy菜团子', platform: 'xiaohongshu', views: 426_600, saves: 991, shares: 23, cost: 0, url: 'https://www.xiaohongshu.com/discovery/item/6a7012000000000022017709', brands: '텔로액트' },
     ],
   },
 ]
