@@ -4,6 +4,7 @@ import { useContext, useEffect, useMemo, useState } from 'react'
 import type { Content } from '@/lib/types'
 import type { RequestItem, Requester } from '@/app/api/requests/route'
 import { useAccess } from '@/lib/access-context'
+import GrowthCasesPreview from './GrowthCasesPreview'
 import { contentMatchesBrand } from '@/lib/brand-content'
 import { contentViews, contentViewsDisplay } from '@/lib/content-views'
 import { contentPostedDate, inPerformanceMonth } from '@/lib/posted-date'
@@ -384,9 +385,12 @@ export default function WorkHomeSections({ contents, children }: { contents: Con
           <ContentGrid list={optipharm} pending={pendingOptiList} photos={photos} />
         </SectionShell>
 
-        <SectionShell no={2} note={PENDING_NOTE} title={`전체 브랜드사 콘텐츠 · ${inRange.length}건`} badge="목록은 옵티팜 제외" pending={pending && pending.length} className="">
-          <ContentGrid list={others} pending={pendingInRange} photos={photos} />
-        </SectionShell>
+        <div className="flex flex-col gap-3.5">
+          <SectionShell no={2} note={PENDING_NOTE} title={`전체 브랜드사 콘텐츠 · ${inRange.length}건`} badge="목록은 옵티팜 제외" pending={pending && pending.length} className="">
+            <ContentGrid list={others} pending={pendingInRange} photos={photos} />
+          </SectionShell>
+          <GrowthCasesPreview />
+        </div>
       </div>
 
       <div className="mt-3.5 grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-3.5 items-start">
