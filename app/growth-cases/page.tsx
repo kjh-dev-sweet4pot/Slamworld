@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
 import { useAccess } from '@/lib/access-context'
+import PlatformIcon from '@/components/v2/PlatformIcon'
 // 숫자는 /api/growth-cases 에서만 받는다 — 화면 번들에 매출이 실리지 않게 타입만 import
 import type { GrowthCase, IntentComment, Month } from '@/lib/growth-cases'
 
@@ -19,7 +20,7 @@ type Data = {
   short: Record<string, string>
 }
 
-const CARD = 'bg-white border border-[#f2ebdd] rounded-[10px] shadow-[0_4px_16px_rgba(30,41,59,.06)]'
+const CARD = 'bg-white border border-[#e5e9f2] rounded-[10px] shadow-[0_4px_16px_rgba(30,41,59,.06)]'
 const man = (v: number) => (v >= 100_000_000 ? `${(v / 100_000_000).toFixed(2)}억` : `${Math.round(v / 10_000).toLocaleString('ko-KR')}만`)
 const short = (v: number) => (v >= 10_000 ? `${(v / 10_000).toFixed(v >= 1_000_000 ? 0 : 1).replace(/\.0$/, '')}만` : v.toLocaleString('ko-KR'))
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? '–' : `${v > 0 ? '+' : ''}${v.toFixed(0)}%`)
@@ -72,7 +73,6 @@ function Inner() {
         </p>
       </header>
 
-      {!partner && data.market ? <MarketStrip d={data} /> : null}
 
       {partner ? (
         <BrandCard c={data.cases[0]} d={data} videos={videos} big />
@@ -96,23 +96,6 @@ function Inner() {
         </>
       )}
     </main>
-  )
-}
-
-function MarketStrip({ d }: { d: Data }) {
-  return (
-    <section className={`${CARD} p-4`}>
-      <p className="text-[13px] font-bold">기준선 · OWM 전체 브랜드 매출</p>
-      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-        {d.months.map(m => (
-          <div key={m} className="rounded-[6px] bg-[#f8fafc] px-3 py-2">
-            <p className="text-[11px] text-[#64748b]">{mLabel(m)}</p>
-            <p className="text-[16px] font-extrabold">{man(d.market![m])}</p>
-            <p className="text-[11px] text-[#64748b]">전월 대비 {pct(d.marketGrowth[m])}</p>
-          </div>
-        ))}
-      </div>
-    </section>
   )
 }
 
@@ -144,7 +127,7 @@ function BrandCard({ c, d, videos, big = false }: { c: Case; d: Data; videos: Re
         <p className="mt-2 text-[14px] font-semibold leading-snug text-white/95">{c.headline}</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-px bg-[#f2ebdd] sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px bg-[#e5e9f2] sm:grid-cols-4">
         <Kpi label={`${mLabel(c.highlight)} 매출 성장`} value={pct(c.salesGrowth[c.highlight])} sub={`시장 ${pct(d.marketGrowth[c.highlight])}`} color={c.color} />
         <Kpi label="콘텐츠" value={`${totPosts}건`} sub="7~11월 게시" color={c.color} />
         <Kpi label="조회수" value={`${short(totViews)}회`} sub="7~11월 합계" color={c.color} />
@@ -171,33 +154,40 @@ function BrandCard({ c, d, videos, big = false }: { c: Case; d: Data; videos: Re
 
         <div className={`grid gap-5 ${big ? 'md:grid-cols-2' : ''}`}>
           <div>
+            <SecTitle>댓글로 본 구매 전환</SecTitle>
+            {match ? <ConversionFlow c={c} d={d} match={match} /> : null}
+            <ul className="grid gap-2.5 sm:grid-cols-2">
+              {comments.slice(0, big ? 12 : 6).map(x => {
+                return (
+                  <li key={x.body} className="flex gap-2.5">
+                    <PlatformIcon platform={x.platform} size={30} />
+                    <div className="min-w-0 flex-1">
+                      <div className="rounded-[14px] rounded-tl-[4px] bg-[#f1f4fa] px-3 py-2">
+                        <p className="text-[13px] leading-snug text-[#1e293b]">{x.body}</p>
+                        {x.ko ? (
+                          <p className="mt-1.5 border-t border-[#dde3ee] pt-1.5 text-[12px] font-medium leading-snug" style={{ color: c.color }}>
+                            {x.ko}
+                          </p>
+                        ) : null}
+                      </div>
+                      <p className="mt-1 pl-1 text-[10.5px] text-[#94a3b8]">
+                        {x.platform}
+                        {x.likes ? ` · ♥ ${x.likes}` : ''}
+                      </p>
+                    </div>
+                  </li>
+                )
+              })}
+              {!comments.length ? <li className="text-[12px] text-[#94a3b8]">대표 댓글 없음</li> : null}
+            </ul>
+          </div>
+          <div>
             <SecTitle>대표 레퍼런스</SecTitle>
             <div className="space-y-2">
               {c.refs.map(r => (
                 <RefCard key={r.url} r={r} video={videos[r.url]} color={c.color} />
               ))}
             </div>
-          </div>
-          <div>
-            <SecTitle>댓글로 본 구매 전환</SecTitle>
-            {match ? <ConversionFlow c={c} d={d} match={match} /> : null}
-            <ul className="space-y-2">
-              {comments.slice(0, big ? 12 : 6).map(x => (
-                <li key={x.body} className="rounded-[6px] border border-[#f2ebdd] px-3 py-2 text-[12.5px]">
-                  <p className="leading-snug">「{x.body}」</p>
-                  {x.ko ? (
-                    <p className="mt-1 text-[12px]" style={{ color: c.color }}>
-                      → {x.ko}
-                    </p>
-                  ) : null}
-                  <p className="mt-0.5 text-[11px] text-[#94a3b8]">
-                    {x.platform}
-                    {x.likes ? ` · 좋아요 ${x.likes}` : ''}
-                  </p>
-                </li>
-              ))}
-              {!comments.length ? <li className="text-[12px] text-[#94a3b8]">대표 댓글 없음</li> : null}
-            </ul>
           </div>
         </div>
 
@@ -305,8 +295,33 @@ function ViewsVsSales({ c, d }: { c: Case; d: Data }) {
   const ph = (v: number) => (v / maxV) * (H - pad.t - pad.b) * 0.9
   const sy = (v: number) => pad.t + (1 - v / maxS) * (H - pad.t - pad.b) * 0.9
   const label = (i: number) => (c.sales ? man(line[i]) : i === 0 ? '' : pct(c.salesGrowth[d.months[i]]))
+  // 콘텐츠 업로드 시작 달 — 이전/이후를 나눠 이후 성장세를 강조
+  const fi = d.months.findIndex(m => (c.posts[m] ?? 0) > 0)
+  const split = fi > 0
+  const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0)
+  const before = split ? avg(line.slice(0, fi)) : 0
+  const after = split ? avg(line.slice(fi)) : 0
+  const lift = before ? Math.round((after / before - 1) * 100) : null
+  const bx = split ? cx(fi) - cw / 2 : 0
+  const pts = (from: number, to: number) => line.slice(from, to).map((v, k) => `${cx(from + k)},${sy(v)}`).join(' ')
   return (
+    <div>
+    {split && lift != null ? (
+      <p className="mb-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-extrabold text-white" style={{ background: c.color }}>
+        콘텐츠 업로드 후 월평균 매출 {lift >= 0 ? '+' : ''}{lift}%
+        <span className="font-semibold text-white/85">({mLabel(d.months[fi])}~ vs 이전)</span>
+      </p>
+    ) : null}
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${c.brand} 콘텐츠 조회수와 매출`}>
+      {split ? (
+        <g>
+          <rect x={bx} y={2} width={W - pad.r - bx} height={H - pad.b - 2} rx="6" fill={c.color} fillOpacity="0.07" />
+          <line x1={bx} x2={bx} y1={2} y2={H - pad.b} stroke={c.color} strokeWidth="1.5" strokeDasharray="4 3" />
+          <text x={bx + 5} y={12} fontSize="9.5" fontWeight="800" fill={c.color}>
+            콘텐츠 업로드 시작 →
+          </text>
+        </g>
+      ) : null}
       {d.months.map((m, i) => (
         <g key={m}>
           <rect x={cx(i) - 14} y={H - pad.b - ph(vOf(m))} width="28" height={Math.max(1, ph(vOf(m)))} rx="3" fill={c.color} fillOpacity="0.22" />
@@ -331,23 +346,35 @@ function ViewsVsSales({ c, d }: { c: Case; d: Data }) {
           ) : null}
         </g>
       ))}
-      <polyline points={line.map((v, i) => `${cx(i)},${sy(v)}`).join(' ')} fill="none" stroke="#1e293b" strokeWidth="2" />
-      {line.map((v, i) => (
-        <g key={i}>
-          <circle cx={cx(i)} cy={sy(v)} r="3.5" fill="#1e293b" />
-          <text x={cx(i)} y={sy(v) - 7} textAnchor="middle" fontSize="9.5" fill="#1e293b" fontWeight="700" stroke="#fff" strokeWidth="3" paintOrder="stroke">
-            {label(i)}
-          </text>
-        </g>
-      ))}
+      {split ? (
+        <>
+          <polyline points={pts(0, fi + 1)} fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="3 3" />
+          <polyline points={pts(fi, line.length)} fill="none" stroke={c.color} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      ) : (
+        <polyline points={pts(0, line.length)} fill="none" stroke="#1e293b" strokeWidth="2" />
+      )}
+      {line.map((v, i) => {
+        const post = split && i >= fi
+        const col = !split ? '#1e293b' : post ? c.color : '#94a3b8'
+        return (
+          <g key={i}>
+            <circle cx={cx(i)} cy={sy(v)} r={post ? 4.5 : 3.5} fill={col} stroke="#fff" strokeWidth={post ? 1.5 : 0} />
+            <text x={cx(i)} y={sy(v) - 8} textAnchor="middle" fontSize={post ? 10.5 : 9.5} fill={post ? c.color : '#64748b'} fontWeight={post ? 800 : 600} stroke="#fff" strokeWidth="3" paintOrder="stroke">
+              {label(i)}
+            </text>
+          </g>
+        )
+      })}
     </svg>
+    </div>
   )
 }
 
 function RefCard({ r, video, color }: { r: Case['refs'][number]; video?: string; color: string }) {
   const [play, setPlay] = useState(false)
   return (
-    <div className="rounded-[6px] border border-[#f2ebdd] px-3 py-2">
+    <div className="rounded-[6px] border border-[#e5e9f2] px-3 py-2">
       <div className="flex items-baseline justify-between gap-2 text-[13px]">
         <span className="truncate font-semibold">
           {r.handle} <span className="font-normal text-[#94a3b8]">· {PF[r.platform]} · {r.date.slice(5).replace('-', '/')}</span>
