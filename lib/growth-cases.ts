@@ -349,7 +349,6 @@ export const INTENT_COMMENTS: IntentComment[] = [
   { group: 'bought', body: 'Another pharmacy finds 😍 love Dr Lienjang products though', ko: '닥터리엔장 제품 정말 좋아요', platform: 'IG', brand: '닥터리엔장 · RXme · 옵티팜' },
   { group: 'bought', body: '之前买过同品牌的面膜巨巨巨补水！', ko: '같은 브랜드 마스크 샀었는데 엄청 촉촉해요', platform: '샤오홍슈', brand: '닥터리엔장 · 옵티팜' },
   { group: 'bought', body: '这个面膜我用过', ko: '이 마스크 써봤어요', platform: '샤오홍슈', brand: '닥터리엔장 · 텔로액트 · 옵티팜' },
-  { group: 'asking', body: '我也好想去买，我是不会放弃去小韩的', ko: '나도 사러 가고 싶어요', platform: '샤오홍슈', brand: '토코보' },
 
 ]
 
