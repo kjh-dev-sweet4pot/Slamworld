@@ -48,6 +48,8 @@ export interface GrowthCase {
   eng: Partial<Record<Month, Eng>>
   /** 회원사 로그인 브랜드명 (lib/access-server PARTNER_LOGIN_SLUGS 값). 없으면 회원사 화면 없음 */
   partner?: string
+  /** 로고 (public/brands, BP와 같은 파일) — 없으면 이니셜 */
+  logo?: string
   /** 카드 대표색 (브랜드 컬러 — 확정되면 교체) */
   color: string
   /** A = 매출 전환 근거 강함, B = 가능성 있음(단서 포함) */
@@ -82,6 +84,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     posts: { '2026-07': 0, '2026-08': 0, '2026-09': 117, '2026-10': 18, '2026-11': 12 },
     eng: { '2026-09': { v: 2445041, l: 10516, s: 2915, sh: 2931, c: 410 }, '2026-10': { v: 3113486, l: 24512, s: 412, sh: 1472, c: 227 }, '2026-11': { v: 272654, l: 1071, s: 508, sh: 314, c: 115 } },
     partner: 'Rxme',
+    logo: '/brands/rxme.png',
     color: '#1d4ed8',
     tier: 'A',
     summary: '9월 117건 → 10월 +29% (시장 +15%)',
@@ -107,6 +110,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     posts: { '2026-07': 0, '2026-08': 0, '2026-09': 100, '2026-10': 1, '2026-11': 5 },
     eng: { '2026-09': { v: 375560, l: 3191, s: 653, sh: 207, c: 128 }, '2026-10': { v: 9711, l: 323, s: 60, sh: 18, c: 3 }, '2026-11': { v: 143200, l: 688, s: 433, sh: 2, c: 28 } },
     partner: '토코보',
+    logo: '/brands/tocobo.png',
     color: '#ea580c',
     tier: 'A',
     summary: '9월 100건 → 10월 +42% (시장 +15%)',
@@ -156,6 +160,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     sales: { '2026-07': 20_350_000, '2026-08': 48_780_000, '2026-09': 77_780_000, '2026-10': 154_000_000, '2026-11': 339_000_000 },
     posts: { '2026-07': 9, '2026-08': 3, '2026-09': 0, '2026-10': 0, '2026-11': 0 },
     eng: { '2026-07': { v: 428108, l: 779, s: 897, sh: 97, c: 106 }, '2026-08': { v: 13940, l: 713, s: 73, sh: 34, c: 26 } },
+    logo: '/brands/pyderin.png',
     color: '#0891b2',
     tier: 'B',
     summary: '6~7월 15건 → 8월 +140% (시장 +46%) — 초기 불씨',
@@ -181,6 +186,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     posts: { '2026-07': 0, '2026-08': 123, '2026-09': 122, '2026-10': 20, '2026-11': 1 },
     eng: { '2026-08': { v: 1729892, l: 13073, s: 6295, sh: 1278, c: 380 }, '2026-09': { v: 2667562, l: 10663, s: 2909, sh: 2942, c: 407 }, '2026-10': { v: 503789, l: 5513, s: 2412, sh: 276, c: 226 }, '2026-11': { v: 26200, l: 128, s: 37, sh: 0, c: 3 } },
     partner: '닥터 리앤장',
+    logo: '/brands/drlienjang.png',
     color: '#be123c',
     tier: 'B',
     summary: '8월 123건 → 같은 달 +70% (시장 +46%), OWM 매출 1위 유지',
@@ -206,6 +212,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     posts: { '2026-07': 2, '2026-08': 158, '2026-09': 116, '2026-10': 0, '2026-11': 0 },
     eng: { '2026-07': { v: 26400, l: 121, s: 6, sh: 14, c: 11 }, '2026-08': { v: 2750079, l: 14456, s: 5249, sh: 502, c: 539 }, '2026-09': { v: 435878, l: 3965, s: 681, sh: 984, c: 229 } },
     partner: 'TeloAct',
+    logo: '/brands/teloact.png',
     color: '#7c3aed',
     tier: 'B',
     summary: '8월 158건 → 9월 +62% (시장 +17%), 콘텐츠 중단 후 11월 −32%',
@@ -330,16 +337,31 @@ export const INTENT_COMMENTS: IntentComment[] = [
   { group: 'spread', body: '📍 옵티마 웰니스 뮤지엄 약국 강남점 複製上面就可以查到了 如果沒辦法複製 可以私訊我傳給你地址！！', ko: '위 이름 복사하면 찾을 수 있어요, 안 되면 DM 주세요!', platform: 'IG', brand: '피더린', likes: 28 },
   { group: 'spread', body: '📍OWM 부산남포점 부산 중구 광복로70 · 原来釜山也有OWM啦', ko: '부산에도 OWM이 있었네', platform: '샤오홍슈', brand: '텔로액트' },
   { group: 'spread', body: '店铺: OPTIMA WELLNESS MUSEUM 位置: 서울 중구 명동10길 25-1 1층', ko: '명동점 주소 공유', platform: '샤오홍슈', brand: '텔로액트 · 옵티팜 · 닥터리엔장' },
+  { group: 'bought', body: 'I love this brand so much 😍 I discovered it at pharmacies and its so so good', ko: '약국에서 알게 된 브랜드, 정말 좋아요', platform: 'IG', brand: 'RXme' },
+  { group: 'bought', body: "tried this before & i'm still inlove !", ko: '써봤는데 아직도 반했어요', platform: 'IG', brand: 'RXme' },
+  { group: 'asking', body: 'need this wrinkle duo', ko: '이 주름 듀오 갖고 싶어요', platform: 'IG', brand: 'RXme' },
+  { group: 'asking', body: '哪里买呀，多少钱', ko: '어디서 사요, 얼마예요?', platform: '샤오홍슈', brand: '옵티팜 · 텔로액트 · 닥터리엔장' },
+  { group: 'asking', body: '宝宝后面那个补剂药店多少💰呀', ko: '뒤에 그 영양제 약국에서 얼마예요?', platform: '샤오홍슈', brand: '옵티팜 · 텔로액트 · 닥터리엔장' },
+  { group: 'asking', body: '这有连接吗还是代购？', ko: '구매 링크 있어요, 아니면 대리구매?', platform: '샤오홍슈', brand: '텔로액트 · 옵티팜 · 닥터리엔장' },
+  { group: 'asking', body: '能蹲一个店铺地址吗？', ko: '매장 주소 좀 알려줄 수 있어요?', platform: '샤오홍슈', brand: '텔로액트 · 옵티팜 · 닥터리엔장' },
+  { group: 'bought', body: '喜歡😍😍下次還買', ko: '좋아요, 다음에도 살래요', platform: 'IG', brand: '피더린' },
+  { group: 'asking', body: 'Qoo10で早速チェックしてみます😆', ko: 'Qoo10에서 바로 찾아볼게요', platform: 'IG', brand: '피더린' },
+  { group: 'bought', body: 'Another pharmacy finds 😍 love Dr Lienjang products though', ko: '닥터리엔장 제품 정말 좋아요', platform: 'IG', brand: '닥터리엔장 · RXme · 옵티팜' },
+  { group: 'bought', body: '之前买过同品牌的面膜巨巨巨补水！', ko: '같은 브랜드 마스크 샀었는데 엄청 촉촉해요', platform: '샤오홍슈', brand: '닥터리엔장 · 옵티팜' },
+  { group: 'bought', body: '这个面膜我用过', ko: '이 마스크 써봤어요', platform: '샤오홍슈', brand: '닥터리엔장 · 텔로액트 · 옵티팜' },
+  { group: 'asking', body: '我也好想去买，我是不会放弃去小韩的', ko: '나도 사러 가고 싶어요', platform: '샤오홍슈', brand: '토코보' },
+
 ]
 
 /** 회원사별 구매 의향 댓글(구매처문의+구매인증) — 많았던 달 → 다음 달 매출 */
-export const INTENT_MATCH: { brand: string; peak: string; next: string; after: string; ok: boolean }[] = [
-  { brand: '토코보', peak: '9월 10개', next: '10월 +42% (시장 대비 +27%p)', after: '10월 2개 → 11월 +7%', ok: true },
-  { brand: '옵티팜', peak: '8월 33개 · 9월 28개', next: '10월 +41% (+26%p)', after: '10월 20개 → 11월 −13%', ok: true },
-  { brand: 'RXme', peak: '9월 16개', next: '10월 +29% (+14%p)', after: '11월 21개로 다시 증가', ok: true },
-  { brand: '텔로액트', peak: '8월 44개', next: '9월 +62% (+45%p)', after: '10월 3개 → 11월 −32%', ok: true },
-  { brand: '피더린', peak: '8월 21개', next: '9월 +59% (+42%p)', after: '이후 성장 지속', ok: true },
-  { brand: '닥터리엔장', peak: '8월 35개', next: '9월 −4% (−21%p)', after: '예외 — 경쟁 브랜드에 밀림', ok: false },
+/** total = 7~11월 구매 의향 댓글 누적(구매처문의+구매인증, 여러 브랜드 콘텐츠는 각 브랜드에 모두 셈) */
+export const INTENT_MATCH: { brand: string; peak: string; next: string; after: string; ok: boolean; total: number }[] = [
+  { brand: '토코보', total: 15, peak: '9월 10개', next: '10월 +42% (시장 대비 +27%p)', after: '10월 2개 → 11월 +7%', ok: true },
+  { brand: '옵티팜', total: 95, peak: '8월 33개 · 9월 28개', next: '10월 +41% (+26%p)', after: '10월 20개 → 11월 −13%', ok: true },
+  { brand: 'RXme', total: 49, peak: '9월 16개', next: '10월 +29% (+14%p)', after: '11월 21개로 다시 증가', ok: true },
+  { brand: '텔로액트', total: 70, peak: '8월 44개', next: '9월 +62% (+45%p)', after: '10월 3개 → 11월 −32%', ok: true },
+  { brand: '피더린', total: 44, peak: '8월 21개', next: '9월 +59% (+42%p)', after: '이후 성장 지속', ok: true },
+  { brand: '닥터리엔장', total: 75, peak: '8월 35개', next: '9월 −4% (−21%p)', after: '예외 — 경쟁 브랜드에 밀림', ok: false },
 ]
 
 /** 사례 key → 댓글·매칭 표에 쓰인 짧은 브랜드명 */

@@ -13,7 +13,7 @@ type Data = {
   market?: Record<Month, number>
   marketGrowth: Record<Month, number | null>
   cases: Case[]
-  intentMatch: { brand: string; peak: string; next: string; after: string; ok: boolean }[]
+  intentMatch: { brand: string; peak: string; next: string; after: string; ok: boolean; total: number }[]
   intentComments: IntentComment[]
   optipharmWeekly: { week: string; sales: number | null; share: number; posts: number | null }[]
   short: Record<string, string>
@@ -129,7 +129,12 @@ function BrandCard({ c, d, videos, big = false }: { c: Case; d: Data; videos: Re
       <div className="px-5 py-4 text-white" style={{ background: `linear-gradient(135deg, ${c.color}, ${c.color}cc)` }}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-[15px] font-extrabold">{name.slice(0, 1)}</span>
+            {c.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={c.logo} alt={`${c.brand} 로고`} className="h-10 w-10 rounded-full bg-white object-contain p-1" />
+            ) : (
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-[15px] font-extrabold">{name.slice(0, 1)}</span>
+            )}
             <h3 className={`${big ? 'text-[24px]' : 'text-[20px]'} font-extrabold`}>{c.brand}</h3>
           </div>
           <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold">
@@ -175,14 +180,9 @@ function BrandCard({ c, d, videos, big = false }: { c: Case; d: Data; videos: Re
           </div>
           <div>
             <SecTitle>댓글로 본 구매 전환</SecTitle>
-            {match ? (
-              <div className="mb-2 rounded-[6px] bg-[#f8fafc] px-3 py-2 text-[13px]">
-                구매 의향 댓글 <b>{match.peak}</b> → <b className={match.ok ? 'text-emerald-700' : 'text-red-600'}>{match.next}</b>
-                <span className="block text-[12px] text-[#64748b]">{match.after}</span>
-              </div>
-            ) : null}
+            {match ? <ConversionFlow c={c} d={d} match={match} /> : null}
             <ul className="space-y-2">
-              {comments.slice(0, big ? 8 : 4).map(x => (
+              {comments.slice(0, big ? 12 : 6).map(x => (
                 <li key={x.body} className="rounded-[6px] border border-[#f2ebdd] px-3 py-2 text-[12.5px]">
                   <p className="leading-snug">「{x.body}」</p>
                   {x.ko ? (
@@ -395,6 +395,57 @@ function OptipharmWeekly({ d, color }: { d: Data; color: string }) {
           </tbody>
         </table>
       </div>
+    </div>
+  )
+}
+
+/**
+ * 매출 전환 흐름 강조: ① 콘텐츠(그 달 게시·조회) → ② 구매 의향 댓글 → ③ 다음 달 매출(시장 대비)
+ * 구매 의향 피크 달을 기준으로 같은 달 콘텐츠, 다음 달 매출을 맞춰 보여준다.
+ */
+function ConversionFlow({ c, d, match }: { c: Case; d: Data; match: Data['intentMatch'][number] }) {
+  const peakM = Number(match.peak.match(/(\d+)월/)?.[1] ?? 0)
+  const pm = d.months.find(m => Number(m.slice(5)) === peakM)
+  const nm = pm ? d.months[d.months.indexOf(pm) + 1] : undefined
+  const views = pm ? c.eng[pm]?.v ?? 0 : 0
+  const posts = pm ? c.posts[pm] : 0
+  const g = nm ? c.salesGrowth[nm] : null
+  const mk = nm ? d.marketGrowth[nm] : null
+  const diff = g !== null && mk !== null ? g - mk : null
+  const step = 'flex-1 rounded-[8px] px-3 py-2.5 text-center'
+  const arrow = <span className="self-center text-[18px] font-bold" style={{ color: c.color }}>→</span>
+  return (
+    <div className="mb-3">
+      <div className="flex items-stretch gap-1.5">
+        <div className={step} style={{ background: `${c.color}14` }}>
+          <p className="text-[10.5px] font-semibold text-[#64748b]">① {peakM}월 콘텐츠</p>
+          <p className="text-[18px] font-extrabold tabular-nums" style={{ color: c.color }}>
+            {posts ? `${posts}건` : '–'}
+          </p>
+          <p className="text-[10.5px] text-[#64748b]">{views ? `조회 ${short(views)}` : '콘텐츠 누적 효과'}</p>
+        </div>
+        {arrow}
+        <div className={step} style={{ background: `${c.color}22` }}>
+          <p className="text-[10.5px] font-semibold text-[#64748b]">② 구매 의향 댓글</p>
+          <p className="text-[18px] font-extrabold tabular-nums" style={{ color: c.color }}>
+            {match.total}개
+          </p>
+          <p className="text-[10.5px] text-[#64748b]">7~11월 누적 · {match.peak} 집중</p>
+        </div>
+        {arrow}
+        <div className={step} style={{ background: match.ok ? c.color : '#fee2e2' }}>
+          <p className={`text-[10.5px] font-semibold ${match.ok ? 'text-white/85' : 'text-red-700'}`}>③ {nm ? `${Number(nm.slice(5))}월` : '다음 달'} 매출</p>
+          <p className={`text-[22px] font-extrabold tabular-nums ${match.ok ? 'text-white' : 'text-red-700'}`}>{pct(g)}</p>
+          <p className={`text-[10.5px] ${match.ok ? 'text-white/85' : 'text-red-700'}`}>
+            시장 {pct(mk)}
+            {diff !== null ? ` · ${diff > 0 ? '+' : ''}${diff.toFixed(0)}%p` : ''}
+          </p>
+        </div>
+      </div>
+      <p className="mt-1.5 text-[11.5px] text-[#64748b]">
+        {match.ok ? '콘텐츠 → 구매 의향 댓글 → 다음 달 매출이 시장보다 빠르게 성장. ' : ''}
+        {match.after}
+      </p>
     </div>
   )
 }

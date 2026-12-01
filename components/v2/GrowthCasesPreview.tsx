@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useAccess } from '@/lib/access-context'
 
-type PreviewCase = { key: string; brand: string; tier: 'A' | 'B'; color: string; summary: string; headline: string; highlight: string; salesGrowth: Record<string, number | null> }
+type PreviewCase = { key: string; brand: string; tier: 'A' | 'B'; color: string; logo?: string; summary: string; headline: string; highlight: string; salesGrowth: Record<string, number | null> }
 type PreviewData = { mode: 'full' | 'partner'; cases: PreviewCase[]; marketGrowth: Record<string, number | null> }
 
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? '–' : `${v > 0 ? '+' : ''}${v.toFixed(0)}%`)
@@ -44,7 +44,13 @@ export default function GrowthCasesPreview() {
         </div>
         <div className="mt-2 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[22px] font-extrabold">{c.brand}</p>
+            <p className="flex items-center gap-2 truncate text-[22px] font-extrabold">
+              {c.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.logo} alt="" className="h-8 w-8 shrink-0 rounded-full bg-white object-contain p-0.5" />
+              ) : null}
+              {c.brand}
+            </p>
             <p className="mt-0.5 text-[12.5px] text-white/90">{c.summary}</p>
           </div>
           <div className="shrink-0 text-right">
