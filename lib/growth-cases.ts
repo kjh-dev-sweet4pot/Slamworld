@@ -2,7 +2,7 @@
  * 브랜드슬램 마케팅 → 회원사 매출 성장 사례 (내부용).
  * 매출 출처: OWM 리포트(report.optimacare.co.kr) 「브랜드 분석」 ERP 매칭 기준 월 매출 · 2026-11-30 15:32 스냅샷.
  *   11월은 29일까지. 브랜드 분석은 전체 매출의 약 62%(ERP 매칭분)만 집계.
- * 콘텐츠 출처: BoardingPass ai_contents (발행완료, 게시일 기준).
+ * 콘텐츠 출처: BoardingPass ai_contents (발행완료, 게시일 기준). 11월 지표 12/01 재수집 반영.
  * 숫자를 바꿀 땐 OWM 리포트에서 다시 읽어 이 파일만 고친다.
  */
 
@@ -82,7 +82,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     launchEffect: false,
     sales: { '2026-07': 17610000, '2026-08': 26_740_000, '2026-09': 25_140_000, '2026-10': 32_380_000, '2026-11': 31_940_000 },
     posts: { '2026-07': 0, '2026-08': 0, '2026-09': 117, '2026-10': 18, '2026-11': 12 },
-    eng: { '2026-09': { v: 2445041, l: 10516, s: 2915, sh: 2931, c: 410 }, '2026-10': { v: 3113486, l: 24512, s: 412, sh: 1472, c: 227 }, '2026-11': { v: 272654, l: 1071, s: 508, sh: 314, c: 115 } },
+    eng: { '2026-09': { v: 2445041, l: 10516, s: 2915, sh: 2931, c: 410 }, '2026-10': { v: 3113486, l: 24512, s: 412, sh: 1472, c: 227 }, '2026-11': { v: 247371, l: 2077, s: 843, sh: 320, c: 193 } },
     partner: 'Rxme',
     logo: '/brands/rxme.png',
     color: '#1d4ed8',
@@ -108,7 +108,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     launchEffect: false,
     sales: { '2026-07': 7750000, '2026-08': 11_040_000, '2026-09': 12_550_000, '2026-10': 17_850_000, '2026-11': 19_120_000 },
     posts: { '2026-07': 0, '2026-08': 0, '2026-09': 100, '2026-10': 1, '2026-11': 5 },
-    eng: { '2026-09': { v: 375560, l: 3191, s: 653, sh: 207, c: 128 }, '2026-10': { v: 9711, l: 323, s: 60, sh: 18, c: 3 }, '2026-11': { v: 143200, l: 688, s: 433, sh: 2, c: 28 } },
+    eng: { '2026-09': { v: 375560, l: 3191, s: 653, sh: 207, c: 128 }, '2026-10': { v: 9711, l: 323, s: 60, sh: 18, c: 3 }, '2026-11': { v: 135333, l: 1549, s: 757, sh: 6, c: 75 } },
     partner: '토코보',
     logo: '/brands/tocobo.png',
     color: '#ea580c',
@@ -134,7 +134,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     launchEffect: true,
     sales: { '2026-07': 0, '2026-08': 490_000, '2026-09': 235_000_000, '2026-10': 331_000_000, '2026-11': 281_000_000 },
     posts: { '2026-07': 0, '2026-08': 118, '2026-09': 135, '2026-10': 29, '2026-11': 8 },
-    eng: { '2026-08': { v: 1593679, l: 8862, s: 2681, sh: 397, c: 351 }, '2026-09': { v: 2742401, l: 11407, s: 3010, sh: 3697, c: 518 }, '2026-10': { v: 534241, l: 6011, s: 2558, sh: 324, c: 282 }, '2026-11': { v: 199234, l: 963, s: 495, sh: 12, c: 72 } },
+    eng: { '2026-08': { v: 1593679, l: 8862, s: 2681, sh: 397, c: 351 }, '2026-09': { v: 2742401, l: 11407, s: 3010, sh: 3697, c: 518 }, '2026-10': { v: 534241, l: 6011, s: 2558, sh: 324, c: 282 }, '2026-11': { v: 173951, l: 1969, s: 830, sh: 18, c: 150 } },
     partner: '옵티팜',
     color: '#0f766e',
     tier: 'A',
@@ -184,7 +184,7 @@ export const GROWTH_CASES: GrowthCase[] = [
     launchEffect: false,
     sales: { '2026-07': 271_000_000, '2026-08': 460_000_000, '2026-09': 441_000_000, '2026-10': 390_000_000, '2026-11': 365_000_000 },
     posts: { '2026-07': 0, '2026-08': 123, '2026-09': 122, '2026-10': 20, '2026-11': 1 },
-    eng: { '2026-08': { v: 1729892, l: 13073, s: 6295, sh: 1278, c: 380 }, '2026-09': { v: 2667562, l: 10663, s: 2909, sh: 2942, c: 407 }, '2026-10': { v: 503789, l: 5513, s: 2412, sh: 276, c: 226 }, '2026-11': { v: 26200, l: 128, s: 37, sh: 0, c: 3 } },
+    eng: { '2026-08': { v: 1729892, l: 13073, s: 6295, sh: 1278, c: 380 }, '2026-09': { v: 2667562, l: 10663, s: 2909, sh: 2942, c: 407 }, '2026-10': { v: 503789, l: 5513, s: 2412, sh: 276, c: 226 }, '2026-11': { v: 13167, l: 131, s: 38, sh: 1, c: 27 } },
     partner: '닥터 리앤장',
     logo: '/brands/drlienjang.png',
     color: '#be123c',
@@ -230,21 +230,26 @@ export const GROWTH_CASES: GrowthCase[] = [
   },
 ]
 
-/** 옵티팜 주별 매출(원)·OWM 전체 대비 비중 — 옵티팜 PB 일별 매출 합산 */
-export const OPTIPHARM_WEEKLY: { week: string; sales: number; share: number; posts: number | null }[] = [
-  { week: '8/31', sales: 8_680_000, share: 1.0, posts: 0 },
-  { week: '9/7', sales: 51_590_000, share: 5.9, posts: 1 },
-  { week: '9/14', sales: 73_800_000, share: 8.3, posts: 2 },
-  { week: '9/21', sales: 80_640_000, share: 9.2, posts: 59 },
-  { week: '9/28', sales: 84_940_000, share: 9.0, posts: 74 },
-  { week: '10/5', sales: 81_200_000, share: 8.9, posts: null },
-  { week: '10/12', sales: 78_450_000, share: 8.5, posts: null },
-  { week: '10/19', sales: 81_340_000, share: 8.5, posts: null },
-  { week: '10/26', sales: 71_550_000, share: 7.6, posts: null },
-  { week: '11/2', sales: 74_180_000, share: 7.4, posts: null },
-  { week: '11/9', sales: 85_510_000, share: 7.6, posts: null },
-  { week: '11/16', sales: 62_480_000, share: 6.0, posts: null },
-  { week: '11/23', sales: 64_240_000, share: 6.1, posts: null },
+/** 주별 인게이지(발행완료 옵티팜 콘텐츠 합) — v조회·l좋아요·s저장·c댓글. 상호작용 = l+s+c */
+export type WeekEng = { v: number; l: number; s: number; c: number }
+/** 옵티팜 주별 매출(원)·OWM 전체 대비 비중 · 그 주 게시 수 · 인게이지.
+ * posts·eng = slamworld.contents(발행완료, posted_date 월~일 주, 옵티팜) 집계 — 2026-12-01 기준 스냅샷.
+ * (샤오홍슈는 조회수 미측정이라 v=0인 주가 많음 → 인게이지는 상호작용 l+s+c로 보는 게 정확) */
+export type WeekRow = { week: string; sales: number; share: number; posts: number | null; eng: WeekEng }
+export const OPTIPHARM_WEEKLY: WeekRow[] = [
+  { week: '8/31', sales: 8_680_000, share: 1.0, posts: 0, eng: { v: 0, l: 0, s: 0, c: 0 } },
+  { week: '9/7', sales: 51_590_000, share: 5.9, posts: 1, eng: { v: 0, l: 218, s: 110, c: 1 } },
+  { week: '9/14', sales: 73_800_000, share: 8.3, posts: 4, eng: { v: 0, l: 3_694, s: 1_296, c: 202 } },
+  { week: '9/21', sales: 80_640_000, share: 9.2, posts: 60, eng: { v: 15_145, l: 3_322, s: 1_351, c: 124 } },
+  { week: '9/28', sales: 84_940_000, share: 9.0, posts: 83, eng: { v: 1_802_592, l: 9_615, s: 2_086, c: 393 } },
+  { week: '10/5', sales: 81_200_000, share: 8.9, posts: 2, eng: { v: 1_655, l: 395, s: 58, c: 27 } },
+  { week: '10/12', sales: 78_450_000, share: 8.5, posts: 0, eng: { v: 0, l: 0, s: 0, c: 0 } },
+  { week: '10/19', sales: 81_340_000, share: 8.5, posts: 11, eng: { v: 37_486, l: 3_656, s: 1_849, c: 112 } },
+  { week: '10/26', sales: 71_550_000, share: 7.6, posts: 20, eng: { v: 27_550, l: 4_622, s: 1_706, c: 199 } },
+  { week: '11/2', sales: 74_180_000, share: 7.4, posts: 2, eng: { v: 1_034, l: 23, s: 2, c: 21 } },
+  { week: '11/9', sales: 85_510_000, share: 7.6, posts: 6, eng: { v: 5_481, l: 244, s: 16, c: 0 } },
+  { week: '11/16', sales: 62_480_000, share: 6.0, posts: 3, eng: { v: 0, l: 1_323, s: 522, c: 16 } },
+  { week: '11/23', sales: 64_240_000, share: 6.1, posts: 12, eng: { v: 0, l: 266, s: 67, c: 35 } },
 ]
 
 export const growth = (s: Record<Month, number>, m: Month) => {
