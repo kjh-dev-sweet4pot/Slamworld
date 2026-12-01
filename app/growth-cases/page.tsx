@@ -16,7 +16,7 @@ type Data = {
   cases: Case[]
   intentMatch: { brand: string; peak: string; next: string; after: string; ok: boolean; total: number }[]
   intentComments: IntentComment[]
-  optipharmWeekly: { week: string; sales: number | null; share: number; posts: number | null }[]
+  optipharmWeekly: { week: string; sales: number | null; share: number; posts: number | null; eng: { v: number; l: number; s: number; c: number } }[]
   short: Record<string, string>
 }
 
@@ -402,13 +402,25 @@ function RefCard({ r, video, color }: { r: Case['refs'][number]; video?: string;
 }
 
 function OptipharmWeekly({ d, color }: { d: Data; color: string }) {
+  const nf = (n: number) => n.toLocaleString('ko-KR')
   return (
     <div>
-      <SecTitle>주별 OWM 매출 비중 · 게시 수</SecTitle>
+      <SecTitle>주별 OWM 매출 비중 · 게시 수 · 인게이지</SecTitle>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[420px] text-[12.5px]">
+        <table className="w-full min-w-[480px] text-[12.5px]">
+          <thead>
+            <tr className="text-[11px] text-[#94a3b8]">
+              <td className="py-1">주(월~)</td>
+              {d.optipharmWeekly.some(w => w.sales !== null) ? <td>매출</td> : null}
+              <td colSpan={2}>OWM 내 비중</td>
+              <td className="text-right">게시</td>
+              <td className="text-right">인게이지(♡+저장+댓글)</td>
+            </tr>
+          </thead>
           <tbody>
-            {d.optipharmWeekly.map(w => (
+            {d.optipharmWeekly.map(w => {
+              const inter = w.eng.l + w.eng.s + w.eng.c
+              return (
               <tr key={w.week} className="border-b border-[#f8f4ec]">
                 <td className="w-16 py-1">{w.week}~</td>
                 {w.sales !== null ? <td className="w-20 tabular-nums">{man(w.sales)}</td> : null}
@@ -417,11 +429,18 @@ function OptipharmWeekly({ d, color }: { d: Data; color: string }) {
                   <div className="h-2 rounded-full" style={{ width: `${(w.share / 10) * 100}%`, background: color }} />
                 </td>
                 <td className={`w-10 text-right tabular-nums ${w.posts && w.posts > 20 ? 'font-bold' : 'text-[#94a3b8]'}`}>{w.posts ?? '·'}</td>
+                <td className="w-28 text-right tabular-nums text-[#475569]"
+                  title={`조회 ${nf(w.eng.v)} · 좋아요 ${nf(w.eng.l)} · 저장 ${nf(w.eng.s)} · 댓글 ${nf(w.eng.c)}`}>
+                  {inter ? nf(inter) : '·'}
+                  {w.eng.v ? <span className="text-[10px] text-[#94a3b8]"> · 조회 {nf(w.eng.v)}</span> : null}
+                </td>
               </tr>
-            ))}
+              )
+            })}
           </tbody>
         </table>
       </div>
+      <p className="mt-1 text-[11px] text-[#94a3b8]">인게이지 = 그 주 발행완료 옵티팜 콘텐츠의 좋아요+저장+댓글 합(샤오홍슈는 조회수 미측정이라 조회는 참고값). 2026-12-01 기준.</p>
     </div>
   )
 }
@@ -431,7 +450,9 @@ function OptipharmWeekly({ d, color }: { d: Data; color: string }) {
  * 구매 의향 피크 달을 기준으로 같은 달 콘텐츠, 다음 달 매출을 맞춰 보여준다.
  */
 function ConversionFlow({ c, d, match }: { c: Case; d: Data; match: Data['intentMatch'][number] }) {
-  const peakM = Number(match.peak.match(/(\d+)월/)?.[1] ?? 0)
+  // peak 문자열에 여러 달이 있으면 마지막(가장 늦은) 달 기준 — 입점 직후 0 근처 기준달을 피해 다음 달 성장률이 폭주하지 않게
+  const peakNums = [...match.peak.matchAll(/(\d+)월/g)].map(x => Number(x[1]))
+  const peakM = peakNums.length ? peakNums[peakNums.length - 1] : 0
   const pm = d.months.find(m => Number(m.slice(5)) === peakM)
   const nm = pm ? d.months[d.months.indexOf(pm) + 1] : undefined
   const views = pm ? c.eng[pm]?.v ?? 0 : 0
@@ -453,11 +474,11 @@ function ConversionFlow({ c, d, match }: { c: Case; d: Data; match: Data['intent
         </div>
         {arrow}
         <div className={step} style={{ background: `${c.color}22` }}>
-          <p className="text-[10.5px] font-semibold text-[#64748b]">② 구매 의향 댓글</p>
+          <p className="text-[10.5px] font-semibold text-[#64748b]">② 구매·관심 댓글</p>
           <p className="text-[18px] font-extrabold tabular-nums" style={{ color: c.color }}>
             {match.total}개
           </p>
-          <p className="text-[10.5px] text-[#64748b]">7~11월 누적 · {match.peak} 집중</p>
+          <p className="text-[10.5px] text-[#64748b]">7~11월 누적(구매처문의·인증·질문) · {match.peak} 집중</p>
         </div>
         {arrow}
         <div className={step} style={{ background: match.ok ? c.color : '#fee2e2' }}>
@@ -470,7 +491,7 @@ function ConversionFlow({ c, d, match }: { c: Case; d: Data; match: Data['intent
         </div>
       </div>
       <p className="mt-1.5 text-[11.5px] text-[#64748b]">
-        {match.ok ? '콘텐츠 → 구매 의향 댓글 → 다음 달 매출이 시장보다 빠르게 성장. ' : ''}
+        {match.ok ? '콘텐츠 → 구매·관심 댓글 → 다음 달 매출이 시장보다 빠르게 성장. ' : ''}
         {match.after}
       </p>
     </div>
