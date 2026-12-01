@@ -5,9 +5,9 @@ const PUBLIC = ['/api/session']
 /** 자체 Bearer 인증을 하는 크론 라우트 */
 const CRON = ['/api/sync-boardingpass', '/api/sync-metrics', '/api/owm-report/send']
 /** 회원사 로그인이 쓸 수 있는 API — 각 라우트가 자기 브랜드로 걸러서 준다 */
-const PARTNER_OK = ['/api/contents', '/api/pipeline', '/api/pending-publish', '/api/upcoming-visits', '/api/insight', '/api/product-images']
+const PARTNER_OK = ['/api/growth-cases', '/api/growth-cases/videos', '/api/contents', '/api/pipeline', '/api/pending-publish', '/api/upcoming-visits', '/api/insight', '/api/product-images']
 /** full 로그인만 */
-const FULL_ONLY = ['/api/owm-report', '/api/owm-report/xlsx', '/api/growth-cases/videos']
+const FULL_ONLY = ['/api/owm-report', '/api/owm-report/xlsx']
 
 export type ApiDecision = 'public' | 'cron' | 'ok' | 401 | 403
 

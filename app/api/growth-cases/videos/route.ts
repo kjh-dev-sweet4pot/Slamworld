@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
+import { sessionFromRequest } from '@/lib/session-cookie'
 import { createClient } from '@supabase/supabase-js'
 import { GROWTH_CASES } from '@/lib/growth-cases'
 
@@ -16,15 +17,19 @@ function keyOf(u: string): string | null {
 
 /**
  * 성장 사례 레퍼런스 → BoardingPass에 저장된 원본 영상(content-originals) 1시간 signed URL.
- * 원본이 없는 레퍼런스는 빠짐(화면은 기존 링크로).  full 로그인 전용 (lib/api-access FULL_ONLY)
+ * 원본이 없는 레퍼런스는 빠짐(화면은 기존 링크로).  full = 전체, partner = 자기 브랜드만
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const session = await sessionFromRequest(req)
+  if (!session || (session.kind !== 'full' && session.kind !== 'partner')) return NextResponse.json({ error: '권한이 없습니다.' }, { status: 403 })
+  // 회원사는 자기 브랜드 사례의 레퍼런스만
+  const cases = session.kind === 'partner' ? GROWTH_CASES.filter(c => c.partner && c.partner === session.brand) : GROWTH_CASES
   const url = process.env.BP_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.BP_SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) return NextResponse.json({ error: 'BoardingPass 환경변수 없음' }, { status: 500 })
   const bp = createClient(url, key, { auth: { persistSession: false } })
 
-  const refs = [...new Set(GROWTH_CASES.flatMap(c => c.refs.map(r => r.url)))]
+  const refs = [...new Set(cases.flatMap(c => c.refs.map(r => r.url)))]
   const keys = [...new Set(refs.map(keyOf).filter((k): k is string => !!k))]
   if (!keys.length) return NextResponse.json({ videos: {} })
 
