@@ -57,7 +57,7 @@ export async function GET(req: Request) {
   zebra = false
   for (const e of [...m.values()].sort((a, b) => b.names.length - a.names.length)) {
     zebra = !zebra
-    pr.push([c(e.brand, BRAND()), c(e.product), c(e.url ? '공식몰 ↗' : '-', e.url ? LINK() : C(), e.url ?? undefined), c(`${e.names.length}명`, C()), c([...e.stores].join(' · '))])
+    pr.push([c(e.brand, BRAND()), c(e.product), c(e.url ? '공식몰 ↗' : '-', e.url ? LINK() : C(), e.url ?? undefined), c(`${e.names.length}명`, C()), c(`[${e.stores.size}개 지점] ${[...e.stores].join(' · ')}`)])
   }
 
   // 2) 지점별 인플루언서 리스트 — 지점마다 한 시트
