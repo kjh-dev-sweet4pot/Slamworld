@@ -79,7 +79,7 @@ export default function EditDialog({ person, stores, defaultStore, onClose, onSa
           {F({ k: 'url', label: '프로필 링크', wide: true, ph: 'https://' })}
           <label className="ed-f"><span>진행 상태</span><select id="ed-status" value={d.status} onChange={set('status')}>{STATUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           {F({ k: 'statusRaw', label: '상태 메모', ph: '예: 12/15 촬영 예정' })}
-          {F({ k: 'brands', label: '배정 브랜드 (· 로 구분, 옵티팜은 자동 포함)', wide: true, ph: 'rxme · 텐더가든 · 토코보' })}
+          {F({ k: 'brands', label: '배정 브랜드 (· 로 구분)', wide: true, ph: 'rxme · 텐더가든 · 토코보' })}
           {F({ k: 'products', label: '배정 제품 (· 로 구분)', wide: true, ph: 'rxme 쥬베클 샷 크림 · 텐더가든 세럼미스트' })}
           {F({ k: 'rate', label: '1회 단가(원)', type: 'number' })}
           {F({ k: 'est', label: '예상 조회수', type: 'number' })}

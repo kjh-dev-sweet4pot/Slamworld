@@ -1,8 +1,8 @@
 /** OWM 12월 캠페인 — BP DB(owm_campaign_stores · owm_campaign_influencers) 읽기·쓰기. 서버 전용 (단가 포함) */
 import { createClient } from '@supabase/supabase-js'
-import type { CampaignStatus, CampaignStore } from './owm-campaign'
+import type { CampaignStatus, CampaignStore, CatalogItem } from './owm-campaign'
 
-/** 옵티팜은 캠페인 전체 콘텐츠에 노출 → 모든 인플루언서에 배정된 것으로 보고 원가 산정 (DB엔 저장하지 않음) */
+/** 옵티팜은 전체 콘텐츠에 노출 — 원가 합계엔 넣지 않고, 브랜드별 섹션에만 단가 합으로 표시 (page) */
 export const ALL_BRAND = '옵티팜'
 
 export const STATUSES: CampaignStatus[] = ['fixed', 'schedule', 'nego', 'contact', 'recruit']
@@ -21,10 +21,11 @@ type Row = {
 }
 
 /** DB → 화면 구조. 테이블이 없거나 비어 있으면 null (시트 스냅샷으로 대체) */
-export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; asof: string } | null> {
+export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; asof: string; catalog: CatalogItem[] } | null> {
   const db = bpAdmin()
   if (!db) return null
-  const [st, inf] = await Promise.all([
+  const [cat, st, inf] = await Promise.all([
+    db.from('owm_campaign_products').select('brand, product, image_url, url, note').order('sort'),
     db.from('owm_campaign_stores').select('name, region, direction, sort').order('sort'),
     db.from('owm_campaign_influencers').select('*').order('sort'),
   ])
@@ -38,7 +39,7 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
     region: s.region,
     direction: s.direction,
     people: rows.filter(r => r.store === s.name).map(r => {
-      const brands = [...(r.brands ?? []).filter(b => b !== ALL_BRAND), ALL_BRAND]
+      const brands = (r.brands ?? []).filter(b => b !== ALL_BRAND)
       return {
       id: r.id,
       tier: r.tier,
@@ -62,7 +63,8 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
     }}),
   }))
   const asof = rows.reduce((a, r) => (r.updated_at > a ? r.updated_at : a), '').slice(0, 10)
-  return { stores, asof }
+  const catalog: CatalogItem[] = (cat.data ?? []).map(c => ({ brand: c.brand, product: c.product, image: c.image_url, url: c.url, note: c.note }))
+  return { stores, asof, catalog }
 }
 
 const str = (v: unknown, n = 300) => (typeof v === 'string' ? v.trim().slice(0, n) : '')

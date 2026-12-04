@@ -60,6 +60,16 @@ export interface CampaignView {
   viewsAsof: string
   /** 수정·삭제 가능 (full 계정 + DB 데이터일 때) */
   canEdit?: boolean
+  /** 브랜드별 진행 제품 (공식 이미지·링크) */
+  catalog?: CatalogItem[]
+}
+
+export interface CatalogItem {
+  brand: string
+  product: string
+  image: string | null
+  url: string | null
+  note: string
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '')
