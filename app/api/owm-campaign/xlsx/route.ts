@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     m.set(k, e)
   }
   const ph = ['브랜드', '제품', '공식 링크', '배정 인원', '배정 지점']
-  const pr: Row[] = [...title('12월 OWM 캠페인 · 전체 제품 목록', ph.length), ph.map(h => c(h, H))]
+  const pr: Row[] = [...title(only ? `12월 OWM 캠페인 · ${only} 배정 제품 목록` : '12월 OWM 캠페인 · 전체 제품 목록', ph.length), ph.map(h => c(h, H))]
   zebra = false
   for (const e of [...m.values()].sort((a, b) => b.names.length - a.names.length)) {
     zebra = !zebra
@@ -78,7 +78,7 @@ export async function GET(req: Request) {
   })
 
   const xlsx = styledXlsx([
-    { name: '전체 제품 목록', rows: pr, widths: [14, 52, 12, 11, 60], tabColor: BLUE, ...sheetOpts(ph.length) },
+    { name: only ? `${only} 제품 목록`.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31) : '전체 제품 목록', rows: pr, widths: [14, 52, 12, 11, 60], tabColor: BLUE, ...sheetOpts(ph.length) },
     ...storeSheets,
   ])
   const file = `OWM_12월캠페인_${only ?? '전체지점'}_${new Date().toISOString().slice(0, 10)}.xlsx`
