@@ -178,3 +178,9 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc .pl-n { font-size: 12px }
 .oc .pi { font-size: 13px }
 .oc .top2 .traffic { align-content: center }
+/* 지점 선택 시: 조회수 카드는 좁게(1/3), 배정 제품은 넓게(2/3) 2열 · 스크롤 없이 */
+.oc .top2.one { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) }
+.oc .top2.one .traffic { padding: 22px 24px }
+.oc .top2.one .plist { max-height: none }
+.oc .top2.one .pl-b { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; overflow: visible }
+@media (max-width: 860px) { .oc .top2.one { grid-template-columns: 1fr } .oc .top2.one .pl-b { grid-template-columns: 1fr } }

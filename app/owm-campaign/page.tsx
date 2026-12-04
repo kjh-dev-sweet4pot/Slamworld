@@ -132,7 +132,7 @@ function Campaign() {
         <section className="sec">
           <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '캠페인 규모' : `${cur} 인플루언서 리스트`}</h2></div>
           <div className="card">
-            <div className="top2">
+            <div className={`top2${cur === 'all' ? '' : ' one'}`}>
               <div className="traffic">
                 <div className="tl">12월 예상 조회수</div>
                 <div className="tv">{views(est)}<small>회</small></div>
