@@ -34,9 +34,12 @@ export default function HeaderV2({
       </div>
 
       <div className="ml-auto flex items-center gap-3.5">
-        <span className="hidden sm:inline-flex text-[12px] text-[#5f5a4e] bg-[#f6f0e3] rounded-full px-2.5 py-[5px]">
-          {locationCount !== undefined ? `${locationCount}개 지점` : '8개 지점'}
-        </span>
+        <a
+          href="/owm-campaign"
+          className="hidden sm:inline-flex items-center text-[12px] font-bold text-[#3557d6] bg-[#eef2ff] hover:bg-[#e0e7ff] rounded-full px-3 py-[6px] no-underline transition-colors whitespace-nowrap"
+        >
+          12월 지점별 캠페인 →
+        </a>
         {onPrintPdf && (
           <button
             type="button"

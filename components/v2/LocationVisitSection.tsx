@@ -159,7 +159,8 @@ export default function LocationVisitSection({
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {activeCards.length > 1 && (
           <div
-            className="min-w-0 overflow-hidden bg-[#1a1d2e] text-white border border-[#1a1d2e] rounded-[6px] p-2.5"
+            onClick={() => onSelectLocation?.('')}
+            className="min-w-0 overflow-hidden cursor-pointer bg-[#1a1d2e] text-white border border-[#1a1d2e] rounded-[6px] p-2.5 hover:shadow-[0_4px_16px_rgba(30,41,59,0.25)] transition-all"
             style={{ borderTop: '3px solid #1a1d2e' }}
           >
             <div className="flex items-center gap-1 text-[12px] font-extrabold whitespace-nowrap">
