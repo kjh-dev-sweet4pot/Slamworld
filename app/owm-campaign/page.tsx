@@ -91,6 +91,18 @@ function Campaign() {
   const bl = Object.entries(bm).sort((a, b) => Number(b[0] === '옵티팜') - Number(a[0] === '옵티팜') || b[1].v - a[1].v)
   const cat = new Map<string, NonNullable<typeof data.catalog>>()
   for (const c of data.catalog ?? []) cat.set(c.brand.toLowerCase(), [...(cat.get(c.brand.toLowerCase()) ?? []), c])
+  // 지금 보는 지점(또는 전체)의 배정 제품 — 브랜드별 진행 제품, 배정 인원 많은 순
+  const pm = new Map<string, { key: string; brand: string; product: string; image: string | null; url: string | null; n: number }>()
+  for (const p of ppl) for (const b of p.brands) {
+    const cs = cat.get(b.toLowerCase())
+    for (const c of cs?.length ? cs : [null]) {
+      const key = c?.id ?? `${b}-none`
+      const e = pm.get(key) ?? { key, brand: b, product: c?.product ?? '제품 확인 필요', image: c?.image ?? null, url: c?.url ?? null, n: 0 }
+      e.n++
+      pm.set(key, e)
+    }
+  }
+  const prodList = [...pm.values()].sort((a, b) => b.n - a.n || a.brand.localeCompare(b.brand))
   const bmax = bl[0]?.[1].v || 1
 
   let no = 1
@@ -120,15 +132,32 @@ function Campaign() {
         <section className="sec">
           <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '캠페인 규모' : `${cur} 인플루언서 리스트`}</h2></div>
           <div className="card">
-            <div className="traffic">
-              <div className="tl">12월 예상 조회수</div>
-              <div className="tv">{views(est)}<small>회</small></div>
-              <div className="tr">예상 범위 {views(lo)} ~ {views(hi)}회 · 인플루언서별 최근 게시물 실제 조회수 기준 · {md(data.viewsAsof)} 수집</div>
-              <div className="tw">
-                {(cur === 'all' ? all : stores).map(s => (
-                  <span key={s.name}><i style={{ width: `${Math.max(3, (storeEst(s) / maxEst) * 100)}%` }} /><em>{s.name}</em><b>{views(storeEst(s))}</b></span>
-                ))}
+            <div className="top2">
+              <div className="traffic">
+                <div className="tl">12월 예상 조회수</div>
+                <div className="tv">{views(est)}<small>회</small></div>
+                <div className="tr">예상 범위 {views(lo)} ~ {views(hi)}회 · 인플루언서별 최근 게시물 실제 조회수 기준 · {md(data.viewsAsof)} 수집</div>
+                <div className="tw">
+                  {(cur === 'all' ? all : stores).map(s => (
+                    <span key={s.name}><i style={{ width: `${Math.max(3, (storeEst(s) / maxEst) * 100)}%` }} /><em>{s.name}</em><b>{views(storeEst(s))}</b></span>
+                  ))}
+                </div>
               </div>
+              <aside className="plist">
+                <div className="pl-h"><b>{cur === 'all' ? '배정 제품' : `${cur} 배정 제품`}</b><span>{prodList.length}종</span></div>
+                <div className="pl-b">
+                  {prodList.map(x => (
+                    <div key={x.key} className="pl-i">
+                      {x.image ? <a className="thumb" href={x.url ?? x.image} target="_blank" rel="noreferrer"><img src={x.image} alt="" loading="lazy" /></a> : <span className="thumb none">?</span>}
+                      <div className="pl-t">
+                        <span className="br">{x.brand}</span>
+                        {x.url ? <a href={x.url} target="_blank" rel="noreferrer">{x.product}</a> : <span>{x.product}</span>}
+                      </div>
+                      <span className="pl-n">{x.n}명</span>
+                    </div>
+                  ))}
+                </div>
+              </aside>
             </div>
             <div className="kpis" style={{ ['--kc' as string]: showCost ? 4 : 3 }}>
               {showCost && (
