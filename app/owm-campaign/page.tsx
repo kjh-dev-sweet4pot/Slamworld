@@ -137,11 +137,11 @@ function Campaign() {
                 <div className="tl">12월 예상 조회수</div>
                 <div className="tv">{views(est)}<small>회</small></div>
                 <div className="tr">예상 범위 {views(lo)} ~ {views(hi)}회 · 인플루언서별 최근 게시물 실제 조회수 기준 · {md(data.viewsAsof)} 수집</div>
-                <div className="tw">
-                  {(cur === 'all' ? all : stores).map(s => (
+                {cur === 'all' && <div className="tw">
+                  {all.map(s => (
                     <span key={s.name}><i style={{ width: `${Math.max(3, (storeEst(s) / maxEst) * 100)}%` }} /><em>{s.name}</em><b>{views(storeEst(s))}</b></span>
                   ))}
-                </div>
+                </div>}
               </div>
               <aside className="plist">
                 <div className="pl-h"><b>{cur === 'all' ? '배정 제품' : `${cur} 배정 제품`}</b><span>{prodList.length}종</span></div>
