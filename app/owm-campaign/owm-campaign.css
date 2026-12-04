@@ -151,3 +151,9 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc .who-p { transition: transform .2s }
 .oc .who-t, .oc .who-n, .oc .who-e { z-index: 2 }
 .oc .who-t { pointer-events: none }
+
+/* 카드 안 플랫폼 아이콘(우상단) · 카드 아래 권역·플랫폼·팔로워 */
+.oc .who-pf { position: absolute; top: 6px; right: 6px; z-index: 2; height: 20px; border-radius: 6px; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.25); pointer-events: none }
+.oc .who-e { top: 32px }
+.oc .who-s { margin-top: 6px; width: 112px; font-size: 11px; color: var(--t2); line-height: 1.45 }
+.oc .who-s b { color: var(--fg); font-family: var(--numf) }

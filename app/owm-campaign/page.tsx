@@ -37,16 +37,6 @@ const PLAT: Record<string, { label: string; bg: string; icon: React.ReactNode }>
   TikTok: { label: '틱톡', bg: '#111', icon: <svg width="10" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d={NOTE} /></svg> },
   Douyin: { label: '도우인', bg: 'linear-gradient(135deg,#25f4ee,#111 45%,#111 55%,#fe2c55)', icon: <svg width="10" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d={NOTE} /></svg> },
 }
-function Platform({ name }: { name: string }) {
-  const p = PLAT[name]
-  if (!p) return <>{name || '–'}</>
-  return (
-    <span className="plat">
-      <i style={{ background: p.bg, width: name === 'RED' ? 28 : 18 }}>{p.icon}</i>
-      {p.label}
-    </span>
-  )
-}
 
 function Campaign() {
   const [data, setData] = useState<CampaignView | null>(null)
@@ -209,8 +199,7 @@ function Campaign() {
           </div>
           <div className="card"><div className="tblwrap"><table>
             <thead><tr>
-              <th>지점</th><th>인플루언서 정보</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 제품</th>
-              <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>
+              <th>지점</th><th>인플루언서 정보</th><th className="r">12월 예상 조회수</th><th>진행 상태</th><th>배정 제품</th><th>콘텐츠 형식</th>
             </tr></thead>
             <tbody>
               {ppl.map(p => (
@@ -221,12 +210,16 @@ function Campaign() {
                       {p.avatar ? <img className="who-p" src={p.avatar} alt="" loading="lazy" /> : <span className="who-p none">{p.name.slice(0, 1)}</span>}
                       {p.url && <a className="who-l" href={p.url} target="_blank" rel="noreferrer" aria-label={`${p.name} 프로필 열기`} title="프로필 열기" />}
                       <span className={`who-t ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</span>
+                      {PLAT[p.platform] && <i className="who-pf" title={PLAT[p.platform].label} style={{ background: PLAT[p.platform].bg, width: p.platform === 'RED' ? 30 : 20 }}>{PLAT[p.platform].icon}</i>}
                       {p.url ? <a className="who-n" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기">{p.name} <span aria-hidden>↗</span></a> : <b className="who-n">{p.name}</b>}
                       {data.canEdit && <button className="who-e" title="수정" aria-label={`${p.name} 수정`} onClick={() => setEditing({ p })}>✎</button>}
                     </div>
+                    <div className="who-s">{p.region || '–'} · {PLAT[p.platform]?.label ?? (p.platform || '–')}<br />팔로워 <b>{fol(p.followers)}</b></div>
                   </td>
-                  <td style={{ whiteSpace: 'nowrap' }}>{p.region}</td>
-                  <td className="num"><Platform name={p.platform} /> · {fol(p.followers)}</td>
+                  <td className="num r" title={p.src}>
+                    <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
+                    {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
+                  </td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
                   <td className="prod">{p.brands.flatMap(b => {
                     const cs = cat.get(b.toLowerCase())
@@ -241,10 +234,6 @@ function Campaign() {
                       </div>
                     ))
                   })}</td>
-                  <td className="num r" title={p.src}>
-                    <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
-                    {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
-                  </td>
                   <td className="fmt">{p.format}</td>
                 </tr>
               ))}
