@@ -128,15 +128,15 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc td.fmt { color: var(--t2); min-width: 220px; line-height: 1.5 }
 
 /* 인플루언서 정보 — 사진 카드: 좌상단 구분, 하단 이름(그라데이션 위), 우상단 ✎ */
-.oc td.who { width: 172px; min-width: 172px }
-.oc .who-c { position: relative; width: 152px; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--soft); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(30,41,59,.08) }
+.oc td.who { width: 132px; min-width: 132px }
+.oc .who-c { position: relative; width: 112px; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--soft); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(30,41,59,.08) }
 .oc .who-p { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.oc .who-p.none { display: grid; place-items: center; font-size: 40px; font-weight: 800; color: #d8cdb5 }
+.oc .who-p.none { display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #d8cdb5 }
 .oc .who-c::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgba(15,18,32,0), rgba(15,18,32,.78)); pointer-events: none }
 .oc .who-c.empty::after { background: linear-gradient(180deg, rgba(15,18,32,0), rgba(15,18,32,.45)) }
-.oc .who-t { position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 10px; font-weight: 700; color: var(--fg); background: rgba(255,255,255,.92); border-radius: 999px; padding: 2px 8px; white-space: nowrap }
+.oc .who-t { position: absolute; top: 6px; left: 6px; z-index: 1; font-size: 9.5px; font-weight: 700; color: var(--fg); background: rgba(255,255,255,.92); border-radius: 999px; padding: 2px 8px; white-space: nowrap }
 .oc .who-t.lead { color: #fff; background: var(--blue) }
-.oc .who-n { position: absolute; left: 10px; right: 10px; bottom: 9px; z-index: 1; color: #fff; font-weight: 800; font-size: 13px; line-height: 1.3; text-decoration: none; text-shadow: 0 1px 2px rgba(0,0,0,.35); overflow-wrap: anywhere }
+.oc .who-n { position: absolute; left: 8px; right: 8px; bottom: 7px; z-index: 1; color: #fff; font-weight: 800; font-size: 11.5px; line-height: 1.3; text-decoration: none; text-shadow: 0 1px 2px rgba(0,0,0,.35); overflow-wrap: anywhere }
 .oc .who-n span { font-weight: 400; opacity: .8; font-size: 11px }
 .oc a.who-n:hover { text-decoration: underline }
 .oc .who-e { position: absolute; top: 6px; right: 6px; z-index: 1; border: 0; width: 24px; height: 24px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--t2); cursor: pointer; font-size: 12px; opacity: 0; transition: opacity .15s }
