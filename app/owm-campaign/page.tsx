@@ -123,6 +123,7 @@ function Campaign() {
           <div className="sub">{all.length}개 지점 · 영미권·중화권·대만 · 12월 촬영·게시 · 매주 진행 상황 업데이트</div>
         </header>
 
+        <div className="dl"><a className="ed-b" href={`/api/owm-campaign/xlsx${cur === 'all' ? '' : `?store=${encodeURIComponent(cur)}`}`}>⬇ 엑셀 다운로드 ({cur === 'all' ? '전체 지점' : cur})</a></div>
         <nav className="bar" aria-label="지점 선택">
           <div className="chips">
             {[['all', '전체 지점'], ...all.map(s => [s.name, s.name])].map(([k, l]) => (

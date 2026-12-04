@@ -194,3 +194,6 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc .top2.one .traffic .tv small { font-size: 20px }
 .oc .top2.one .traffic .tr { flex-direction: column; gap: 4px; font-size: 13px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14) }
 .oc .more { display: flex; justify-content: center; padding: 14px 0 4px; border-top: 1px solid var(--row) }
+
+.oc .dl { display: flex; justify-content: flex-end; margin-bottom: -8px }
+.oc .dl .ed-b { text-decoration: none }
