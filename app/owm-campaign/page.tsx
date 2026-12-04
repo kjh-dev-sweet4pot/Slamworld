@@ -174,7 +174,7 @@ function Campaign() {
                 <tr key={`${p.store}|${p.name}`}>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
                   <td className={`tier ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</td>
-                  <td><b>{p.name}</b></td>
+                  <td>{p.url ? <a className="plink" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기"><b>{p.name}</b> <span aria-hidden>↗</span></a> : <b>{p.name}</b>}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.region}</td>
                   <td className="num">{p.platform || '–'} · {fol(p.followers)}</td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>

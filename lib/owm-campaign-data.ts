@@ -51,7 +51,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 13719,
     "lo": 2823,
     "hi": 17835,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/565151199eb578461e4fd582?m_source=pwa&channel_type=explore_feed&parent_page_channel_type=web_user_board&xsec_token=AB7rOLKzUVvm8TQrmYDI3T3IgAymB2dFlgYO7AgT_LQIw=&xsec_source=pc_feed"
    },
    {
     "tier": "미들 이하",
@@ -71,7 +72,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 34705,
     "lo": 7302,
     "hi": 45116,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5c1a7d87000000000700ffa1?xsec_token=ABV5X2w_KvpLErXnGSBApMB6GRZ42xkc4oFedqY_cIB1o=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -91,7 +93,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 25029,
     "lo": 2198,
     "hi": 32538,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5e5a8e590000000001000a62?xsec_token=YBnQqaHuJoQ8uz3OOSWaziFCXwbtgKrRdDdIbaowFfYj8=&xsec_source=app_share&xhsshare=CopyLink&shareRedId=N0s3QTtKOUI2NzUyOTgwNjY0OTc0Rjw7&apptime=1791207604&share_id=4e2038398fc94d5c87c9d3a3a961cc9f"
    },
    {
     "tier": "미들 이하",
@@ -111,7 +114,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 14841,
     "lo": 1928,
     "hi": 19293,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5beec1c10009f00001526ced"
    },
    {
     "tier": "미들 이하",
@@ -131,7 +135,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 7492,
     "lo": 1294,
     "hi": 9740,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5fdca74e000000000100b583?xsec_token=ABp5pUCWVOpsfPbOu4k0T-qQqhaQs9MK_EH0W0MHHUfC8=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -151,7 +156,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 79826,
     "lo": 32798,
     "hi": 103774,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/639035aa000000001f01666f?xsec_token=ABDj-Gqawd8hhbnOhbeD4qahxSoo8HVb7JTv-Xv6YXvhM=&xsec_source=pc_search"
    }
   ]
  },
@@ -178,7 +184,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 9437,
     "lo": 2746,
     "hi": 12268,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/63a21c5f00000000260103ad?xsec_token=ABsPHTVo69k3IbMR0fMmGmKuvCz58VGS-5gVu_Fa6AGY0=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -198,7 +205,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 3477,
     "lo": 632,
     "hi": 4520,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5e80d8560000000001003745?xsec_token=ABAp3jyefGpwYONpb-LvmxJDN95kRI7l6GcF5ZZHlt0FI=&xsec_source=pc_search"
    },
    {
     "tier": "미들 이하",
@@ -218,7 +226,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 40905,
     "lo": 12805,
     "hi": 53176,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5cecfcc60000000012005692?xhsshare=CopyLink&appuid=5cecfcc60000000012005692&apptime=1703325012"
    },
    {
     "tier": "미들 이하",
@@ -238,7 +247,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 50101,
     "lo": 12108,
     "hi": 65131,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/58c4cdec7fc5b83453c59fbc?xsec_token=AB710jju4qS5Kja3gK_puTceSXFkRILvcUBaUPXszlWZk=&xsec_source=pc_search"
    }
   ]
  },
@@ -265,7 +275,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 75600,
     "lo": 9155,
     "hi": 863750,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@jeb_bi?_r=1&_t=ZS-9BX9R4nTK7S"
    },
    {
     "tier": "미들 이하",
@@ -285,7 +296,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 122512,
     "lo": 23019,
     "hi": 159266,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/67faa1d5000000000d00bb0f?xsec_token=ABVlfhq-AdSX91cpf_RKn2XVS8hOYIELHPCQvrRCBS-Ds%3D&xsec_source=pc_search"
    },
    {
     "tier": "미들 이하",
@@ -305,7 +317,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 8585,
     "lo": 2693,
     "hi": 11160,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5f157c2e0000000001001596?xsec_token=AB4Rb358ZrjEY9AKQSRqkfU-y7dofEN7KwdAeLe94WbTI%3D&xsec_source=pc_search"
    },
    {
     "tier": "미들 이하",
@@ -325,7 +338,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 22359,
     "lo": 8754,
     "hi": 29067,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5b057cbde8ac2b4baf54f135?xsec_token=ABi81gk97jGMkdsGuTh80Pjr84Zk8Q_3OhjeLMbCfF4E8=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -345,7 +359,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 8144,
     "lo": 1878,
     "hi": 10587,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5c8f8f0a000000001601ba9a?xsec_token=ABFkcQPk4Y_yYsj9rpkcNoWQ6YHruN6y-7xPdi6NSfZuY=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -392,7 +407,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 17500,
     "lo": 11550,
     "hi": 39725,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@annainseoul"
    },
    {
     "tier": "파워 미들",
@@ -412,7 +428,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 61750,
     "lo": 29500,
     "hi": 209600,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@kelly.coreana"
    },
    {
     "tier": "미들 이하",
@@ -432,7 +449,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 182112,
     "lo": 91056,
     "hi": 364223,
-    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정"
+    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정",
+    "url": "https://v.douyin.com/i2V5YXJy/"
    },
    {
     "tier": "미들 이하",
@@ -452,7 +470,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 334316,
     "lo": 167158,
     "hi": 668631,
-    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정"
+    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정",
+    "url": "https://v.douyin.com/JselDd18Jxk/"
    },
    {
     "tier": "미들 이하",
@@ -472,7 +491,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 10276,
     "lo": 7907,
     "hi": 35696,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/nastyadanko"
    }
   ]
  },
@@ -499,7 +519,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 42550,
     "lo": 9637,
     "hi": 197050,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@jesskincare96"
    },
    {
     "tier": "파워 미들",
@@ -519,7 +540,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 9266,
     "lo": 5620,
     "hi": 27150,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@mimi.alxt"
    },
    {
     "tier": "미들 이하",
@@ -539,7 +561,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 45850,
     "lo": 1664,
     "hi": 107650,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@ssoul_korean"
    },
    {
     "tier": "미들 이하",
@@ -559,7 +582,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 6571,
     "lo": 1115,
     "hi": 8542,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/64476a9b0000000010027373?xsec_token=AB1NMoefjiFVeFNMbc0s2MidDQu9Lgw61dkoE4KLIHf-Q=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -579,7 +603,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 25006,
     "lo": 5113,
     "hi": 32508,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/585e9d9582ec3937ae6727d8?xhsshare=CopyLink&appuid=5a56bb37e8ac2b7b0382523b&apptime=1653034293"
    },
    {
     "tier": "미들 이하",
@@ -599,7 +624,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 4666,
     "lo": 910,
     "hi": 6066,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5b3a4f0111be104c5c141462?xsec_token=ABBeSdaA6JlHqvqdePTQggoL6tIOMGYoW9EwKWdt2DfuM=&xsec_source=pc_search"
    },
    {
     "tier": "미들 이하",
@@ -619,7 +645,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 35776,
     "lo": 11757,
     "hi": 46509,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/5aa74bc5e8ac2b47c0ee85b3"
    }
   ]
  },
@@ -646,7 +673,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 148450,
     "lo": 45775,
     "hi": 982200,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@nastya.jung"
    },
    {
     "tier": "미들 이하",
@@ -666,7 +694,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 4626,
     "lo": 3425,
     "hi": 184451,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/belinda.fashionista?hvrq=cDYxaXZrdnlucHg4"
    },
    {
     "tier": "미들 이하",
@@ -686,7 +715,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 13850,
     "lo": 6751,
     "hi": 395925,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@songhtll_"
    },
    {
     "tier": "미들 이하",
@@ -706,7 +736,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 48541,
     "lo": 29864,
     "hi": 544277,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://instagram.com/vikawilwer?xtok=dmZjeDgxNGNwbXRm"
    },
    {
     "tier": "파워 미들",
@@ -726,7 +757,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 37631,
     "lo": 13102,
     "hi": 188738,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/korean_with_jae/reels/"
    }
   ]
  },
@@ -753,7 +785,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 15900,
     "lo": 10525,
     "hi": 82725,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@lana23.11"
    },
    {
     "tier": "미들 이하",
@@ -773,7 +806,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 4179,
     "lo": 1214,
     "hi": 20998,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@vinstarring"
    },
    {
     "tier": "미들 이하",
@@ -793,7 +827,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 1672,
     "lo": 1171,
     "hi": 4441,
-    "src": "틱톡 최근 12개 영상 조회수 중간값"
+    "src": "틱톡 최근 12개 영상 조회수 중간값",
+    "url": "https://www.tiktok.com/@kavyeay"
    },
    {
     "tier": "미들 이하",
@@ -813,7 +848,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 5922,
     "lo": 2961,
     "hi": 11845,
-    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정"
+    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정",
+    "url": "https://www.instagram.com/jlnney?obrf=MXJtM3YxajM2cW52OQ=="
    },
    {
     "tier": "미들 이하",
@@ -833,7 +869,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 5894,
     "lo": 4763,
     "hi": 10504,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://instagram.com/zuzia_sowinska?xtok=YTFrM29zNTF5dTBz"
    },
    {
     "tier": "미들 이하",
@@ -853,7 +890,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 13075,
     "lo": 2295,
     "hi": 16998,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/53f16f55b4c4d63eb2f5b442?xsec_token=ABm1_mNCcwXGsZp621tK7theFeORS77dGJO16HPFOxiQg%3D&xsec_source=pc_search"
    },
    {
     "tier": "미들 이하",
@@ -873,7 +911,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 3997,
     "lo": 889,
     "hi": 5196,
-    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값"
+    "src": "샤오홍슈 공식 광고 데이터(蒲公英) 노트당 노출 중간값",
+    "url": "https://www.xiaohongshu.com/user/profile/610f8f8d000000000100a0e7?xsec_token=ABXSHUUDWcbPyL8XIJhsoJbv4bRN9z_G4Swd273ZpBNu4=&xsec_source=pc_user"
    },
    {
     "tier": "미들 이하",
@@ -920,7 +959,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 10936,
     "lo": 7288,
     "hi": 26249,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/shiung_1124/"
    },
    {
     "tier": "대만 미들",
@@ -940,7 +980,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 42642,
     "lo": 26644,
     "hi": 87786,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/__yyciin/"
    },
    {
     "tier": "대만 미들",
@@ -960,7 +1001,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 35534,
     "lo": 17767,
     "hi": 71068,
-    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정"
+    "src": "수집 불가 → 팔로워 × 동일 캠페인 평균 비율 추정",
+    "url": "https://www.instagram.com/yyc__05/reels/"
    },
    {
     "tier": "대만 미들",
@@ -980,7 +1022,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 10124,
     "lo": 7857,
     "hi": 17543,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/ash.sy_/"
    },
    {
     "tier": "대만 미들",
@@ -1000,7 +1043,8 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
     "est": 63936,
     "lo": 23900,
     "hi": 136340,
-    "src": "인스타 최근 릴스 조회수 중간값"
+    "src": "인스타 최근 릴스 조회수 중간값",
+    "url": "https://www.instagram.com/j_an0808"
    }
   ]
  }

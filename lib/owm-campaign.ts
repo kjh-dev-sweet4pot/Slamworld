@@ -19,6 +19,8 @@ export interface CampaignPerson {
   lo: number
   hi: number
   src: string
+  /** 프로필 링크 (시트) */
+  url?: string
 }
 
 export interface CampaignStore {
