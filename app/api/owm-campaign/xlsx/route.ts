@@ -57,7 +57,7 @@ export async function GET(req: Request) {
   }
 
   // 2) 배정 인플루언서
-  const cost = view.showCost
+  const cost = false // 인플루언서 시트엔 콘텐츠 원가를 넣지 않음 (2026-12-04 고구)
   const head = ['지점', '구분', '인플루언서', '권역', '플랫폼', '팔로워', '진행 상태', '상태 메모', '배정 브랜드', '배정 제품', '12월 예상 조회수', ...(cost ? ['콘텐츠 원가(원)'] : []), '프로필 링크', '콘텐츠 형식']
   const ir: Row[] = [...title('12월 OWM 캠페인 · 배정 인플루언서', head.length), head.map(h => c(h, H))]
   for (const s of stores) {
