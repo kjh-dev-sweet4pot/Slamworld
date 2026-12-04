@@ -44,6 +44,7 @@ function Campaign() {
   const [cur, setCur] = useState('all')
   const [editing, setEditing] = useState<{ p: (CampaignView['stores'][number]['people'][number] & { store?: string }) | null } | null>(null)
   const [tick, setTick] = useState(0)
+  const [shown, setShown] = useState(10)
 
   useEffect(() => {
     fetch('/api/owm-campaign', { cache: 'no-store' })
@@ -65,6 +66,7 @@ function Campaign() {
 
   function pick(k: string) {
     setCur(k)
+    setShown(10)
     try {
       localStorage.setItem('owm-store', k)
     } catch {}
@@ -231,7 +233,7 @@ function Campaign() {
               <th>지점</th><th>인플루언서 정보</th><th className="r">12월 예상 조회수</th><th>진행 상태</th><th>배정 제품</th><th>콘텐츠 형식</th>
             </tr></thead>
             <tbody>
-              {ppl.map(p => (
+              {ppl.slice(0, shown).map(p => (
                 <tr key={`${p.store}|${p.name}`}>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
                   <td className="who">
@@ -267,7 +269,10 @@ function Campaign() {
                 </tr>
               ))}
             </tbody>
-          </table></div></div>
+          </table></div>
+          {ppl.length > shown && (
+            <div className="more"><button className="ed-b" onClick={() => setShown(n => n + 10)}>더보기 ({Math.min(10, ppl.length - shown)}명 더 · {shown}/{ppl.length})</button></div>
+          )}</div>
         </section>
 
       </div>
