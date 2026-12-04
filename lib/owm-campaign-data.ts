@@ -179,7 +179,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 9000000,
     "est": 9437,
     "lo": 2746,
@@ -200,7 +200,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 2100000,
     "est": 3477,
     "lo": 632,
@@ -221,7 +221,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "토코보"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 3600000,
     "est": 40905,
     "lo": 12805,
@@ -242,7 +242,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 1350000,
     "est": 50101,
     "lo": 12108,
@@ -270,7 +270,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "토코보"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 12150000,
     "est": 75600,
     "lo": 9155,
@@ -291,7 +291,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "유이크"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 4200000,
     "est": 122512,
     "lo": 23019,
@@ -312,7 +312,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "토코보"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 1800000,
     "est": 8585,
     "lo": 2693,
@@ -333,7 +333,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 2250000,
     "est": 22359,
     "lo": 8754,
@@ -354,7 +354,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "유이크",
      "가쉬"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 870000,
     "est": 8144,
     "lo": 1878,
@@ -375,7 +375,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "스킨스탠다드",
      "유이크"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 0,
     "est": 0,
     "lo": 0,
@@ -619,7 +619,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "스킨스탠다드",
      "유이크"
     ],
-    "format": "지민",
+    "format": "지민·박창환 약사 출연 콘텐츠",
     "cost": 900000,
     "est": 4666,
     "lo": 910,

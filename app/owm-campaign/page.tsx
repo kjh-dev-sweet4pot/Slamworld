@@ -193,7 +193,7 @@ function Campaign() {
           <div className="card"><div className="tblwrap"><table>
             <thead><tr>
               <th>지점</th><th>구분</th><th>인플루언서</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 브랜드</th>
-              <th className="r">12월 예상 조회수</th>{showCost && <th className="r">콘텐츠 원가</th>}<th>콘텐츠 형식</th>
+              <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>
             </tr></thead>
             <tbody>
               {ppl.map(p => (
@@ -209,9 +209,6 @@ function Campaign() {
                     <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
                     {p.est > 0 && <div className="tier">{views(p.lo)}~{views(p.hi)} · {/추정/.test(p.src) ? '팔로워 기반 추정' : '실측 기반'}</div>}
                   </td>
-                  {showCost && (
-                    <td className="num r"><b>{p.cost ? `${won(p.cost)}원` : '–'}</b>{!brand && p.cost ? <div className="tier">{won(p.cost / p.brands.length)} × {p.brands.length}개 브랜드</div> : null}</td>
-                  )}
                   <td style={{ color: 'var(--t2)' }}>{p.format}</td>
                 </tr>
               ))}
