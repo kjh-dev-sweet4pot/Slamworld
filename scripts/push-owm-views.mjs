@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * OWM 12월 캠페인 예상 조회수 → BP DB owm_campaign_views 저장. /owm-campaign 은 새로고침하면 바로 반영된다 (배포 불필요).
+ * OWM 12월 캠페인 예상 조회수 → BP DB owm_campaign_influencers(est·est_lo·est_hi·est_src) 갱신 (이름으로 매칭). /owm-campaign 은 새로고침하면 바로 반영된다 (배포 불필요).
  *
  *   node scripts/push-owm-views.mjs <views.json>
  *
@@ -38,9 +38,15 @@ if (!url || !key) {
   console.error('BP_SUPABASE_URL / BP_SUPABASE_SERVICE_ROLE_KEY 가 필요합니다.')
   process.exit(1)
 }
-const { error } = await createClient(url, key, { auth: { persistSession: false } }).from('owm_campaign_views').upsert(rows, { onConflict: 'name' })
-if (error) {
-  console.error('저장 실패:', error.message)
-  process.exit(1)
+const db = createClient(url, key, { auth: { persistSession: false } })
+let n = 0
+for (const r of rows) {
+  const { data, error } = await db.from('owm_campaign_influencers').update({ est: r.est, est_lo: r.lo, est_hi: r.hi, est_src: r.src ?? '', updated_at: r.collected_at }).ilike('name', r.name).select('id')
+  if (error) {
+    console.error('저장 실패:', r.name, error.message)
+    process.exit(1)
+  }
+  if (!data?.length) console.warn('이름 없음:', r.name)
+  n += data?.length ?? 0
 }
-console.log(`owm_campaign_views ${rows.length}명 저장 (${now.slice(0, 16)})`)
+console.log(`owm_campaign_influencers ${n}명 갱신 (${now.slice(0, 16)})`)
