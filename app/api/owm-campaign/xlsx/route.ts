@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     m.set(k, e)
   }
   const ph = ['브랜드', '제품', '공식 링크', '배정 인원', '배정 지점']
-  const pr: Row[] = [...title(only ? `12월 OWM 캠페인 · ${only} 배정 제품 목록` : '12월 OWM 캠페인 · 전체 제품 목록', ph.length), ph.map(h => c(h, H))]
+  const pr: Row[] = [...title(only ? `12월 OWM ${only}점 캠페인 · 배정 제품 목록` : '12월 OWM 캠페인 · 전체 제품 목록', ph.length), ph.map(h => c(h, H))]
   zebra = false
   for (const e of [...m.values()].sort((a, b) => b.names.length - a.names.length)) {
     zebra = !zebra
@@ -63,7 +63,7 @@ export async function GET(req: Request) {
   // 2) 지점별 인플루언서 리스트 — 지점마다 한 시트
   const head = ['구분', '인플루언서', '권역', '플랫폼', '팔로워', '진행 상태', '상태 메모', '배정 브랜드', '배정 제품', '12월 예상 조회수', '프로필 링크', '콘텐츠 형식', '가이드라인·필수 장면']
   const storeSheets = stores.map(s => {
-    const ir: Row[] = [...title(`12월 OWM 캠페인 · ${s.name} 인플루언서 리스트`, head.length), head.map(h => c(h, H))]
+    const ir: Row[] = [...title(`12월 OWM ${s.name}점 캠페인 · 인플루언서 리스트`, head.length), head.map(h => c(h, H))]
     zebra = false
     for (const p of s.people) {
       zebra = !zebra
