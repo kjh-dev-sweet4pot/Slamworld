@@ -21,6 +21,12 @@ export interface CampaignPerson {
   src: string
   /** 프로필 링크 (시트) */
   url?: string
+  /** DB 행 id (수정·삭제용) */
+  id?: string
+  /** 1회 단가(원) — full 계정에만 */
+  rate?: number | null
+  /** 실조회수 (나중에 채움) */
+  actual?: number | null
 }
 
 export interface CampaignStore {
@@ -50,6 +56,8 @@ export interface CampaignView {
   brand: string | null
   /** 예상 조회수 기준일 (수집값 중 가장 최근, 없으면 시트 기준일) */
   viewsAsof: string
+  /** 수정·삭제 가능 (full 계정 + DB 데이터일 때) */
+  canEdit?: boolean
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '')
@@ -73,9 +81,9 @@ export function applyOverlay(stores: CampaignStore[], overlay: ViewOverlay[]): C
  * - partner: 자기 브랜드가 배정된 인플루언서만, 원가는 자기 브랜드 몫(단가 1회분)만, 다른 브랜드명 숨김
  */
 export function viewFor(session: AccessSession, stores: CampaignStore[], viewsAsof: string): CampaignView {
-  if (session.kind === 'full') return { stores, showCost: true, showBrands: true, brand: null, viewsAsof }
+  if (session.kind === 'full') return { stores, showCost: true, showBrands: true, brand: null, viewsAsof, canEdit: stores.some(s => s.people.some(p => p.id)) }
   if (session.kind === 'meeting') {
-    return { stores: stores.map(s => ({ ...s, people: s.people.map(p => ({ ...p, cost: null })) })), showCost: false, showBrands: false, brand: null, viewsAsof }
+    return { stores: stores.map(s => ({ ...s, people: s.people.map(p => ({ ...p, cost: null, rate: null })) })), showCost: false, showBrands: false, brand: null, viewsAsof }
   }
   const brand = session.brand ?? ''
   const b = norm(brand)
@@ -85,7 +93,7 @@ export function viewFor(session: AccessSession, stores: CampaignStore[], viewsAs
         ...s,
         people: s.people
           .filter(p => p.brands.some(x => norm(x) === b))
-          .map(p => ({ ...p, cost: p.cost == null ? null : Math.round(p.cost / p.brands.length), brands: [brand] })),
+          .map(p => ({ ...p, cost: p.cost == null ? null : Math.round(p.cost / p.brands.length), rate: null, brands: [brand] })),
       }))
       .filter(s => s.people.length > 0),
     showCost: true,

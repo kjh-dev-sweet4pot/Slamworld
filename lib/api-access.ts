@@ -7,7 +7,7 @@ const CRON = ['/api/sync-boardingpass', '/api/sync-metrics', '/api/owm-report/se
 /** 회원사 로그인이 쓸 수 있는 API — 각 라우트가 자기 브랜드로 걸러서 준다 */
 const PARTNER_OK = ['/api/growth-cases', '/api/growth-cases/videos', '/api/contents', '/api/pipeline', '/api/pending-publish', '/api/upcoming-visits', '/api/insight', '/api/product-images', '/api/owm-campaign']
 /** full 로그인만 */
-const FULL_ONLY = ['/api/owm-report', '/api/owm-report/xlsx']
+const FULL_ONLY = ['/api/owm-report', '/api/owm-report/xlsx', '/api/owm-campaign/influencers']
 
 export type ApiDecision = 'public' | 'cron' | 'ok' | 401 | 403
 

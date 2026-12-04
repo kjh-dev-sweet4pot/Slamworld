@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
 import type { CampaignStatus, CampaignView } from '@/lib/owm-campaign'
+import EditDialog from './EditDialog'
 import './owm-campaign.css'
 
 const ST: Record<CampaignStatus, [string, string]> = {
@@ -50,12 +51,15 @@ function Campaign() {
   const [data, setData] = useState<CampaignView | null>(null)
   const [error, setError] = useState('')
   const [cur, setCur] = useState('all')
+  const [editing, setEditing] = useState<{ p: (CampaignView['stores'][number]['people'][number] & { store?: string }) | null } | null>(null)
+  const [tick, setTick] = useState(0)
 
   useEffect(() => {
     fetch('/api/owm-campaign', { cache: 'no-store' })
       .then(async r => (r.ok ? r.json() : Promise.reject(new Error((await r.json().catch(() => null))?.error ?? '불러오기 실패'))))
       .then((d: CampaignView) => {
         setData(d)
+        if (tick) return
         let k = 'all'
         try {
           k = localStorage.getItem('owm-store') || 'all'
@@ -65,7 +69,8 @@ function Campaign() {
         setCur(d.stores.some(s => s.name === k) ? k : 'all')
       })
       .catch(e => setError(e.message))
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tick])
 
   function pick(k: string) {
     setCur(k)
@@ -187,11 +192,14 @@ function Campaign() {
         )}
 
         <section className="sec">
-          <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '배정 인플루언서 전체' : `${cur} 배정 인플루언서`}</h2></div>
+          <div className="sec-h">
+            <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '배정 인플루언서 전체' : `${cur} 배정 인플루언서`}</h2></div>
+            {data.canEdit && <button className="ed-b primary" onClick={() => setEditing({ p: null })}>+ 인플루언서 추가</button>}
+          </div>
           <div className="card"><div className="tblwrap"><table>
             <thead><tr>
               <th>지점</th><th>구분</th><th>인플루언서</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 브랜드</th>
-              <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>
+              <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>{data.canEdit && <th />}
             </tr></thead>
             <tbody>
               {ppl.map(p => (
@@ -205,9 +213,10 @@ function Campaign() {
                   <td>{p.brands.map(b => <span key={b} className="br">{b}</span>)}</td>
                   <td className="num r" title={p.src}>
                     <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
-                    {p.est > 0 && <div className="tier">{views(p.lo)}~{views(p.hi)} · {/추정/.test(p.src) ? '팔로워 기반 추정' : '실측 기반'}</div>}
+                    {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
                   </td>
                   <td style={{ color: 'var(--t2)' }}>{p.format}</td>
+                  {data.canEdit && <td><button className="ed-b sm" onClick={() => setEditing({ p })}>수정</button></td>}
                 </tr>
               ))}
             </tbody>
@@ -215,6 +224,15 @@ function Campaign() {
         </section>
 
       </div>
+      {editing && (
+        <EditDialog
+          person={editing.p}
+          stores={all.map(s => s.name)}
+          defaultStore={cur === 'all' ? all[0]?.name ?? '' : cur}
+          onClose={() => setEditing(null)}
+          onSaved={() => { setEditing(null); setTick(t => t + 1) }}
+        />
+      )}
     </div>
   )
 }
