@@ -197,3 +197,4 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 
 .oc .dl { display: flex; justify-content: flex-end; margin-bottom: -8px }
 .oc .dl .ed-b { text-decoration: none }
+.oc td.fmt .gl-h { font-size: 10.5px; font-weight: 700; color: var(--blue); margin-bottom: 3px }
