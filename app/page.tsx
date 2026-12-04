@@ -164,7 +164,8 @@ function DashboardInner() {
 
   // 지점 카드 클릭 → 전역 필터 대신 업로드 목록을 해당 지점으로 좁혀서 보여준다
   const handleSelectLocation = (locName: string) => {
-    setGalleryLocation(prev => (prev === locName ? null : locName))
+    // '' = 전체 합계 카드 → 지점 필터 해제
+    setGalleryLocation(prev => (!locName || prev === locName ? null : locName))
     document.getElementById('section-uploads')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 

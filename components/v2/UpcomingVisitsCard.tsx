@@ -285,6 +285,7 @@ function NegotiationPanel({ visits }: { visits: UpcomingVisit[] }) {
           협상 진행중 <span className="font-medium text-[#6b6558]">{list.length}명</span>
         </h4>
         <span className="text-[11px] font-bold text-white bg-[#d6336c] px-2 py-[3px] rounded-full">관리자 전용</span>
+        <a href="/owm-campaign" className="ml-auto text-[12px] font-bold text-[#3557d6] hover:underline whitespace-nowrap">12월 캠페인 전체보기 →</a>
       </div>
       <div className="flex flex-wrap gap-[5px] mt-2">
         {NEGOTIATION_GROUPS.map(g => (
