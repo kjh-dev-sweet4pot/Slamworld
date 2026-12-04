@@ -51,7 +51,7 @@ function Campaign() {
 
   const all = data?.stores ?? []
   const stores = cur === 'all' ? all : all.filter(s => s.name === cur)
-  const ppl = useMemo(() => stores.flatMap(s => s.people.map(p => ({ ...p, store: s.name }))).sort((a, b) => b.est - a.est), [stores])
+  const ppl = useMemo(() => stores.flatMap(s => s.people.map(p => ({ ...p, store: s.name }))).sort((a, b) => Number(isLead(b.tier)) - Number(isLead(a.tier)) || b.est - a.est), [stores])
 
   if (error) return <div className="oc"><div className="wrap"><div className="card">{error}</div></div></div>
   if (!data) return <div className="oc"><div className="wrap"><div className="sub">불러오는 중…</div></div></div>
@@ -175,7 +175,7 @@ function Campaign() {
                   <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
                   <td className={`tier ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</td>
                   <td><b>{p.name}</b></td>
-                  <td>{p.region}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{p.region}</td>
                   <td className="num">{p.platform || '–'} · {fol(p.followers)}</td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
                   <td>{p.brands.map(b => <span key={b} className="br">{b}</span>)}</td>
