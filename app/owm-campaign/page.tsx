@@ -209,15 +209,23 @@ function Campaign() {
           </div>
           <div className="card"><div className="tblwrap"><table>
             <thead><tr>
-              <th>지점</th><th>구분</th><th>인플루언서</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 제품</th>
-              <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>{data.canEdit && <th />}
+              <th>지점</th><th>인플루언서 정보</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 제품</th>
+              <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>
             </tr></thead>
             <tbody>
               {ppl.map(p => (
                 <tr key={`${p.store}|${p.name}`}>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
-                  <td className={`tier ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</td>
-                  <td>{p.url ? <a className="plink" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기"><b>{p.name}</b> <span aria-hidden>↗</span></a> : <b>{p.name}</b>}</td>
+                  <td className="who">
+                    <div className="who-c">
+                      <span className={`who-t ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</span>
+                      {data.canEdit && <button className="who-e" title="수정" aria-label={`${p.name} 수정`} onClick={() => setEditing({ p })}>✎</button>}
+                      <div className="who-b">
+                        {p.avatar ? <img className="who-p" src={p.avatar} alt="" loading="lazy" /> : <span className="who-p none">{p.name.slice(0, 1)}</span>}
+                        {p.url ? <a className="who-n" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기">{p.name} <span aria-hidden>↗</span></a> : <b className="who-n">{p.name}</b>}
+                      </div>
+                    </div>
+                  </td>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.region}</td>
                   <td className="num"><Platform name={p.platform} /> · {fol(p.followers)}</td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
@@ -239,7 +247,6 @@ function Campaign() {
                     {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
                   </td>
                   <td className="fmt">{p.format}</td>
-                  {data.canEdit && <td><button className="ed-b sm" onClick={() => setEditing({ p })}>수정</button></td>}
                 </tr>
               ))}
             </tbody>

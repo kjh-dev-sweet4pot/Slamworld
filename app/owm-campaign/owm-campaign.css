@@ -126,3 +126,16 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc .pi { align-items: center; line-height: 1.35 }
 .oc .pi > a:last-child, .oc .pi > span:last-child { min-width: 0 }
 .oc td.fmt { color: var(--t2); min-width: 220px; line-height: 1.5 }
+
+/* 인플루언서 정보 — 좌상단 구분, 사진, 우하단 이름 */
+.oc td.who { min-width: 200px }
+.oc .who-c { position: relative; display: grid; gap: 6px; padding-right: 20px }
+.oc .who-t { justify-self: start; font-size: 10.5px; font-weight: 700; color: var(--t2); background: var(--chipbg); border-radius: 999px; padding: 1px 8px; white-space: nowrap }
+.oc .who-t.lead { color: #fff; background: var(--blue) }
+.oc .who-b { display: flex; align-items: flex-end; gap: 10px }
+.oc .who-p { flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); background: var(--soft) }
+.oc .who-p.none { display: grid; place-items: center; font-weight: 800; color: var(--t3) }
+.oc .who-n { margin-left: auto; text-align: right; font-weight: 700; color: var(--fg); text-decoration: none; line-height: 1.35 }
+.oc a.who-n:hover { color: var(--blue) }
+.oc .who-e { position: absolute; top: -2px; right: 0; border: 0; background: none; color: var(--t3); cursor: pointer; font-size: 14px; padding: 2px 4px; border-radius: 6px }
+.oc .who-e:hover { color: var(--blue); background: var(--soft) }
