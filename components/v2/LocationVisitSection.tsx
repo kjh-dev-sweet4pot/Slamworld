@@ -12,6 +12,7 @@ import {
 import { contentViews, contentViewsDisplay } from '@/lib/content-views'
 import MarketingInsightRail from '@/components/v2/MarketingInsightRail'
 import { isSeedingLocation } from '@/lib/posted-date'
+import StoreVisitModal from '@/components/v2/StoreVisitModal'
 
 interface LocationVisitSectionProps {
   contents?: Content[]
@@ -37,6 +38,7 @@ export default function LocationVisitSection({
   }, [contents])
 
   const [topTab, setTopTab] = useState<string>('전체')
+  const [storeModal, setStoreModal] = useState(false)
 
   const effectiveTopTab = availableTabs.includes(topTab) ? topTab : '전체'
 
@@ -142,6 +144,7 @@ export default function LocationVisitSection({
 
   return (
     <section id="sec-01" className="scroll-mt-32 mb-2">
+      {storeModal && <StoreVisitModal contents={contents} cards={activeCards} onClose={() => setStoreModal(false)} />}
       <div className="flex items-baseline gap-2.5 py-3.5 px-1">
         <span className="text-[12px] font-extrabold text-[#3557d6]">01</span>
         <h2 className="m-0 text-[26px] font-extrabold tracking-tight text-[#1a1d2e]">지점별 방문 현황</h2>
@@ -289,7 +292,9 @@ export default function LocationVisitSection({
                 {kpiData.influencers}
                 <span className="text-[13px] font-bold text-[#6b6558] ml-0.5">명</span>
               </div>
-              <div className="text-[11px] text-[#6b6558] mt-1">{kpiData.locationsCount}개 지점 · {kpiData.campaignsCount}개 캠페인</div>
+              <button type="button" onClick={() => setStoreModal(true)} className="mt-1 text-[11.5px] font-bold text-[#3557d6] hover:underline">
+                약국별 방문 현황 확인 →
+              </button>
             </div>
 
             <div className="bg-white border border-[#f2ebdd] rounded-[6px] shadow-[0_4px_16px_rgba(30,41,59,0.06)] p-4">
