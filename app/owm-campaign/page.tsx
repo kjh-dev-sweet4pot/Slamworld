@@ -1,0 +1,212 @@
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+import LoginGate from '@/components/LoginGate'
+import type { CampaignStatus, CampaignView } from '@/lib/owm-campaign'
+import './owm-campaign.css'
+
+const ST: Record<CampaignStatus, [string, string]> = {
+  fixed: ['확정 · 촬영 예정', 'var(--fixed)'],
+  schedule: ['일정 조율', 'var(--sched)'],
+  nego: ['협상 중', 'var(--nego)'],
+  contact: ['컨택 중', 'var(--contact)'],
+  recruit: ['모집 중', 'var(--recruit)'],
+}
+const KEYS = Object.keys(ST) as CampaignStatus[]
+const won = (v: number) => (v >= 1e8 ? `${Math.floor(v / 1e8)}억 ${Math.round((v % 1e8) / 1e4).toLocaleString()}만` : `${Math.round(v / 1e4).toLocaleString()}만`)
+const views = (v: number) => (v >= 1e4 ? `${(v / 1e4).toFixed(v >= 1e6 ? 0 : 1).replace(/\.0$/, '')}만` : v.toLocaleString())
+const fol = (v: number) => (v >= 1e4 ? `${(v / 1e4).toFixed(v >= 1e5 ? 0 : 1).replace(/\.0$/, '')}만` : v ? `${Math.round(v / 1e3)}천` : '–')
+const isLead = (tier: string) => /리드|메가/.test(tier)
+const sum = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((a, x) => a + f(x), 0)
+const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`
+
+function Campaign() {
+  const [data, setData] = useState<CampaignView | null>(null)
+  const [error, setError] = useState('')
+  const [cur, setCur] = useState('all')
+
+  useEffect(() => {
+    fetch('/api/owm-campaign', { cache: 'no-store' })
+      .then(async r => (r.ok ? r.json() : Promise.reject(new Error((await r.json().catch(() => null))?.error ?? '불러오기 실패'))))
+      .then((d: CampaignView) => {
+        setData(d)
+        let k = 'all'
+        try {
+          k = localStorage.getItem('owm-store') || 'all'
+        } catch {}
+        const h = decodeURIComponent(location.hash.slice(1))
+        if (h) k = h
+        setCur(d.stores.some(s => s.name === k) ? k : 'all')
+      })
+      .catch(e => setError(e.message))
+  }, [])
+
+  function pick(k: string) {
+    setCur(k)
+    try {
+      localStorage.setItem('owm-store', k)
+    } catch {}
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const all = data?.stores ?? []
+  const stores = cur === 'all' ? all : all.filter(s => s.name === cur)
+  const ppl = useMemo(() => stores.flatMap(s => s.people.map(p => ({ ...p, store: s.name }))).sort((a, b) => b.est - a.est), [stores])
+
+  if (error) return <div className="oc"><div className="wrap"><div className="card">{error}</div></div></div>
+  if (!data) return <div className="oc"><div className="wrap"><div className="sub">불러오는 중…</div></div></div>
+
+  const { showCost, showBrands, brand } = data
+  const cost = sum(ppl, p => p.cost ?? 0)
+  const est = sum(ppl, p => p.est), lo = sum(ppl, p => p.lo), hi = sum(ppl, p => p.hi)
+  const storeEst = (s: (typeof all)[number]) => sum(s.people, p => p.est)
+  const maxEst = Math.max(1, ...all.map(storeEst))
+  const cnt = Object.fromEntries(KEYS.map(k => [k, ppl.filter(p => p.status === k).length])) as Record<CampaignStatus, number>
+  const measured = ppl.filter(p => p.est && !/추정/.test(p.src)).length
+  const guessed = ppl.filter(p => p.est && /추정/.test(p.src)).length
+
+  const bm: Record<string, { v: number; n: number }> = {}
+  if (showBrands) ppl.forEach(p => p.brands.forEach(b => { bm[b] ??= { v: 0, n: 0 }; bm[b].v += (p.cost ?? 0) / p.brands.length; bm[b].n++ }))
+  const bl = Object.entries(bm).sort((a, b) => b[1].v - a[1].v)
+  const bmax = bl[0]?.[1].v || 1
+
+  let no = 1
+  const N = () => String(no++).padStart(2, '0')
+
+  return (
+    <div className="oc">
+      <div className="wrap">
+        <div className="top">
+          <a className="back" href="/">← 홈</a>
+          {brand && <span className="draft">{brand} 배정분만 표시</span>}
+        </div>
+        <header>
+          <div className="eyebrow">OWM × BRANDSLAM · 2026.12</div>
+          <h1>12월 OWM 지점별 인플루언서 캠페인</h1>
+          <div className="sub">{all.length}개 지점 · 영미권·중화권·대만 · 12월 촬영·게시 · 매주 진행 상황 업데이트</div>
+        </header>
+
+        <nav className="bar" aria-label="지점 선택">
+          <div className="chips">
+            {[['all', '전체 지점'], ...all.map(s => [s.name, s.name])].map(([k, l]) => (
+              <button key={k} className="chip" aria-pressed={k === cur} onClick={() => pick(k)}>{l}</button>
+            ))}
+          </div>
+        </nav>
+
+        <section className="sec">
+          <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '캠페인 규모' : `${cur} 규모`}</h2></div>
+          <div className="card">
+            <div className="traffic">
+              <div className="tl">12월 예상 조회수</div>
+              <div className="tv">{views(est)}<small>회</small></div>
+              <div className="tr">예상 범위 {views(lo)} ~ {views(hi)}회 · 인플루언서별 최근 게시물 실제 조회수 기준 · {md(data.viewsAsof)} 수집</div>
+              <div className="tw">
+                {(cur === 'all' ? all : stores).map(s => (
+                  <span key={s.name}><i style={{ width: `${Math.max(3, (storeEst(s) / maxEst) * 100)}%` }} /><em>{s.name}</em><b>{views(storeEst(s))}</b></span>
+                ))}
+              </div>
+            </div>
+            <div className="kpis" style={{ ['--kc' as string]: showCost ? 4 : 3 }}>
+              {showCost && (
+                <div className="kpi"><div className="l">콘텐츠 원가{brand ? ` (${brand})` : ''}</div><div className="v">{won(cost)}<small>원</small></div><div className="n">{brand ? '배정된 인플루언서 단가 합계' : '브랜드가 각각 섭외할 때 드는 비용'}</div></div>
+              )}
+              <div className="kpi"><div className="l">인플루언서</div><div className="v">{ppl.length}<small>명</small></div><div className="n">진행 중 {ppl.filter(p => p.status !== 'recruit').length}명</div></div>
+              <div className="kpi"><div className="l">팔로워 합계</div><div className="v">{fol(sum(ppl, p => p.followers))}</div><div className="n">틱톡 · 샤오홍슈 · 도우인 · 인스타</div></div>
+              <div className="kpi"><div className="l">브랜드 노출</div><div className="v">{sum(ppl, p => p.brands.length)}<small>건</small></div><div className="n">인플루언서 1명당 최대 3개 브랜드</div></div>
+            </div>
+            <div className="status">
+              <b style={{ fontSize: 13 }}>진행 상황</b>
+              <div className="stack">{KEYS.filter(k => cnt[k]).map(k => <span key={k} style={{ flex: cnt[k], background: ST[k][1] }} title={`${ST[k][0]} ${cnt[k]}명`} />)}</div>
+              <div className="legend">{KEYS.map(k => <span key={k}><i className="dot" style={{ background: ST[k][1] }} />{ST[k][0]} <b>{cnt[k]}</b>명</span>)}</div>
+            </div>
+            {!brand && (
+              <div className="opti"><span className="tag">옵티팜</span><span>이번 캠페인 <b style={{ color: 'var(--fg)' }}>전체 콘텐츠</b>에 함께 노출{showCost ? ' · 콘텐츠 원가 전액에 해당' : ''}</span></div>
+            )}
+          </div>
+          {cur !== 'all' && stores[0] && (
+            <div className="dir card"><b>{stores[0].name} 콘텐츠 방향</b> · {stores[0].region} · {stores[0].direction}</div>
+          )}
+        </section>
+
+        {cur === 'all' && (
+          <section className="sec">
+            <div><div className="eyebrow">{N()}</div><h2>지점별 현황</h2><div className="sub">지점을 누르면 그 지점만 볼 수 있어요</div></div>
+            <div className="stores">
+              {all.map(s => {
+                const lead = s.people.find(p => isLead(p.tier))
+                return (
+                  <button key={s.name} className="store" onClick={() => pick(s.name)}>
+                    <div className="t"><b>{s.name}</b><span className="reg">{s.region.split('(')[0]}</span></div>
+                    <div className="money">{views(storeEst(s))}<small>회 예상</small></div>
+                    {showCost && <div className="cost">콘텐츠 원가 {won(sum(s.people, p => p.cost ?? 0))}원</div>}
+                    <div className="lead">{lead ? `메가 · ${lead.name}` : '미들 중심'} · {s.people.length}명</div>
+                    <div className="stack" style={{ height: 7 }}>
+                      {KEYS.map(k => [k, s.people.filter(p => p.status === k).length] as const).filter(x => x[1]).map(([k, n]) => <span key={k} style={{ flex: n, background: ST[k][1] }} />)}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {showBrands && bl.length > 0 && (
+          <section className="sec">
+            <div><div className="eyebrow">{N()}</div><h2>브랜드별 콘텐츠 원가</h2><div className="sub">배정된 인플루언서 단가를 브랜드마다 그대로 합산 (나누지 않음)</div></div>
+            <div className="card"><div className="brands">
+              {bl.map(([b, x]) => (
+                <div key={b} className="brow"><b>{b}</b><div className="btrack"><span style={{ width: `${(x.v / bmax) * 100}%` }} /></div><span className="num"><b>{won(x.v)}원</b> · {x.n}명</span></div>
+              ))}
+            </div></div>
+          </section>
+        )}
+
+        <section className="sec">
+          <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '배정 인플루언서 전체' : `${cur} 배정 인플루언서`}</h2></div>
+          <div className="card"><div className="tblwrap"><table>
+            <thead><tr>
+              <th>지점</th><th>구분</th><th>인플루언서</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 브랜드</th>
+              <th className="r">12월 예상 조회수</th>{showCost && <th className="r">콘텐츠 원가</th>}<th>콘텐츠 형식</th>
+            </tr></thead>
+            <tbody>
+              {ppl.map(p => (
+                <tr key={`${p.store}|${p.name}`}>
+                  <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
+                  <td className={`tier ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</td>
+                  <td><b>{p.name}</b></td>
+                  <td>{p.region}</td>
+                  <td className="num">{p.platform || '–'} · {fol(p.followers)}</td>
+                  <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
+                  <td>{p.brands.map(b => <span key={b} className="br">{b}</span>)}</td>
+                  <td className="num r" title={p.src}>
+                    <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
+                    {p.est > 0 && <div className="tier">{views(p.lo)}~{views(p.hi)} · {/추정/.test(p.src) ? '팔로워 기반 추정' : '실측 기반'}</div>}
+                  </td>
+                  {showCost && (
+                    <td className="num r"><b>{p.cost ? `${won(p.cost)}원` : '–'}</b>{!brand && p.cost ? <div className="tier">{won(p.cost / p.brands.length)} × {p.brands.length}개 브랜드</div> : null}</td>
+                  )}
+                  <td style={{ color: 'var(--t2)' }}>{p.format}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <p className="foot">
+          예상 조회수 = 인플루언서별 최근 게시물 실제 조회수 기준 ({md(data.viewsAsof)} 수집 · 실측 {measured}명{guessed ? ` · 팔로워 기반 추정 ${guessed}명` : ''}). 범위는 하위~상위 구간 · 미정 인원은 합계에서 제외
+          {showCost && (brand ? ' · 콘텐츠 원가 = 배정된 인플루언서 레이트카드 단가 합계' : ' · 콘텐츠 원가 = 인플루언서 레이트카드 단가 × 배정 브랜드 수 (브랜드가 각각 단독으로 섭외했을 때의 비용) · 환율 1,350원/달러')}
+          {' '}· 상태는 시트 기준 12/4
+        </p>
+      </div>
+    </div>
+  )
+}
+
+export default function OwmCampaignPage() {
+  return (
+    <LoginGate>
+      <Campaign />
+    </LoginGate>
+  )
+}
