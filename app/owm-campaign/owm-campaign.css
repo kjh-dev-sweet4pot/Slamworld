@@ -184,3 +184,12 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc .top2.one .plist { max-height: none }
 .oc .top2.one .pl-b { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; overflow: visible }
 @media (max-width: 860px) { .oc .top2.one { grid-template-columns: 1fr } .oc .top2.one .pl-b { grid-template-columns: 1fr } }
+/* 예상 조회수 카드 글자 정리 — 범위(굵게) / 기준(작게) 두 줄 */
+.oc .traffic .tr { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline }
+.oc .traffic .tr b { color: #fff; font-family: var(--numf); font-weight: 700 }
+.oc .traffic .tr-s { font-size: 11px; color: #9fb0e8 }
+.oc .top2.one .traffic { align-content: space-between; gap: 0; padding: 22px 24px 20px }
+.oc .top2.one .traffic .tl { font-size: 13px }
+.oc .top2.one .traffic .tv { font-size: 60px; line-height: 1; margin: 18px 0 }
+.oc .top2.one .traffic .tv small { font-size: 20px }
+.oc .top2.one .traffic .tr { flex-direction: column; gap: 4px; font-size: 13px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14) }
