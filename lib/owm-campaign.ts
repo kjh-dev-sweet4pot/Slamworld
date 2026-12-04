@@ -65,6 +65,7 @@ export interface CampaignView {
 }
 
 export interface CatalogItem {
+  id: string
   brand: string
   product: string
   image: string | null

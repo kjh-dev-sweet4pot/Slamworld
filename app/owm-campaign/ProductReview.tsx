@@ -12,7 +12,7 @@ export default function ProductReview({ catalog, onSaved }: { catalog: CatalogIt
         <b>제품 검수</b>
         <span className="sub" style={{ margin: 0 }}>{done}/{catalog.length} 확정 · 확정 전 제품은 내부 계정에만 이미지·링크가 보여요</span>
       </div>
-      {catalog.map(c => <Row key={c.brand} c={c} onSaved={onSaved} />)}
+      {catalog.map(c => <Row key={c.id} c={c} onSaved={onSaved} />)}
     </div>
   )
 }
@@ -28,7 +28,7 @@ function Row({ c, onSaved }: { c: CatalogItem; onSaved: () => void }) {
     setBusy(true)
     setErr('')
     try {
-      const r = await fetch('/api/owm-campaign/products', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brand: c.brand, ...d, verified }) })
+      const r = await fetch('/api/owm-campaign/products', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: c.id, ...d, verified }) })
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || '저장하지 못했어요')
       onSaved()
     } catch (e) {
@@ -43,10 +43,10 @@ function Row({ c, onSaved }: { c: CatalogItem; onSaved: () => void }) {
       <div className="rv-img">{d.image ? <img src={d.image} alt={`${c.brand} ${d.product}`} /> : <span>이미지 없음</span>}</div>
       <div className="rv-f">
         <div className="rv-t"><span className="br">{c.brand}</span>{c.verified && !changed ? <span className="pill s-fixed">확정</span> : <span className="pill s-nego">검수 대기</span>}</div>
-        <label><span>제품명</span><input id={`rv-p-${c.brand}`} value={d.product} onChange={set('product')} /></label>
-        <label><span>이미지 주소</span><input id={`rv-i-${c.brand}`} value={d.image} onChange={set('image')} placeholder="https://… (공식몰 제품 이미지 주소)" /></label>
-        <label><span>공식 링크</span><input id={`rv-u-${c.brand}`} value={d.url} onChange={set('url')} placeholder="https://…" />{d.url && <a href={d.url} target="_blank" rel="noreferrer">열기 ↗</a>}</label>
-        <label><span>메모</span><input id={`rv-n-${c.brand}`} value={d.note} onChange={set('note')} /></label>
+        <label><span>제품명</span><input id={`rv-p-${c.id}`} value={d.product} onChange={set('product')} /></label>
+        <label><span>이미지 주소</span><input id={`rv-i-${c.id}`} value={d.image} onChange={set('image')} placeholder="https://… (공식몰 제품 이미지 주소)" /></label>
+        <label><span>공식 링크</span><input id={`rv-u-${c.id}`} value={d.url} onChange={set('url')} placeholder="https://…" />{d.url && <a href={d.url} target="_blank" rel="noreferrer">열기 ↗</a>}</label>
+        <label><span>메모</span><input id={`rv-n-${c.id}`} value={d.note} onChange={set('note')} /></label>
         {err && <p className="ed-err">{err}</p>}
         <div className="rv-a">
           {c.verified && !changed ? (

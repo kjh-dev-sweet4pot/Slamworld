@@ -25,7 +25,7 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
   const db = bpAdmin()
   if (!db) return null
   const [cat, st, inf] = await Promise.all([
-    db.from('owm_campaign_products').select('brand, product, image_url, url, note, verified').order('sort'),
+    db.from('owm_campaign_products').select('id, brand, product, image_url, url, note, verified').order('sort'),
     db.from('owm_campaign_stores').select('name, region, direction, sort').order('sort'),
     db.from('owm_campaign_influencers').select('*').order('sort'),
   ])
@@ -63,7 +63,7 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
     }}),
   }))
   const asof = rows.reduce((a, r) => (r.updated_at > a ? r.updated_at : a), '').slice(0, 10)
-  const catalog: CatalogItem[] = (cat.data ?? []).map(c => ({ brand: c.brand, product: c.product, image: c.image_url, url: c.url, note: c.note, verified: !!c.verified }))
+  const catalog: CatalogItem[] = (cat.data ?? []).map(c => ({ id: c.id, brand: c.brand, product: c.product, image: c.image_url, url: c.url, note: c.note, verified: !!c.verified }))
   return { stores, asof, catalog }
 }
 
