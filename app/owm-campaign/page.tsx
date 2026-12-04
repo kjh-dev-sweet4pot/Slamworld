@@ -98,7 +98,7 @@ function Campaign() {
   const bm: Record<string, { v: number; n: number }> = {}
   if (showBrands) ppl.forEach(p => p.brands.forEach(b => { bm[b] ??= { v: 0, n: 0 }; bm[b].v += (p.cost ?? 0) / p.brands.length; bm[b].n++ }))
   if (showBrands && ppl.length) bm['옵티팜'] = { v: sum(ppl, p => p.rate ?? 0), n: ppl.length } // 전체 콘텐츠 노출 — 원가 합계에는 미포함
-  const bl = Object.entries(bm).sort((a, b) => b[1].v - a[1].v)
+  const bl = Object.entries(bm).sort((a, b) => Number(b[0] === '옵티팜') - Number(a[0] === '옵티팜') || b[1].v - a[1].v)
   const cat = new Map<string, NonNullable<typeof data.catalog>>()
   for (const c of data.catalog ?? []) cat.set(c.brand.toLowerCase(), [...(cat.get(c.brand.toLowerCase()) ?? []), c])
   const bmax = bl[0]?.[1].v || 1
