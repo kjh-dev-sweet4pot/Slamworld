@@ -20,6 +20,32 @@ const isLead = (tier: string) => /리드|메가/.test(tier)
 const sum = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((a, x) => a + f(x), 0)
 const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`
 
+const NOTE = 'M16 3c.4 2.4 1.9 4 4.5 4.3v3.2c-1.7 0-3.2-.5-4.5-1.4v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.3a2.4 2.4 0 1 0 1.5 2.2V3H16z'
+const PLAT: Record<string, { label: string; bg: string; icon: React.ReactNode }> = {
+  RED: { label: '샤오홍슈', bg: '#ff2442', icon: <b style={{ fontSize: 8.5, fontWeight: 800, color: '#fff', letterSpacing: '-.04em' }}>小红书</b> },
+  Instagram: {
+    label: '인스타그램',
+    bg: 'linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)',
+    icon: (
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#fff" />
+      </svg>
+    ),
+  },
+  TikTok: { label: '틱톡', bg: '#111', icon: <svg width="10" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d={NOTE} /></svg> },
+  Douyin: { label: '도우인', bg: 'linear-gradient(135deg,#25f4ee,#111 45%,#111 55%,#fe2c55)', icon: <svg width="10" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d={NOTE} /></svg> },
+}
+function Platform({ name }: { name: string }) {
+  const p = PLAT[name]
+  if (!p) return <>{name || '–'}</>
+  return (
+    <span className="plat">
+      <i style={{ background: p.bg, width: name === 'RED' ? 28 : 18 }}>{p.icon}</i>
+      {p.label}
+    </span>
+  )
+}
+
 function Campaign() {
   const [data, setData] = useState<CampaignView | null>(null)
   const [error, setError] = useState('')
@@ -176,7 +202,7 @@ function Campaign() {
                   <td className={`tier ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</td>
                   <td>{p.url ? <a className="plink" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기"><b>{p.name}</b> <span aria-hidden>↗</span></a> : <b>{p.name}</b>}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.region}</td>
-                  <td className="num">{p.platform || '–'} · {fol(p.followers)}</td>
+                  <td className="num"><Platform name={p.platform} /> · {fol(p.followers)}</td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
                   <td>{p.brands.map(b => <span key={b} className="br">{b}</span>)}</td>
                   <td className="num r" title={p.src}>
