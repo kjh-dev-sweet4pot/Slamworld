@@ -24,7 +24,7 @@ const LINK = (): Style => ({ ...base(zebra), h: 'center', font: { sz: 10, u: tru
 const BRAND = (): Style => ({ ...base(zebra), font: { sz: 10, b: true, color: INK } })
 const c = (v: string | number | null | undefined, s: Style = B(), href?: string): Cell => ({ v: v ?? '', s, href: href || undefined })
 
-/** GET /api/owm-campaign/xlsx?store=지점 — 지점별 배정 제품 + 배정 인플루언서 엑셀. 계정별 보기 규칙(원가 숨김 등)은 화면과 같다 */
+/** GET /api/owm-campaign/xlsx?store=지점 — 첫 시트 전체 제품 목록 + 지점마다 인플루언서 리스트 시트. 계정별 보기 규칙(원가 숨김 등)은 화면과 같다 */
 export async function GET(req: Request) {
   const session = await sessionFromRequest(req)
   if (!session) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })
@@ -37,43 +37,49 @@ export async function GET(req: Request) {
   const byBrand = new Map<string, typeof catalog>()
   for (const x of catalog) byBrand.set(x.brand.toLowerCase(), [...(byBrand.get(x.brand.toLowerCase()) ?? []), x])
 
-  // 1) 지점별 배정 제품
   const today = new Date().toISOString().slice(0, 10)
   const scope = only ?? '전체 지점'
   const title = (t: string, n: number): Row[] => [[c(t, TITLE)], [c(`${scope} · ${today} 기준 · BrandSlam`, SUB)], Array(n).fill('')]
-  const pr: Row[] = [...title('12월 OWM 캠페인 · 지점별 배정 제품', 6), ['지점', '브랜드', '제품', '공식 링크', '배정 인원', '배정 인플루언서'].map(h => c(h, H))]
-  for (const s of stores) {
-    const m = new Map<string, { brand: string; product: string; url: string | null; names: string[] }>()
-    for (const p of s.people) for (const b of p.brands) for (const x of byBrand.get(b.toLowerCase()) ?? [null]) {
-      const k = x?.id ?? `${b}-?`
-      const e = m.get(k) ?? { brand: b, product: x?.product ?? '제품 확인 필요', url: x?.url ?? null, names: [] }
-      e.names.push(p.name)
-      m.set(k, e)
-    }
+  const col = (n: number) => String.fromCharCode(64 + n)
+  const sheetOpts = (n: number) => ({ freezeRow: 4, autoFilterRow: 4, merges: [`A1:${col(n)}1`, `A2:${col(n)}2`], heights: { 0: 30, 1: 18, 3: 26 }, hideGrid: true, landscape: true, fitWidth: true })
+
+  // 1) 전체 제품 목록 — 제품 한 줄, 배정 지점·인원 합산
+  const m = new Map<string, { brand: string; product: string; url: string | null; stores: Set<string>; names: string[] }>()
+  for (const s of stores) for (const p of s.people) for (const b of p.brands) for (const x of byBrand.get(b.toLowerCase()) ?? [null]) {
+    const k = x?.id ?? `${b}-?`
+    const e = m.get(k) ?? { brand: b, product: x?.product ?? '제품 확인 필요', url: x?.url ?? null, stores: new Set(), names: [] }
+    e.stores.add(s.name)
+    e.names.push(p.name)
+    m.set(k, e)
+  }
+  const ph = ['브랜드', '제품', '공식 링크', '배정 인원', '배정 지점']
+  const pr: Row[] = [...title('12월 OWM 캠페인 · 전체 제품 목록', ph.length), ph.map(h => c(h, H))]
+  zebra = false
+  for (const e of [...m.values()].sort((a, b) => b.names.length - a.names.length)) {
     zebra = !zebra
-    for (const e of [...m.values()].sort((a, b) => b.names.length - a.names.length)) {
-      pr.push([c(s.name, STORE()), c(e.brand, BRAND()), c(e.product), c(e.url ? '공식몰 ↗' : '-', e.url ? LINK() : C(), e.url ?? undefined), c(`${e.names.length}명`, C()), c(e.names.join(' · '))])
-    }
+    pr.push([c(e.brand, BRAND()), c(e.product), c(e.url ? '공식몰 ↗' : '-', e.url ? LINK() : C(), e.url ?? undefined), c(`${e.names.length}명`, C()), c([...e.stores].join(' · '))])
   }
 
-  // 2) 배정 인플루언서
-  const cost = false // 인플루언서 시트엔 콘텐츠 원가를 넣지 않음 (2026-12-04 고구)
-  const head = ['지점', '구분', '인플루언서', '권역', '플랫폼', '팔로워', '진행 상태', '상태 메모', '배정 브랜드', '배정 제품', '12월 예상 조회수', ...(cost ? ['콘텐츠 원가(원)'] : []), '프로필 링크', '콘텐츠 형식']
-  const ir: Row[] = [...title('12월 OWM 캠페인 · 배정 인플루언서', head.length), head.map(h => c(h, H))]
-  for (const s of stores) {
-    zebra = !zebra
+  // 2) 지점별 인플루언서 리스트 — 지점마다 한 시트
+  const head = ['구분', '인플루언서', '권역', '플랫폼', '팔로워', '진행 상태', '상태 메모', '배정 브랜드', '배정 제품', '12월 예상 조회수', '프로필 링크', '콘텐츠 형식']
+  const storeSheets = stores.map(s => {
+    const ir: Row[] = [...title(`12월 OWM 캠페인 · ${s.name} 인플루언서 리스트`, head.length), head.map(h => c(h, H))]
+    zebra = false
     for (const p of s.people) {
-    const prods = p.brands.flatMap(b => (byBrand.get(b.toLowerCase()) ?? []).map(x => `${b} ${x.product}`))
-    ir.push([
-      c(s.name, STORE()), c(p.tier, C()), c(p.name, BRAND()), c(p.region, C()), c(PLAT[p.platform] ?? p.platform, C()), c(p.followers || '', N()), c(STATUS[p.status] ?? p.status, C()), c(p.statusRaw),
-      c(p.brands.join(' · ')), c(prods.join('\n')), c(p.est || '', N()), ...(cost ? [c(p.cost ?? '', N())] : []), c(p.url ? '프로필 ↗' : '-', p.url ? LINK() : C(), p.url), c(p.format),
-    ])
+      zebra = !zebra
+      const prods = p.brands.flatMap(b => (byBrand.get(b.toLowerCase()) ?? []).map(x => `${b} ${x.product}`))
+      ir.push([
+        c(p.tier, C()), c(p.name, BRAND()), c(p.region, C()), c(PLAT[p.platform] ?? p.platform, C()), c(p.followers || '', N()), c(STATUS[p.status] ?? p.status, C()), c(p.statusRaw),
+        c(p.brands.join(' · ')), c(prods.join('\n')), c(p.est || '', N()), c(p.url ? '프로필 ↗' : '-', p.url ? LINK() : C(), p.url), c(p.format),
+      ])
     }
-  }
+    // 엑셀 시트 이름: 31자, []:*?/\ 금지
+    return { name: s.name.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31), rows: ir, widths: [12, 28, 8, 11, 11, 14, 24, 30, 52, 16, 12, 56], tabColor: INK, ...sheetOpts(head.length) }
+  })
 
   const xlsx = styledXlsx([
-    { name: '지점별 배정 제품', rows: pr, widths: [15, 14, 46, 12, 11, 70], freezeRow: 4, autoFilterRow: 4, merges: ['A1:F1', 'A2:F2'], heights: { 0: 30, 1: 18, 3: 26 }, hideGrid: true, tabColor: BLUE, landscape: true, fitWidth: true },
-    { name: '배정 인플루언서', rows: ir, widths: [15, 12, 28, 8, 11, 11, 14, 24, 30, 52, 16, ...(cost ? [16] : []), 12, 56], freezeRow: 4, autoFilterRow: 4, merges: [`A1:${String.fromCharCode(64 + head.length)}1`, `A2:${String.fromCharCode(64 + head.length)}2`], heights: { 0: 30, 1: 18, 3: 26 }, hideGrid: true, tabColor: '1A1D2E', landscape: true, fitWidth: true },
+    { name: '전체 제품 목록', rows: pr, widths: [14, 52, 12, 11, 60], tabColor: BLUE, ...sheetOpts(ph.length) },
+    ...storeSheets,
   ])
   const file = `OWM_12월캠페인_${only ?? '전체지점'}_${new Date().toISOString().slice(0, 10)}.xlsx`
   return new NextResponse(Buffer.from(xlsx), {
