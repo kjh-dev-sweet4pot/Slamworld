@@ -88,8 +88,6 @@ function Campaign() {
   const storeEst = (s: (typeof all)[number]) => sum(s.people, p => p.est)
   const maxEst = Math.max(1, ...all.map(storeEst))
   const cnt = Object.fromEntries(KEYS.map(k => [k, ppl.filter(p => p.status === k).length])) as Record<CampaignStatus, number>
-  const measured = ppl.filter(p => p.est && !/추정/.test(p.src)).length
-  const guessed = ppl.filter(p => p.est && /추정/.test(p.src)).length
 
   const bm: Record<string, { v: number; n: number }> = {}
   if (showBrands) ppl.forEach(p => p.brands.forEach(b => { bm[b] ??= { v: 0, n: 0 }; bm[b].v += (p.cost ?? 0) / p.brands.length; bm[b].n++ }))
@@ -121,7 +119,7 @@ function Campaign() {
         </nav>
 
         <section className="sec">
-          <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '캠페인 규모' : `${cur} 규모`}</h2></div>
+          <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '캠페인 규모' : `${cur} 인플루언서 리스트`}</h2></div>
           <div className="card">
             <div className="traffic">
               <div className="tl">12월 예상 조회수</div>
@@ -179,7 +177,7 @@ function Campaign() {
 
         {showBrands && bl.length > 0 && (
           <section className="sec">
-            <div><div className="eyebrow">{N()}</div><h2>브랜드별 콘텐츠 원가</h2><div className="sub">배정된 인플루언서 단가를 브랜드마다 그대로 합산 (나누지 않음)</div></div>
+            <div><div className="eyebrow">{N()}</div><h2>브랜드별 콘텐츠 원가</h2></div>
             <div className="card"><div className="brands">
               {bl.map(([b, x]) => (
                 <div key={b} className="brow"><b>{b}</b><div className="btrack"><span style={{ width: `${(x.v / bmax) * 100}%` }} /></div><span className="num"><b>{won(x.v)}원</b> · {x.n}명</span></div>
@@ -216,11 +214,6 @@ function Campaign() {
           </table></div></div>
         </section>
 
-        <p className="foot">
-          예상 조회수 = 인플루언서별 최근 게시물 실제 조회수 기준 ({md(data.viewsAsof)} 수집 · 실측 {measured}명{guessed ? ` · 팔로워 기반 추정 ${guessed}명` : ''}). 범위는 하위~상위 구간 · 미정 인원은 합계에서 제외
-          {showCost && (brand ? ' · 콘텐츠 원가 = 배정된 인플루언서 레이트카드 단가 합계' : ' · 콘텐츠 원가 = 인플루언서 레이트카드 단가 × 배정 브랜드 수 (브랜드가 각각 단독으로 섭외했을 때의 비용) · 환율 1,350원/달러')}
-          {' '}· 상태는 시트 기준 12/4
-        </p>
       </div>
     </div>
   )
