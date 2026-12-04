@@ -219,6 +219,7 @@ function Campaign() {
                   <td className="who">
                     <div className={`who-c${p.avatar ? '' : ' empty'}`}>
                       {p.avatar ? <img className="who-p" src={p.avatar} alt="" loading="lazy" /> : <span className="who-p none">{p.name.slice(0, 1)}</span>}
+                      {p.url && <a className="who-l" href={p.url} target="_blank" rel="noreferrer" aria-label={`${p.name} 프로필 열기`} title="프로필 열기" />}
                       <span className={`who-t ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</span>
                       {p.url ? <a className="who-n" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기">{p.name} <span aria-hidden>↗</span></a> : <b className="who-n">{p.name}</b>}
                       {data.canEdit && <button className="who-e" title="수정" aria-label={`${p.name} 수정`} onClick={() => setEditing({ p })}>✎</button>}

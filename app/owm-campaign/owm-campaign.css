@@ -143,3 +143,11 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc tr:hover .who-e, .oc .who-e:focus-visible { opacity: 1 }
 .oc .who-e:hover { color: var(--blue) }
 @media (hover: none) { .oc .who-e { opacity: 1 } }
+
+/* 사진 아무 데나 눌러도 프로필로 */
+.oc .who-l { position: absolute; inset: 0; z-index: 1 }
+.oc .who-c:has(.who-l) { cursor: pointer }
+.oc .who-c:has(.who-l):hover .who-p { transform: scale(1.04) }
+.oc .who-p { transition: transform .2s }
+.oc .who-t, .oc .who-n, .oc .who-e { z-index: 2 }
+.oc .who-t { pointer-events: none }
