@@ -88,7 +88,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "자기관리에 진심인 왕홍의 피부 고민 상담",
+    "format": "자기관리에 진심인 왕홍의 피부 고민 상담·매장 방문",
     "cost": 2100000,
     "est": 25029,
     "lo": 2198,
@@ -151,7 +151,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "유이크",
      "가쉬"
     ],
-    "format": "한중커플 데이트 브이로그",
+    "format": "한중커플 데이트 브이로그 · 매장 방문 디바이스 체험 통해 더마 제품 노출",
     "cost": 2400000,
     "est": 79826,
     "lo": 32798,
@@ -179,7 +179,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 트렌디한 K-뷰티 체험 및 필수 구매템 추천",
     "cost": 9000000,
     "est": 9437,
     "lo": 2746,
@@ -200,7 +200,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 예비맘의 연말 가족 선물 추천",
     "cost": 2100000,
     "est": 3477,
     "lo": 632,
@@ -221,7 +221,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "토코보"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 박사 유학생의 K-웰니스 케어",
     "cost": 3600000,
     "est": 40905,
     "lo": 12805,
@@ -242,7 +242,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 연말 귀국 전 필수 쇼핑템·신년 선물",
     "cost": 1350000,
     "est": 50101,
     "lo": 12108,
@@ -270,7 +270,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "토코보"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 성분 고관여 OWM 탐방 리뷰",
     "cost": 12150000,
     "est": 75600,
     "lo": 9155,
@@ -291,7 +291,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "유이크"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 애프터케어 약사 추천",
     "cost": 4200000,
     "est": 122512,
     "lo": 23019,
@@ -312,7 +312,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "토코보"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 현직 승무원의 약사 추천 케어템 체험",
     "cost": 1800000,
     "est": 8585,
     "lo": 2693,
@@ -333,7 +333,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 귀국 전 가족 선물 추천리스트",
     "cost": 2250000,
     "est": 22359,
     "lo": 8754,
@@ -354,7 +354,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "유이크",
      "가쉬"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 관리에 진심인 여자의 K-웰니스 추천 아이템",
     "cost": 870000,
     "est": 8144,
     "lo": 1878,
@@ -375,7 +375,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "스킨스탠다드",
      "유이크"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 연말 귀국 전 필수 쇼핑템·신년 선물",
     "cost": 0,
     "est": 0,
     "lo": 0,
@@ -402,7 +402,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "리포데이",
      "스킨스탠다드"
     ],
-    "format": "스토리텔링 브이로그 (50~60초)",
+    "format": "스토리텔링 브이로그 (50~60초) · 피부 고민 고백 → 피부과 → OWM 애프터케어 리뷰",
     "cost": 18225000,
     "est": 17500,
     "lo": 11550,
@@ -423,7 +423,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "스킨스탠다드"
     ],
-    "format": "정보형 팁 숏폼 (남미 언어)",
+    "format": "정보형 팁 숏폼 (남미 언어) · 피부과 후 꼭 들를 OWM 소개 · 저장 유도",
     "cost": 14175000,
     "est": 61750,
     "lo": 29500,
@@ -444,7 +444,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "스킨스탠다드"
     ],
-    "format": "피부과 연계 브이로그",
+    "format": "피부과 연계 브이로그 · 시술 후 OWM 약사 상담·애프터케어",
     "cost": 1200000,
     "est": 182112,
     "lo": 91056,
@@ -465,7 +465,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "피부과 연계 브이로그",
+    "format": "피부과 연계 브이로그 · 시술 후 OWM 약사 추천 애프터케어",
     "cost": 1800000,
     "est": 334316,
     "lo": 167158,
@@ -486,7 +486,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "리포데이"
     ],
-    "format": "모델 비주얼 브이로그",
+    "format": "모델 비주얼 브이로그 · 피부과 방문 → OWM 애프터케어",
     "cost": 1012500,
     "est": 10276,
     "lo": 7907,
@@ -514,7 +514,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "직장 브이로그 (50초)",
+    "format": "직장 브이로그 (50초) · K-뷰티 마케터의 OWM 시장조사, 업무 루틴 속 제품 노출",
     "cost": 4050000,
     "est": 42550,
     "lo": 9637,
@@ -535,7 +535,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "성수 쇼핑 팁 브이로그",
+    "format": "성수 쇼핑 팁 브이로그 · 유학생 핫플 투어 중 OWM 방문",
     "cost": 5467500,
     "est": 9266,
     "lo": 5620,
@@ -556,7 +556,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "정보",
+    "format": "정보·저장 유도형 숏폼 · 성수 OWM에서 살 제품 추천",
     "cost": 1800000,
     "est": 45850,
     "lo": 1664,
@@ -577,7 +577,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "리포데이"
     ],
-    "format": "전직 케이팝 아이돌의 귀국 전 필수 겨울철 피부관리 쇼핑템",
+    "format": "전직 케이팝 아이돌의 귀국 전 필수 겨울철 피부관리 쇼핑템·신년 선물",
     "cost": 1050000,
     "est": 6571,
     "lo": 1115,
@@ -598,7 +598,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "화장품 전문가의 뷰티형 약국 필수 쇼핑템",
+    "format": "화장품 전문가의 뷰티형 약국 필수 쇼핑템·신년 선물·겨울철 피부관리",
     "cost": 1800000,
     "est": 25006,
     "lo": 5113,
@@ -619,7 +619,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "스킨스탠다드",
      "유이크"
     ],
-    "format": "지민·박창환 약사 출연 콘텐츠",
+    "format": "지민·박창환 약사 출연 콘텐츠 참여 · 연말 귀국 전 필수 쇼핑템·신년 선물",
     "cost": 900000,
     "est": 4666,
     "lo": 910,
@@ -668,7 +668,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "리포데이"
     ],
-    "format": "가족 관광 브이로그",
+    "format": "가족 관광 브이로그 · OWM 약사 1:1 상담 → 홈케어 · 저장 유도 엔딩",
     "cost": 22275000,
     "est": 148450,
     "lo": 45775,
@@ -689,7 +689,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "스킨스탠다드"
     ],
-    "format": "가족 여행 브이로그",
+    "format": "가족 여행 브이로그 · 경복궁 동선 속 OWM 상담·구매·홈케어",
     "cost": 450000,
     "est": 4626,
     "lo": 3425,
@@ -710,7 +710,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "코스 추천형 숏폼",
+    "format": "코스 추천형 숏폼 · Korea Glow Up 코스 속 OWM 방문",
     "cost": 1215000,
     "est": 13850,
     "lo": 6751,
@@ -731,7 +731,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "북촌 감성 스팟 팁 브이로그",
+    "format": "북촌 감성 스팟 팁 브이로그 · 관광 동선 속 OWM 방문",
     "cost": 1620000,
     "est": 48541,
     "lo": 29864,
@@ -752,7 +752,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "리포데이",
      "스킨스탠다드"
     ],
-    "format": "데이트 코스 정보형 숏폼",
+    "format": "데이트 코스 정보형 숏폼 · 저장 유도 · OWM 제품 소개",
     "cost": 1350000,
     "est": 37631,
     "lo": 13102,
@@ -780,7 +780,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "모델 POV 브이로그",
+    "format": "모델 POV 브이로그 · 이태원·한남 쇼핑 중 OWM 상담 → 저녁 홈케어",
     "cost": 12150000,
     "est": 15900,
     "lo": 10525,
@@ -801,7 +801,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "쇼핑 루트 정보형 숏폼",
+    "format": "쇼핑 루트 정보형 숏폼 · 이태원·한남 루트 속 OWM 방문",
     "cost": 600000,
     "est": 4179,
     "lo": 1214,
@@ -822,7 +822,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "리포데이"
     ],
-    "format": "패션 인플 쇼핑 브이로그",
+    "format": "패션 인플 쇼핑 브이로그 · 이태원·한남 쇼핑 중 OWM 방문",
     "cost": 540000,
     "est": 1672,
     "lo": 1171,
@@ -843,7 +843,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "리포데이"
     ],
-    "format": "시장조사 브이로그",
+    "format": "시장조사 브이로그 · 패션 브랜드 운영자의 이태원·한남 탐방 속 OWM",
     "cost": 1800000,
     "est": 5922,
     "lo": 2961,
@@ -864,7 +864,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "텐더가든",
      "스킨스탠다드"
     ],
-    "format": "국제커플 데이트 브이로그",
+    "format": "국제커플 데이트 브이로그 · 이태원·한남 데이트 코스 속 OWM",
     "cost": 480000,
     "est": 5894,
     "lo": 4763,
@@ -885,7 +885,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "리포데이",
      "가쉬"
     ],
-    "format": "한남",
+    "format": "한남·이태원의 트렌디 스팟 및 K-뷰티 체험 및 필수 구매템 추천 콘텐츠.",
     "cost": 3000000,
     "est": 13075,
     "lo": 2295,
@@ -927,7 +927,7 @@ export const OWM_CAMPAIGN_STORES: CampaignStore[] = [
      "토코보",
      "스킨스탠다드"
     ],
-    "format": "한남",
+    "format": "한남·이태원의 트렌디한 K-뷰티 체험 및 필수 구매템 추천 콘텐츠.",
     "cost": 0,
     "est": 0,
     "lo": 0,
