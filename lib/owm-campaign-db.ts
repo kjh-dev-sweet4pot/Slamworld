@@ -17,7 +17,7 @@ export function bpAdmin() {
 type Row = {
   id: string; store: string; sort: number; tier: string; name: string; region: string; platform: string; followers: number
   url: string | null; status: CampaignStatus; status_raw: string; brands: string[]; format: string; rate_krw: number
-  est: number; est_lo: number; est_hi: number; est_src: string; actual_views: number | null; updated_at: string; products: string; avatar_url: string | null
+  est: number; est_lo: number; est_hi: number; est_src: string; actual_views: number | null; updated_at: string; products: string; avatar_url: string | null; guideline: string
 }
 
 /** DB → 화면 구조. 테이블이 없거나 비어 있으면 null (시트 스냅샷으로 대체) */
@@ -52,6 +52,7 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
       brands,
       products: r.products ?? '',
       avatar: r.avatar_url,
+      guideline: r.guideline ?? '',
       format: r.format,
       rate: Number(r.rate_krw) || 0,
       cost: (Number(r.rate_krw) || 0) * brands.length,
@@ -88,6 +89,7 @@ export function toRow(b: Record<string, unknown>) {
   if ('statusRaw' in b) r.status_raw = str(b.statusRaw, 200)
   if ('brands' in b) r.brands = (Array.isArray(b.brands) ? b.brands : String(b.brands ?? '').split(/[·,]/)).map(x => str(x, 30)).filter(x => x && x !== ALL_BRAND).slice(0, 8)
   if ('format' in b) r.format = str(b.format, 1000)
+  if ('guideline' in b) r.guideline = str(b.guideline, 2000)
   if ('avatar' in b) r.avatar_url = str(b.avatar, 1000) || null
   if ('products' in b) r.products = str(b.products, 1000)
   if ('rate' in b) r.rate_krw = int(b.rate)

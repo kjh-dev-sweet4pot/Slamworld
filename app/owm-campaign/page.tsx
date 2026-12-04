@@ -266,7 +266,7 @@ function Campaign() {
                       </div>
                     ))
                   })}</td>
-                  <td className="fmt">{p.format}</td>
+                  <td className="fmt"><div>{p.format}</div>{p.guideline && <div className="gl"><b>필수 장면</b>{p.guideline.split(/\s*→\s*/).join(" → ")}</div>}</td>
                 </tr>
               ))}
             </tbody>

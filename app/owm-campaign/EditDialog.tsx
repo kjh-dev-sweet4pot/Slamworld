@@ -20,6 +20,7 @@ const toDraft = (p: (CampaignPerson & { store?: string }) | null, store: string)
   brands: (p?.brands ?? []).filter(b => b !== '옵티팜').join(' · '),
   products: p?.products ?? '',
   format: p?.format ?? '',
+  guideline: p?.guideline ?? '',
   rate: String(p?.rate ?? ''),
   est: String(p?.est || ''),
   actual: p?.actual != null ? String(p.actual) : '',
@@ -85,6 +86,7 @@ export default function EditDialog({ person, stores, defaultStore, onClose, onSa
           {F({ k: 'est', label: '예상 조회수', type: 'number' })}
           {F({ k: 'actual', label: '실조회수 (올라오면)', type: 'number', ph: '비워두면 예상치 사용' })}
           <label className="ed-f wide"><span>콘텐츠 형식</span><textarea id="ed-format" rows={2} value={d.format} onChange={set('format')} /></label>
+          <label className="ed-f wide"><span>가이드라인·필수 장면</span><textarea id="ed-guideline" rows={3} value={d.guideline} onChange={set('guideline')} /></label>
         </div>
         {err && <p className="ed-err">{err}</p>}
         <div className="ed-a">

@@ -61,7 +61,7 @@ export async function GET(req: Request) {
   }
 
   // 2) 지점별 인플루언서 리스트 — 지점마다 한 시트
-  const head = ['구분', '인플루언서', '권역', '플랫폼', '팔로워', '진행 상태', '상태 메모', '배정 브랜드', '배정 제품', '12월 예상 조회수', '프로필 링크', '콘텐츠 형식']
+  const head = ['구분', '인플루언서', '권역', '플랫폼', '팔로워', '진행 상태', '상태 메모', '배정 브랜드', '배정 제품', '12월 예상 조회수', '프로필 링크', '콘텐츠 형식', '가이드라인·필수 장면']
   const storeSheets = stores.map(s => {
     const ir: Row[] = [...title(`12월 OWM 캠페인 · ${s.name} 인플루언서 리스트`, head.length), head.map(h => c(h, H))]
     zebra = false
@@ -70,11 +70,11 @@ export async function GET(req: Request) {
       const prods = p.brands.flatMap(b => (byBrand.get(b.toLowerCase()) ?? []).map(x => `${b} ${x.product}`))
       ir.push([
         c(p.tier, C()), c(p.name, BRAND()), c(p.region, C()), c(PLAT[p.platform] ?? p.platform, C()), c(p.followers || '', N()), c(STATUS[p.status] ?? p.status, C()), c(p.statusRaw),
-        c(p.brands.join(' · ')), c(prods.join('\n')), c(p.est || '', N()), c(p.url ? '프로필 ↗' : '-', p.url ? LINK() : C(), p.url), c(p.format),
+        c(p.brands.join(' · ')), c(prods.join('\n')), c(p.est || '', N()), c(p.url ? '프로필 ↗' : '-', p.url ? LINK() : C(), p.url), c(p.format), c(p.guideline ?? ''),
       ])
     }
     // 엑셀 시트 이름: 31자, []:*?/\ 금지
-    return { name: s.name.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31), rows: ir, widths: [12, 28, 8, 11, 11, 14, 24, 30, 52, 16, 12, 56], tabColor: INK, ...sheetOpts(head.length) }
+    return { name: s.name.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31), rows: ir, widths: [12, 28, 8, 11, 11, 14, 24, 30, 52, 16, 12, 50, 60], tabColor: INK, ...sheetOpts(head.length) }
   })
 
   const xlsx = styledXlsx([
