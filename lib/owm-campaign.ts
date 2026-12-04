@@ -27,6 +27,8 @@ export interface CampaignPerson {
   rate?: number | null
   /** 실조회수 (나중에 채움) */
   actual?: number | null
+  /** 배정 제품 (시트 「배정 제품」) */
+  products?: string
 }
 
 export interface CampaignStore {

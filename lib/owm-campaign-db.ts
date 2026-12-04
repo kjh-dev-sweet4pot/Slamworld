@@ -2,6 +2,9 @@
 import { createClient } from '@supabase/supabase-js'
 import type { CampaignStatus, CampaignStore } from './owm-campaign'
 
+/** 옵티팜은 캠페인 전체 콘텐츠에 노출 → 모든 인플루언서에 배정된 것으로 보고 원가 산정 (DB엔 저장하지 않음) */
+export const ALL_BRAND = '옵티팜'
+
 export const STATUSES: CampaignStatus[] = ['fixed', 'schedule', 'nego', 'contact', 'recruit']
 
 export function bpAdmin() {
@@ -14,7 +17,7 @@ export function bpAdmin() {
 type Row = {
   id: string; store: string; sort: number; tier: string; name: string; region: string; platform: string; followers: number
   url: string | null; status: CampaignStatus; status_raw: string; brands: string[]; format: string; rate_krw: number
-  est: number; est_lo: number; est_hi: number; est_src: string; actual_views: number | null; updated_at: string
+  est: number; est_lo: number; est_hi: number; est_src: string; actual_views: number | null; updated_at: string; products: string
 }
 
 /** DB → 화면 구조. 테이블이 없거나 비어 있으면 null (시트 스냅샷으로 대체) */
@@ -34,7 +37,9 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
     name: s.name,
     region: s.region,
     direction: s.direction,
-    people: rows.filter(r => r.store === s.name).map(r => ({
+    people: rows.filter(r => r.store === s.name).map(r => {
+      const brands = [...(r.brands ?? []).filter(b => b !== ALL_BRAND), ALL_BRAND]
+      return {
       id: r.id,
       tier: r.tier,
       name: r.name,
@@ -43,17 +48,18 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
       followers: Number(r.followers) || 0,
       status: r.status,
       statusRaw: r.status_raw,
-      brands: r.brands ?? [],
+      brands,
+      products: r.products ?? '',
       format: r.format,
       rate: Number(r.rate_krw) || 0,
-      cost: (Number(r.rate_krw) || 0) * (r.brands?.length || 0),
+      cost: (Number(r.rate_krw) || 0) * brands.length,
       est: Number(r.actual_views ?? r.est) || 0,
       lo: Number(r.actual_views ?? r.est_lo) || 0,
       hi: Number(r.actual_views ?? r.est_hi) || 0,
       src: r.actual_views != null ? '실조회수' : r.est_src,
       actual: r.actual_views,
       url: r.url ?? undefined,
-    })),
+    }}),
   }))
   const asof = rows.reduce((a, r) => (r.updated_at > a ? r.updated_at : a), '').slice(0, 10)
   return { stores, asof }
@@ -77,8 +83,9 @@ export function toRow(b: Record<string, unknown>) {
   if ('url' in b) r.url = str(b.url, 500) || null
   if ('status' in b) r.status = STATUSES.includes(b.status as CampaignStatus) ? b.status : 'nego'
   if ('statusRaw' in b) r.status_raw = str(b.statusRaw, 200)
-  if ('brands' in b) r.brands = (Array.isArray(b.brands) ? b.brands : String(b.brands ?? '').split(/[·,]/)).map(x => str(x, 30)).filter(Boolean).slice(0, 8)
+  if ('brands' in b) r.brands = (Array.isArray(b.brands) ? b.brands : String(b.brands ?? '').split(/[·,]/)).map(x => str(x, 30)).filter(x => x && x !== ALL_BRAND).slice(0, 8)
   if ('format' in b) r.format = str(b.format, 1000)
+  if ('products' in b) r.products = str(b.products, 1000)
   if ('rate' in b) r.rate_krw = int(b.rate)
   if ('est' in b) {
     r.est = int(b.est)

@@ -142,7 +142,7 @@ function Campaign() {
               )}
               <div className="kpi"><div className="l">인플루언서</div><div className="v">{ppl.length}<small>명</small></div><div className="n">진행 중 {ppl.filter(p => p.status !== 'recruit').length}명</div></div>
               <div className="kpi"><div className="l">팔로워 합계</div><div className="v">{fol(sum(ppl, p => p.followers))}</div><div className="n">틱톡 · 샤오홍슈 · 도우인 · 인스타</div></div>
-              <div className="kpi"><div className="l">브랜드 노출</div><div className="v">{sum(ppl, p => p.brands.length)}<small>건</small></div><div className="n">인플루언서 1명당 최대 3개 브랜드</div></div>
+              <div className="kpi"><div className="l">브랜드 노출</div><div className="v">{sum(ppl, p => p.brands.length)}<small>건</small></div><div className="n">1명당 최대 3개 브랜드 + 옵티팜</div></div>
             </div>
             <div className="status">
               <b style={{ fontSize: 13 }}>진행 상황</b>
@@ -150,7 +150,7 @@ function Campaign() {
               <div className="legend">{KEYS.map(k => <span key={k}><i className="dot" style={{ background: ST[k][1] }} />{ST[k][0]} <b>{cnt[k]}</b>명</span>)}</div>
             </div>
             {!brand && (
-              <div className="opti"><span className="tag">옵티팜</span><span>이번 캠페인 <b style={{ color: 'var(--fg)' }}>전체 콘텐츠</b>에 함께 노출{showCost ? ' · 콘텐츠 원가 전액에 해당' : ''}</span></div>
+              <div className="opti"><span className="tag">옵티팜</span><span>이번 캠페인 <b style={{ color: 'var(--fg)' }}>전체 인플루언서 {ppl.length}명</b>에 배정{showCost ? ` · 콘텐츠 원가 ${won(sum(ppl, p => (p.cost ?? 0) / Math.max(1, p.brands.length)))}원` : ''}</span></div>
             )}
           </div>
           {cur !== 'all' && stores[0] && (
@@ -198,7 +198,7 @@ function Campaign() {
           </div>
           <div className="card"><div className="tblwrap"><table>
             <thead><tr>
-              <th>지점</th><th>구분</th><th>인플루언서</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 브랜드</th>
+              <th>지점</th><th>구분</th><th>인플루언서</th><th>권역</th><th>플랫폼 · 팔로워</th><th>진행 상태</th><th>배정 브랜드</th><th>배정 제품</th>
               <th className="r">12월 예상 조회수</th><th>콘텐츠 형식</th>{data.canEdit && <th />}
             </tr></thead>
             <tbody>
@@ -210,7 +210,8 @@ function Campaign() {
                   <td style={{ whiteSpace: 'nowrap' }}>{p.region}</td>
                   <td className="num"><Platform name={p.platform} /> · {fol(p.followers)}</td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
-                  <td>{p.brands.map(b => <span key={b} className="br">{b}</span>)}</td>
+                  <td>{p.brands.map(b => <span key={b} className={`br${b === '옵티팜' ? ' opti-br' : ''}`}>{b}</span>)}</td>
+                  <td className="prod">{p.products ? p.products.split(/\s*·\s*/).map(x => <div key={x}>{x}</div>) : '–'}</td>
                   <td className="num r" title={p.src}>
                     <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
                     {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
