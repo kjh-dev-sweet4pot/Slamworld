@@ -217,12 +217,10 @@ function Campaign() {
                 <tr key={`${p.store}|${p.name}`}>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
                   <td className="who">
-                    <div className="who-c">
+                    <div className={`who-c${p.avatar ? '' : ' empty'}`}>
                       {p.avatar ? <img className="who-p" src={p.avatar} alt="" loading="lazy" /> : <span className="who-p none">{p.name.slice(0, 1)}</span>}
-                      <div className="who-m">
-                        <span className={`who-t ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</span>
-                        {p.url ? <a className="who-n" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기">{p.name}<span className="who-x" aria-hidden> ↗</span></a> : <b className="who-n">{p.name}</b>}
-                      </div>
+                      <span className={`who-t ${isLead(p.tier) ? 'lead' : ''}`}>{p.tier}</span>
+                      {p.url ? <a className="who-n" href={p.url} target="_blank" rel="noreferrer" title="프로필 열기">{p.name} <span aria-hidden>↗</span></a> : <b className="who-n">{p.name}</b>}
                       {data.canEdit && <button className="who-e" title="수정" aria-label={`${p.name} 수정`} onClick={() => setEditing({ p })}>✎</button>}
                     </div>
                   </td>
