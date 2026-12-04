@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
 import type { CampaignStatus, CampaignView } from '@/lib/owm-campaign'
 import EditDialog from './EditDialog'
+import ProductReview from './ProductReview'
 import './owm-campaign.css'
 
 const ST: Record<CampaignStatus, [string, string]> = {
@@ -179,6 +180,13 @@ function Campaign() {
                 )
               })}
             </div>
+          </section>
+        )}
+
+        {data.canEdit && (data.catalog?.length ?? 0) > 0 && (
+          <section className="sec">
+            <div><div className="eyebrow">검수</div><h2>브랜드별 진행 제품</h2><div className="sub">내용이 맞으면 「맞음 · 확정」, 틀리면 고친 뒤 「수정해서 확정」. 확정하면 바로 표에 반영돼요</div></div>
+            <ProductReview catalog={data.catalog!} onSaved={() => setTick(t => t + 1)} />
           </section>
         )}
 

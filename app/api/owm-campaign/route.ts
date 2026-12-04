@@ -11,5 +11,7 @@ export async function GET(req: Request) {
   const session = await sessionFromRequest(req)
   if (!session) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })
   const db = await loadCampaignFromDb()
-  return NextResponse.json({ ...viewFor(session, db?.stores ?? OWM_CAMPAIGN_STORES, db?.asof || OWM_CAMPAIGN_ASOF), catalog: db?.catalog ?? [] })
+    // 검수 전 제품은 내부(full) 계정만 이미지·링크를 본다
+  const catalog = (db?.catalog ?? []).map(c => (session.kind === 'full' || c.verified ? c : { ...c, image: null, url: null, note: '' }))
+  return NextResponse.json({ ...viewFor(session, db?.stores ?? OWM_CAMPAIGN_STORES, db?.asof || OWM_CAMPAIGN_ASOF), catalog })
 }

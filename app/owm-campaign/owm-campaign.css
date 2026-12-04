@@ -102,3 +102,20 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 .oc .thumb img { width: 100%; height: 100%; object-fit: contain }
 .oc .thumb.none { color: var(--t3); font-size: 11px; background: var(--soft) }
 .oc .thumb:hover { border-color: var(--blue2) }
+
+/* 제품 검수 (full) */
+.oc .rv { display: grid; gap: 14px }
+.oc .rv-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px }
+.oc .rv-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding-top: 14px; border-top: 1px solid var(--row) }
+.oc .rv-row.ok { opacity: .85 }
+.oc .rv-img { width: 110px; height: 110px; border: 1px solid var(--border); border-radius: 10px; background: #fff; display: grid; place-items: center; overflow: hidden }
+.oc .rv-img img { width: 100%; height: 100%; object-fit: contain }
+.oc .rv-img span { font-size: 11px; color: var(--t3) }
+.oc .rv-f { display: grid; gap: 6px; min-width: 0 }
+.oc .rv-t { display: flex; align-items: center; gap: 8px }
+.oc .rv-t .br { border: 1px solid #cfc3a8; background: transparent; color: var(--fg); font-weight: 700; margin: 0 }
+.oc .rv-f label { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 11.5px; color: var(--t2) }
+.oc .rv-f input { font: inherit; font-size: 12.5px; color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; min-width: 0; background: #fff }
+.oc .rv-f a { font-size: 11.5px; color: var(--blue); white-space: nowrap }
+.oc .rv-a { display: flex; gap: 6px; justify-content: flex-end }
+@media (max-width: 560px) { .oc .rv-row { grid-template-columns: 1fr } .oc .rv-f label { grid-template-columns: 1fr } }

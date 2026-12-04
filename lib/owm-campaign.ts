@@ -70,6 +70,8 @@ export interface CatalogItem {
   image: string | null
   url: string | null
   note: string
+  /** 검수 완료 — 미완료면 외부 계정엔 이미지·링크를 숨김 */
+  verified: boolean
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '')
