@@ -238,7 +238,7 @@ function Campaign() {
                     <b className="ev">{p.est ? `${views(p.est)}회` : '미정'}</b>
                     {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
                   </td>
-                  <td style={{ color: 'var(--t2)' }}>{p.format}</td>
+                  <td className="fmt">{p.format}</td>
                   {data.canEdit && <td><button className="ed-b sm" onClick={() => setEditing({ p })}>수정</button></td>}
                 </tr>
               ))}
