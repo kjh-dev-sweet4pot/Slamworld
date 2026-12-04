@@ -10,9 +10,9 @@ export default function ProductReview({ catalog, onSaved }: { catalog: CatalogIt
     <div className="card rv">
       <div className="rv-h">
         <b>제품 검수</b>
-        <span className="sub" style={{ margin: 0 }}>{done}/{catalog.length} 확정 · 확정 전 제품은 내부 계정에만 이미지·링크가 보여요</span>
+        <span className="sub" style={{ margin: 0 }}>남은 {catalog.length - done}개 · 확정한 제품은 이 목록에서 빠지고, 모두 확정하면 검수 칸이 사라져요</span>
       </div>
-      {catalog.map(c => <Row key={c.id} c={c} onSaved={onSaved} />)}
+      {catalog.filter(c => !c.verified).map(c => <Row key={c.id} c={c} onSaved={onSaved} />)}
     </div>
   )
 }

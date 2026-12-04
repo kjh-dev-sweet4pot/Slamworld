@@ -184,7 +184,7 @@ function Campaign() {
           </section>
         )}
 
-        {data.canEdit && (data.catalog?.length ?? 0) > 0 && (
+        {data.canEdit && (data.catalog ?? []).some(c => !c.verified) && (
           <section className="sec">
             <div><div className="eyebrow">검수</div><h2>브랜드별 진행 제품</h2><div className="sub">내용이 맞으면 「맞음 · 확정」, 틀리면 고친 뒤 「수정해서 확정」. 확정하면 바로 표에 반영돼요</div></div>
             <ProductReview catalog={data.catalog!} onSaved={() => setTick(t => t + 1)} />
