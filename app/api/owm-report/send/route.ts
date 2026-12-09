@@ -29,7 +29,8 @@ export async function GET(req: NextRequest) {
     const r = await buildOwmReport(opts)
     const to = (process.env.REPORT_MAIL_TO || 'kjh@slam-global.com').split(',').map(s => s.trim()).filter(Boolean)
     const from = process.env.REPORT_MAIL_FROM || 'BrandSlam <reportDoNotREPLY@slam-global.com>'
-    const site = process.env.REPORT_SITE_URL || `${req.nextUrl.origin}/owm-report`
+    // 메일 속 링크는 항상 공식 주소 (배포 주소·환경변수 값이 섞여 나가지 않게)
+    const site = 'https://brandslam.work/owm-report'
     const [ws, we] = r.summary.range
 
     const [cs, ce] = r.cumulative.range
@@ -67,7 +68,9 @@ export async function GET(req: NextRequest) {
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from,
-        to,
+        // 받는 사람끼리 서로 안 보이게 — 받는 사람 칸엔 보내는 주소만, 실제 수신자는 숨은 참조
+        to: [from.match(/<([^>]+)>/)?.[1] ?? from],
+        bcc: to,
         subject: `[BrandSlam] OWM·옵티팜 주간 리포트 (${ws} ~ ${we})`,
         html,
         attachments: [{ filename: reportFilename(r, !(opts.from && opts.to)), content: xlsx }],
