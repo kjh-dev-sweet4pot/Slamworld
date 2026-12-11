@@ -20,31 +20,31 @@ export default function HeaderV2({
   onLogout,
 }: HeaderV2Props) {
   return (
-    <header className="sticky top-0 z-50 flex items-center gap-4 px-4 sm:px-10 py-3.5 bg-white border-b border-[#f0e6d2]">
+    <header className="sticky top-0 z-50 flex items-center gap-2 sm:gap-4 px-3 sm:px-10 py-3.5 bg-white border-b border-[#f0e6d2]">
       <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3.5">
-        <div className="flex items-center gap-3.5">
-          <span className="text-lg sm:text-[19px] font-extrabold text-[#1a1d2e]">
+        <div className="flex items-center gap-2 sm:gap-3.5">
+          <span className="text-[15px] leading-tight [word-break:keep-all] sm:text-[19px] font-extrabold text-[#1a1d2e]">
             {partnerBrand ? `${partnerBrand} 인플루언서 리포트` : 'SLAM 인플루언서 리포트'}
           </span>
-          <ChangelogBadge className="text-[11px] font-bold text-[#3557d6] bg-[#eef2ff] px-2 py-1 rounded-full" />
+          <ChangelogBadge className="hidden sm:inline-block text-[11px] font-bold text-[#3557d6] bg-[#eef2ff] px-2 py-1 rounded-full" />
         </div>
-        <div className="text-[12px] text-[#6b6558]">
+        <div className="text-[11px] sm:text-[12px] text-[#6b6558]">
           {collectedLabel}
         </div>
       </div>
 
-      <div className="ml-auto flex items-center gap-3.5">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3.5">
         <a
           href="/owm-campaign"
-          className="hidden sm:inline-flex items-center text-[12px] font-bold text-[#3557d6] bg-[#eef2ff] hover:bg-[#e0e7ff] rounded-full px-3 py-[6px] no-underline transition-colors whitespace-nowrap"
+          className="inline-flex items-center text-[12px] font-bold text-[#3557d6] bg-[#eef2ff] hover:bg-[#e0e7ff] rounded-full px-2.5 sm:px-3 py-[6px] no-underline transition-colors whitespace-nowrap"
         >
-          12월 지점별 캠페인 →
+          <span className="sm:hidden">12월 캠페인 →</span><span className="hidden sm:inline">12월 지점별 캠페인 →</span>
         </a>
         {onPrintPdf && (
           <button
             type="button"
             onClick={onPrintPdf}
-            className="text-[13px] font-bold text-[#1a1d2e] bg-white hover:bg-[#faf7f0] border border-[#e3d9c4] rounded-[6px] px-3.5 py-[9px] transition-colors"
+            className="hidden sm:inline-block whitespace-nowrap text-[12px] sm:text-[13px] font-bold text-[#1a1d2e] bg-white hover:bg-[#faf7f0] border border-[#e3d9c4] rounded-[6px] px-2.5 sm:px-3.5 py-2 sm:py-[9px] transition-colors"
           >
             PDF 저장
           </button>
@@ -53,7 +53,7 @@ export default function HeaderV2({
           <button
             type="button"
             onClick={onDownloadExcel}
-            className="text-[13px] font-bold text-white bg-[#1f7a4d] hover:bg-[#19663f] rounded-[6px] px-3.5 py-2.5 transition-colors"
+            className="hidden sm:inline-block whitespace-nowrap text-[12px] sm:text-[13px] font-bold text-white bg-[#1f7a4d] hover:bg-[#19663f] rounded-[6px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 transition-colors"
           >
             엑셀 저장
           </button>
@@ -62,7 +62,7 @@ export default function HeaderV2({
           <button
             type="button"
             onClick={onLogout}
-            className="text-[13px] font-medium text-[#6b6558] hover:text-[#1a1d2e] bg-transparent px-1.5 py-[9px] transition-colors"
+            className="whitespace-nowrap text-[12px] sm:text-[13px] font-medium text-[#6b6558] hover:text-[#1a1d2e] bg-transparent px-1 py-[9px] transition-colors"
           >
             로그아웃
           </button>

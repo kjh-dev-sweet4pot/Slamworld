@@ -6,6 +6,8 @@ import { expectNoHorizontalOverflow } from './helpers/overflow'
 const ROUTES = [
   { path: '/', name: 'dashboard' },
   { path: '/owm-report', name: 'owm-report' },
+  { path: '/growth-cases', name: 'growth-cases' },
+  { path: '/owm-campaign', name: 'owm-campaign' },
 ]
 
 type Wide = { selector: string; className: string; right: number }
@@ -20,6 +22,7 @@ test.describe('mobile audit', () => {
     test(`${r.name} 넘침 진단`, async ({ page }, info) => {
       await page.goto(r.path)
       await page.waitForLoadState('networkidle')
+      await page.waitForFunction(() => !document.body.innerText.includes('불러오는 중'), null, { timeout: 30_000 }).catch(() => {})
       const shot = `test-results/audit/${r.name}-${info.project.name}`
 
       // ② 첫 화면 + 전체 페이지

@@ -201,6 +201,28 @@ min-height:100vh;letter-spacing:-.01em;color:var(--fg);font-size:14px;background
 /* 콘텐츠 형식 / 필수 장면 구분선 */
 .oc td.fmt .gl { margin-top: 10px; padding: 10px 0 0; background: none; border-radius: 0; border-top: 1px dashed #d9cfb9 }
 
+/* 모바일 최적화: 그리드 칸이 표 폭만큼 늘어나 페이지 전체가 넓어지던 문제 + 표를 카드로 */
+.oc .wrap > * { min-width: 0 }
+@media (max-width: 640px) {
+  .oc .wrap { gap: 22px; padding: 16px 12px 48px }
+  .oc .dl { display: none }
+  .oc .stores { grid-template-columns: 1fr }
+  .oc .tblwrap { overflow-x: visible }
+  .oc table { min-width: 0; font-size: 13px }
+  .oc thead { display: none }
+  .oc table, .oc tbody, .oc tr, .oc td { display: block }
+  .oc tbody tr { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--row) }
+  .oc tbody tr:last-child { border-bottom: 0 }
+  .oc tbody tr:hover td { background: none }
+  .oc td { border: 0 !important; padding: 0 }
+  .oc td.who { grid-column: 1; grid-row: 1 / 5; width: 112px; min-width: 0 }
+  .oc tbody td:first-child { grid-column: 2; grid-row: 1; font-weight: 700 }
+  .oc td.num { grid-column: 2; grid-row: 2; text-align: left }
+  .oc tbody td:nth-child(4) { grid-column: 2; grid-row: 3 }
+  .oc td.prod { grid-column: 1 / -1; grid-row: 5; min-width: 0; margin-top: 8px }
+  .oc td.fmt { grid-column: 1 / -1; grid-row: 6; min-width: 0; margin-top: 6px }
+}
+
 /* 제품별 필수 소구점 — 강조 버튼 + 우측 패널 (모바일은 아래에서 올라오는 시트) */
 .oc .sp-open { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 10px; padding: 10px 12px; border: 1.5px solid var(--blue); border-radius: 10px; background: linear-gradient(135deg, #eef2ff, #f7f9ff); color: var(--fg); text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(53,87,214,.15); transition: transform .12s, box-shadow .12s }
 .oc .sp-open:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(53,87,214,.22) }

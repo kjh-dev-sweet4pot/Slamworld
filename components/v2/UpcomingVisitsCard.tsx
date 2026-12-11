@@ -119,7 +119,7 @@ export default function UpcomingVisitsCard({ partnerBrand }: UpcomingVisitsCardP
                   <td className="py-2 pr-1.5 whitespace-nowrap">{v.tier || '-'}</td>
                   <td className="py-2 pr-1.5">{v.ppl ? <Badge tone="orange">PPL</Badge> : '-'}</td>
                   <td className="py-2 pr-1.5"><ContentLinks links={v.links} /></td>
-                  <td className="py-2">{v.companies.join(', ') || '-'}</td>
+                  <td className="py-2"><span className="block max-w-[200px] truncate whitespace-nowrap" title={v.companies.join(', ')}>{v.companies.join(', ') || '-'}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -206,7 +206,7 @@ export default function UpcomingVisitsCard({ partnerBrand }: UpcomingVisitsCardP
       </div>
 
       {/* 지점 칩 */}
-      <div className="flex flex-wrap gap-[5px] mt-2.5">
+      <div className="flex gap-[5px] mt-2.5 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
         {stores.map(s => (
           <button
             key={s}
@@ -274,6 +274,8 @@ function followerLabel(n: number): string {
 /** 협상 진행중 리스트 — 보딩패스 배정 전 (내부 전용). 이미 배정된 사람은 숨긴다 */
 function NegotiationPanel({ visits }: { visits: UpcomingVisit[] }) {
   const [group, setGroup] = useState('전체')
+  const [expanded, setExpanded] = useState(false)
+  const PREVIEW = 6
   const key = (s: string) => s.toLowerCase().replace(/\s+/g, '')
   const assigned = new Set(visits.map(v => key(v.influencer_name)))
   const open = ALL_NEGOTIATIONS.filter(n => !assigned.has(key(n.influencer_name)))
@@ -287,12 +289,12 @@ function NegotiationPanel({ visits }: { visits: UpcomingVisit[] }) {
         <span className="text-[11px] font-bold text-white bg-[#d6336c] px-2 py-[3px] rounded-full">관리자 전용</span>
         <a href="/owm-campaign" className="ml-auto text-[12px] font-bold text-[#3557d6] hover:underline whitespace-nowrap">12월 캠페인 전체보기 →</a>
       </div>
-      <div className="flex flex-wrap gap-[5px] mt-2">
+      <div className="flex gap-[5px] mt-2 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
         {NEGOTIATION_GROUPS.map(g => (
           <button
             key={g}
             type="button"
-            onClick={() => setGroup(g)}
+            onClick={() => { setGroup(g); setExpanded(false) }}
             className={`text-[11px] font-medium rounded-full px-[9px] py-1 border whitespace-nowrap ${
               group === g ? 'border-[#3557d6] bg-[#3557d6] text-white' : 'border-[#e3d9c4] bg-white text-[#4a4538] hover:text-[#1a1d2e]'
             }`}
@@ -305,8 +307,9 @@ function NegotiationPanel({ visits }: { visits: UpcomingVisit[] }) {
         <div className="text-[12px] text-[#6b6558] mt-3">협상 중인 인플루언서가 없습니다.</div>
       ) : (
         <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 sm:max-h-[640px] sm:overflow-y-auto">
-          {list.map(n => (
-            <div key={`${n.group}|${n.influencer_name}`} className="min-w-0 rounded-[6px] border border-[#f0e9da] p-2.5 text-[12px]">
+          {(expanded ? list : list.slice(0, PREVIEW)).map(n => (
+            <div key={`${n.group}|${n.influencer_name}`} className="min-w-0 flex items-center gap-2 sm:block rounded-[6px] border border-[#f0e9da] px-2.5 py-2 sm:p-2.5 text-[12px]">
+              <div className="min-w-0 flex-1">
               <div className="font-extrabold text-[#1a1d2e] truncate">{n.influencer_name}</div>
               <div className="flex flex-wrap items-center gap-1 text-[11px] text-[#6b6558]">
                 {n.followers && <span>팔로워 {followerLabel(n.followers)}</span>}
@@ -315,17 +318,27 @@ function NegotiationPanel({ visits }: { visits: UpcomingVisit[] }) {
                 {group === '전체' && n.group && <Badge tone="gray">{n.group}</Badge>}
                 {n.store && <Badge tone="blue">{n.store}</Badge>}
               </div>
+              {n.memo && <div className="text-[11px] text-[#6b6558] mt-1 line-clamp-1 sm:line-clamp-none">{n.memo}</div>}
+              </div>
               {(n.url || n.tiktok || n.instagram) && (
-                <div className="flex flex-wrap gap-1.5 mt-2">
+                <div className="flex shrink-0 sm:flex-wrap gap-1.5 sm:mt-2">
                   {n.url && (n.url.includes('instagram') ? <SnsBadge kind="ig" href={n.url} /> : <SnsBadge kind="xhs" href={n.url} />)}
                   {n.instagram && !n.url?.includes('instagram') && <SnsBadge kind="ig" href={`https://www.instagram.com/${n.instagram}`} />}
                   {n.tiktok && <SnsBadge kind="tt" href={`https://www.tiktok.com/@${n.tiktok}`} />}
                 </div>
               )}
-              {n.memo && <div className="text-[11px] text-[#6b6558] mt-1">{n.memo}</div>}
             </div>
           ))}
         </div>
+      )}
+      {list.length > PREVIEW && (
+        <button
+          type="button"
+          onClick={() => setExpanded(e => !e)}
+          className="mt-2 w-full rounded-[6px] border border-[#e3d9c4] bg-white py-2 text-[12px] font-bold text-[#3557d6]"
+        >
+          {expanded ? '접기' : `더보기 (${list.length - PREVIEW}명)`}
+        </button>
       )}
     </div>
   )
