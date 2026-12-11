@@ -33,7 +33,7 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
     if (st.error || inf.error) console.warn('owm_campaign db:', st.error?.message ?? inf.error?.message)
     return null
   }
-  const rows = (inf.data ?? []) as Row[]
+  const rows = await rosterFromBp(db, (inf.data ?? []) as Row[])
   const stores: CampaignStore[] = st.data.map(s => ({
     name: s.name,
     region: s.region,
@@ -102,4 +102,66 @@ export function toRow(b: Record<string, unknown>) {
   if ('actual' in b) r.actual_views = b.actual === '' || b.actual == null ? null : int(b.actual)
   r.updated_at = new Date().toISOString()
   return r
+}
+
+/** 보딩패스 배정 → 캠페인 명단. 사람·지점·브랜드·방문일은 BP 배정(12월방문 시트 IdenValue)이 기준,
+ *  사진·예상 조회수·콘텐츠 형식·가이드·단가는 owm_campaign_influencers 에서 이름으로 찾아 붙인다 */
+const PLACEHOLDER_VISIT = '2026-01-01'
+/** BP 회원사 이름 → 캠페인 제품 목록의 브랜드 이름 */
+const BRAND_ALIAS: Record<string, string> = { rxme: 'rxme', uiq: '유이크' }
+const nameKey = (n: string) => ((n.match(/\(@?([^)]+)\)/) ?? [])[1] ?? n).replace(/[\s@]/g, '').toLowerCase()
+const storeName = (s: string) => s.trim().replace(/점$/, '')
+type Alloc = {
+  sheet_iden: string; status: string; visit_date: string | null; sheet_tier: string | null; sheet_region: string | null
+  influencers: { name: string | null } | null; companies: { name: string | null } | null; stores: { name: string | null } | null
+}
+
+async function rosterFromBp(db: NonNullable<ReturnType<typeof bpAdmin>>, extra: Row[]): Promise<Row[]> {
+  const { data, error } = await db
+    .from('allocations')
+    .select('sheet_iden,status,visit_date,sheet_tier,sheet_region,influencers(name),companies(name),stores(name)')
+    .not('sheet_iden', 'is', null)
+    .gte('created_at', '2026-12-01')
+    .lt('created_at', '2027-01-01')
+  if (error || !data?.length) {
+    if (error) console.warn('owm_campaign bp allocations:', error.message)
+    return extra // BP를 못 읽으면 예전 표로
+  }
+  const byName = new Map(extra.map(r => [nameKey(r.name), r]))
+  const people = new Map<string, Alloc[]>()
+  for (const a of data as unknown as Alloc[]) people.set(a.sheet_iden, [...(people.get(a.sheet_iden) ?? []), a])
+  const out: Row[] = []
+  let sort = 0
+  for (const [iden, list] of people) {
+    const live = list.filter(a => a.status !== 'cancelled')
+    if (!live.length) continue // 전부 취소된 사람은 빼기
+    const a0 = live[0]
+    const name = a0.influencers?.name?.trim() || iden
+    const x = byName.get(nameKey(name))
+    const date = live.map(a => a.visit_date).find(d => d && d !== PLACEHOLDER_VISIT) ?? null
+    const brands = [...new Set(live.map(a => a.companies?.name?.trim()).filter((b): b is string => !!b))]
+    out.push({
+      id: x?.id ?? `bp-${iden}`,
+      store: storeName(a0.stores?.name ?? x?.store ?? '미정'),
+      sort: x?.sort ?? 1000 + sort++,
+      tier: x?.tier || a0.sheet_tier || '',
+      name: x?.name ?? name,
+      region: x?.region || (a0.sheet_region ?? '').replace(/권$/, ''),
+      platform: x?.platform ?? '',
+      followers: x?.followers ?? 0,
+      url: x?.url ?? null,
+      status: date ? 'fixed' : 'schedule',
+      status_raw: date ? `${Number(date.slice(5, 7))}/${Number(date.slice(8))} 방문` : '일정 조율',
+      brands: brands.map(b => BRAND_ALIAS[b.toLowerCase()] ?? b),
+      format: x?.format ?? '',
+      rate_krw: x?.rate_krw ?? 0,
+      est: x?.est ?? 0, est_lo: x?.est_lo ?? 0, est_hi: x?.est_hi ?? 0, est_src: x?.est_src ?? '수집 필요',
+      actual_views: x?.actual_views ?? null,
+      updated_at: x?.updated_at ?? '',
+      products: x?.products ?? '',
+      avatar_url: x?.avatar_url ?? null,
+      guideline: x?.guideline ?? '',
+    })
+  }
+  return out.sort((a, b) => a.sort - b.sort)
 }

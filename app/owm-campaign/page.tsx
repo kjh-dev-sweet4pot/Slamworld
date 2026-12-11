@@ -1,5 +1,6 @@
 'use client'
 
+import VisitMiniCal from './VisitMiniCal'
 import { useEffect, useMemo, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
 import { pickCat, SELLING_POINTS } from '@/lib/owm-campaign'
@@ -55,6 +56,16 @@ function Campaign() {
   const [editing, setEditing] = useState<{ p: (CampaignView['stores'][number]['people'][number] & { store?: string }) | null } | null>(null)
   const [tick, setTick] = useState(0)
   const [shown, setShown] = useState(10)
+  // 달력에서 이름을 누르면 표의 그 줄로 부드럽게 내려가 반짝임
+  const focusRow = (p: { name: string; store: string }) => {
+    setShown(n => Math.max(n, 999))
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`tr[data-row="${CSS.escape(`${p.store}|${p.name}`)}"]`)
+      if (!el) return
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash')
+    }, 60)
+  }
 
   useEffect(() => {
     fetch('/api/owm-campaign', { cache: 'no-store' })
@@ -238,15 +249,14 @@ function Campaign() {
         <section className="sec">
           <div className="sec-h">
             <div><div className="eyebrow">{N()}</div><h2>{cur === 'all' ? '배정 인플루언서 전체' : `${cur} 배정 인플루언서`}</h2></div>
-            {data.canEdit && <button className="ed-b primary" onClick={() => setEditing({ p: null })}>+ 인플루언서 추가</button>}
           </div>
-          <div className="card"><div className="tblwrap"><table>
+          <div className="inf-lay"><VisitMiniCal store={cur} people={ppl.map(p => ({ name: p.name, store: p.store, url: p.url }))} onPick={focusRow} /><div className="card"><div className="tblwrap"><table>
             <thead><tr>
               <th>지점</th><th>인플루언서 정보</th><th className="r">12월 예상 조회수</th><th>진행 상태</th><th>배정 제품</th><th>콘텐츠 형식</th>
             </tr></thead>
             <tbody>
               {ppl.slice(0, shown).map(p => (
-                <tr key={`${p.store}|${p.name}`}>
+                <tr key={`${p.store}|${p.name}`} data-row={`${p.store}|${p.name}`}>
                   <td style={{ whiteSpace: 'nowrap' }}>{p.store}</td>
                   <td className="who">
                     <div className={`who-c${p.avatar ? '' : ' empty'}`}>
@@ -284,7 +294,7 @@ function Campaign() {
           </table></div>
           {ppl.length > shown && (
             <div className="more"><button className="ed-b" onClick={() => setShown(n => n + 10)}>더보기 ({Math.min(10, ppl.length - shown)}명 더 · {shown}/{ppl.length})</button></div>
-          )}</div>
+          )}</div></div>
         </section>
 
       </div>
