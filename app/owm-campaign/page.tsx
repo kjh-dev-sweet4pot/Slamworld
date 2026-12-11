@@ -116,7 +116,7 @@ function Campaign() {
   for (const c of data.catalog ?? []) cat.set(c.brand.toLowerCase(), [...(cat.get(c.brand.toLowerCase()) ?? []), c])
   // 지금 보는 지점(또는 전체)의 배정 제품 — 브랜드별 진행 제품, 배정 인원 많은 순
   const pm = new Map<string, { key: string; brand: string; product: string; image: string | null; url: string | null; n: number }>()
-  for (const p of ppl) for (const b of p.brands) {
+  for (const p of ppl) for (const b of p.prodBrands ?? p.brands) {
     const cs = pickCat(cat.get(b.toLowerCase()), p.products, b)
     for (const c of cs?.length ? cs : [null]) {
       const key = c?.id ?? `${b}-none`
@@ -274,7 +274,7 @@ function Campaign() {
                     {p.est > 0 && <div className="tier">{p.actual != null ? '실조회수' : `${views(p.lo)}~${views(p.hi)} · ${/추정/.test(p.src) ? '팔로워 기반 추정' : /직접/.test(p.src) ? '직접 입력' : '실측 기반'}`}</div>}
                   </td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
-                  <td className="prod">{p.brands.flatMap(b => {
+                  <td className="prod">{(p.prodBrands ?? p.brands).flatMap(b => {
                     const cs = pickCat(cat.get(b.toLowerCase()), p.products, b)
                     const fallback = (p.products ?? '').split(/\s*·\s*/).find(x => x.toLowerCase().startsWith(b.toLowerCase()))?.slice(b.length).trim() || '제품 확인 필요'
                     return (cs?.length ? cs : [null]).map((c, i) => (

@@ -46,7 +46,7 @@ export async function GET(req: Request) {
 
   // 1) 전체 제품 목록 — 제품 한 줄, 배정 지점·인원 합산
   const m = new Map<string, { brand: string; product: string; url: string | null; stores: Set<string>; names: string[] }>()
-  for (const s of stores) for (const p of s.people) for (const b of p.brands) for (const x of (() => { const cs = pickCat(byBrand.get(b.toLowerCase()), p.products, b); return cs.length ? cs : [null] })()) {
+  for (const s of stores) for (const p of s.people) for (const b of p.prodBrands ?? p.brands) for (const x of (() => { const cs = pickCat(byBrand.get(b.toLowerCase()), p.products, b); return cs.length ? cs : [null] })()) {
     const k = x?.id ?? `${b}-?`
     const e = m.get(k) ?? { brand: b, product: x?.product ?? '제품 확인 필요', url: x?.url ?? null, stores: new Set(), names: [] }
     e.stores.add(s.name)
@@ -68,10 +68,10 @@ export async function GET(req: Request) {
     zebra = false
     for (const p of s.people) {
       zebra = !zebra
-      const prods = p.brands.flatMap(b => pickCat(byBrand.get(b.toLowerCase()), p.products, b).map(x => `${b} ${x.product}`))
+      const prods = (p.prodBrands ?? p.brands).flatMap(b => { const cs = pickCat(byBrand.get(b.toLowerCase()), p.products, b); const seg = (p.products ?? '').split(/\s*·\s*/).find(x => x.toLowerCase().startsWith(b.toLowerCase())); return cs.length ? cs.map(x => `${b} ${x.product}`) : seg ? [seg] : [] })
       ir.push([
         c(p.tier, C()), c(p.name, BRAND()), c(p.region, C()), c(PLAT[p.platform] ?? p.platform, C()), c(p.followers || '', N()), c(STATUS[p.status] ?? p.status, C()), c(p.statusRaw),
-        c(p.brands.join(' · ')), c(prods.join('\n')), c(p.est || '', N()), c(p.url ? '프로필 ↗' : '-', p.url ? LINK() : C(), p.url), c(p.format), c(p.guideline ?? ''),
+        c((p.prodBrands ?? p.brands).join(' · ')), c(prods.join('\n')), c(p.est || '', N()), c(p.url ? '프로필 ↗' : '-', p.url ? LINK() : C(), p.url), c(p.format), c(p.guideline ?? ''),
       ])
     }
     // 엑셀 시트 이름: 31자, []:*?/\ 금지

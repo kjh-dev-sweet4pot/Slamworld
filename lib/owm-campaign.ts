@@ -12,6 +12,8 @@ export interface CampaignPerson {
   status: CampaignStatus
   statusRaw: string
   brands: string[]
+  /** 제품 칸용 브랜드 (옵티팜 포함 — brands는 원가 계산용이라 옵티팜 제외) */
+  prodBrands?: string[]
   format: string
   /** 콘텐츠 원가 = 단가 × 배정 브랜드 수. 숨김 계정엔 null */
   cost: number | null
@@ -112,7 +114,7 @@ export function viewFor(session: AccessSession, stores: CampaignStore[], viewsAs
         ...s,
         people: s.people
           .filter(p => p.brands.some(x => norm(x) === b))
-          .map(p => ({ ...p, cost: p.cost == null ? null : Math.round(p.cost / p.brands.length), rate: null, brands: [brand] })),
+          .map(p => ({ ...p, cost: p.cost == null ? null : Math.round(p.cost / p.brands.length), rate: null, brands: [brand], prodBrands: [brand] })),
       }))
       .filter(s => s.people.length > 0),
     showCost: true,
@@ -122,12 +124,24 @@ export function viewFor(session: AccessSession, stores: CampaignStore[], viewsAs
   }
 }
 
-/** 한 브랜드에 진행 제품이 여럿이면, 이 사람의 배정 제품 글(products)과 맞는 것만. 못 찾으면 전부 */
+/** 이 사람의 배정 제품 글(products, 시트 「배정 제품」 그대로)에서 브랜드 b 부분을 찾아 카탈로그와 맞춘다.
+ *  "바이옴앰플/아이크림"처럼 '/'로 나뉜 제품은 각각 맞추고(괄호 안 '/'는 그대로), 제품마다 낱말이 가장 많이 겹치는 것만 고른다.
+ *  글이 없으면 그 브랜드 제품 전부, 글은 있는데 못 맞추면 빈 배열(화면엔 시트 글 그대로) */
+const words = (s: string) => s.toLowerCase().replace(/[()（）·,+]/g, ' ').split(/\s+/).filter(w => w.length >= 2)
 export const pickCat = <C extends { product: string; note?: string | null }>(cs: C[] | undefined, products: string | undefined, b: string): C[] => {
-  if (!cs || cs.length < 2) return cs ?? []
+  if (!cs?.length) return []
   const seg = (products ?? '').split(/\s*·\s*/).find(x => x.toLowerCase().startsWith(b.toLowerCase()))?.slice(b.length).trim()
-  const hit = seg ? cs.filter(c => (c.note ?? '').includes(seg) || c.product.includes(seg)) : []
-  return hit.length ? hit : cs
+  if (seg === undefined) return (products ?? '').trim() ? [] : cs
+  if (!seg) return cs.length === 1 ? cs : []
+  const out = new Set<C>()
+  for (const part of seg.split(/\s*\/\s*(?![^()]*\))/).filter(Boolean)) {
+    const ws = words(part)
+    const hay = (c: C) => `${c.product} ${c.note ?? ''}`.toLowerCase()
+    const score = (c: C) => ws.filter(w => hay(c).includes(w)).length
+    const best = Math.max(0, ...cs.map(score))
+    if (best > 0) cs.filter(c => score(c) === best).forEach(c => out.add(c))
+  }
+  return [...out]
 }
 
 /** 브랜드별 필수 소구점 (12/11 전달본) — 콘텐츠에 꼭 들어가야 하는 메시지 */

@@ -50,6 +50,7 @@ export async function loadCampaignFromDb(): Promise<{ stores: CampaignStore[]; a
       status: r.status,
       statusRaw: r.status_raw,
       brands,
+      prodBrands: r.brands ?? [],
       products: r.products ?? '',
       avatar: r.avatar_url,
       guideline: r.guideline ?? '',
