@@ -121,3 +121,32 @@ export function viewFor(session: AccessSession, stores: CampaignStore[], viewsAs
     viewsAsof,
   }
 }
+
+/** 한 브랜드에 진행 제품이 여럿이면, 이 사람의 배정 제품 글(products)과 맞는 것만. 못 찾으면 전부 */
+export const pickCat = <C extends { product: string; note?: string | null }>(cs: C[] | undefined, products: string | undefined, b: string): C[] => {
+  if (!cs || cs.length < 2) return cs ?? []
+  const seg = (products ?? '').split(/\s*·\s*/).find(x => x.toLowerCase().startsWith(b.toLowerCase()))?.slice(b.length).trim()
+  const hit = seg ? cs.filter(c => (c.note ?? '').includes(seg) || c.product.includes(seg)) : []
+  return hit.length ? hit : cs
+}
+
+/** 브랜드별 필수 소구점 (12/11 전달본) — 콘텐츠에 꼭 들어가야 하는 메시지 */
+/** key: 카탈로그 제품명·메모에서 찾을 말 (사진 고르기용) */
+export const SELLING_POINTS: { brand: string; product: string; key: string; points: string[] }[] = [
+  { brand: '텐더가든', key: '세럼', product: '듀얼 부스팅 세럼 미스트', points: ['넣고, 녹이고, 뿌리면 끝. 텐더가든 물광 타블렛 세럼이에요.'] },
+  { brand: '스킨스탠다드', key: '덱스판테놀', product: '더하기세럼 덱스판테놀', points: ['일반 약국 제품보다 판테놀이 15배 더 들어 있어요'] },
+  { brand: '옵티팜', key: '알두린', product: '알두린 크림', points: ['온천수로 수분을 채우고, 피부 장벽을 구성하는 지질 성분의 3:1:1 밸런스로 수분이 빠져나가지 않도록 돕는 수분크림'] },
+  { brand: 'rxme', key: '레티포어', product: '레티포어', points: ['세 가지 레티노이드를 한 크림에 담아 모공과 피부결을 관리하는 크림'] },
+  { brand: '토코보', key: '립', product: '오버나이트 립마스크', points: ['입술각질에 효과적인 고보습 비타민 립마스크'] },
+  { brand: '리포데이', key: '이너뷰티', product: '이너뷰티 SET (우먼플러스 + 글로우핏)', points: ['재구매율 1위! 마시는 PDRN & 젤리 세트. 아침 해독, 붓기엔 우먼플러스, 저녁 피부 재생 관리엔 글로우핏을 추천드려요!'] },
+  {
+    brand: '유이크',
+    key: '리쥬바이옴',
+    product: '리쥬바이옴 앰플 / 아이크림',
+    points: [
+      '리쥬바이옴 앰플 — 피부 탄력과 주름 케어를 위한 특허 원료 리쥬바이옴과 밀크 엑소좀을 함유한 안티에이징 앰플',
+      '리쥬바이옴 아이크림 — 특허 원료 리쥬바이옴과 EMS 디바이스를 결합한 일체형 안티에이징 아이크림',
+      '(참고) 리쥬바이옴: 지놈앤컴퍼니의 독자 특허 마이크로바이옴 원료. 피부 마이크로바이옴 균형과 탄력·주름 케어를 위한 안티에이징 원료',
+    ],
+  },
+]

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import LoginGate from '@/components/LoginGate'
+import { pickCat, SELLING_POINTS } from '@/lib/owm-campaign'
 import type { CampaignStatus, CampaignView } from '@/lib/owm-campaign'
 import EditDialog from './EditDialog'
 import ProductReview from './ProductReview'
@@ -39,6 +40,15 @@ const PLAT: Record<string, { label: string; bg: string; icon: React.ReactNode }>
 }
 
 function Campaign() {
+  const [spOpen, setSpOpen] = useState(false)
+  useEffect(() => {
+    if (!spOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSpOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
+  }, [spOpen])
   const [data, setData] = useState<CampaignView | null>(null)
   const [error, setError] = useState('')
   const [cur, setCur] = useState('all')
@@ -96,7 +106,7 @@ function Campaign() {
   // 지금 보는 지점(또는 전체)의 배정 제품 — 브랜드별 진행 제품, 배정 인원 많은 순
   const pm = new Map<string, { key: string; brand: string; product: string; image: string | null; url: string | null; n: number }>()
   for (const p of ppl) for (const b of p.brands) {
-    const cs = cat.get(b.toLowerCase())
+    const cs = pickCat(cat.get(b.toLowerCase()), p.products, b)
     for (const c of cs?.length ? cs : [null]) {
       const key = c?.id ?? `${b}-none`
       const e = pm.get(key) ?? { key, brand: b, product: c?.product ?? '제품 확인 필요', image: c?.image ?? null, url: c?.url ?? null, n: 0 }
@@ -148,6 +158,7 @@ function Campaign() {
               </div>
               <aside className="plist">
                 <div className="pl-h"><b>{cur === 'all' ? '배정 제품' : `${cur} 배정 제품`}</b><span>{prodList.length}종</span></div>
+                <button type="button" className="sp-open" onClick={() => setSpOpen(true)}><span className="sp-ic" aria-hidden="true">!</span><span><b>제품별 필수 소구점</b><small>콘텐츠에 꼭 넣어야 할 메시지 {SELLING_POINTS.length}개 브랜드</small></span><em>보기 →</em></button>
                 <div className="pl-b">
                   {prodList.map(x => (
                     <div key={x.key} className="pl-i">
@@ -254,7 +265,7 @@ function Campaign() {
                   </td>
                   <td><span className={`pill s-${p.status}`}>{ST[p.status][0]}</span>{p.statusRaw && p.status !== 'nego' && <div className="tier" style={{ marginTop: 3 }}>{p.statusRaw}</div>}</td>
                   <td className="prod">{p.brands.flatMap(b => {
-                    const cs = cat.get(b.toLowerCase())
+                    const cs = pickCat(cat.get(b.toLowerCase()), p.products, b)
                     const fallback = (p.products ?? '').split(/\s*·\s*/).find(x => x.toLowerCase().startsWith(b.toLowerCase()))?.slice(b.length).trim() || '제품 확인 필요'
                     return (cs?.length ? cs : [null]).map((c, i) => (
                       <div key={`${b}-${i}`} className="pi">
@@ -285,6 +296,30 @@ function Campaign() {
           onClose={() => setEditing(null)}
           onSaved={() => { setEditing(null); setTick(t => t + 1) }}
         />
+      )}
+      {spOpen && (
+        <div className="sp-bg" role="dialog" aria-modal="true" aria-label="제품별 필수 소구점" onClick={() => setSpOpen(false)}>
+          <div className="sp-panel" onClick={e => e.stopPropagation()}>
+            <div className="sp-h"><div><div className="eyebrow">MUST SAY</div><h3>제품별 필수 소구점</h3></div><button type="button" className="ed-b" onClick={() => setSpOpen(false)}>닫기</button></div>
+            <div className="sub" style={{ margin: '0 0 12px' }}>콘텐츠에 꼭 들어가야 하는 메시지예요</div>
+            {SELLING_POINTS.filter(sp => !brand || sp.brand.toLowerCase() === brand.toLowerCase()).map(sp => {
+              const cs = (data.catalog ?? []).filter(c => c.brand.toLowerCase() === sp.brand.toLowerCase())
+              // 소구점 제품과 맞는 카탈로그 사진만 (예: rxme → 레티포어, 리포데이 → 우먼플러스·글로우핏)
+              const key = sp.key.toLowerCase()
+              const hit = cs.filter(c => c.image && (`${c.product} ${c.note ?? ''}`).toLowerCase().includes(key))
+              const imgs = (hit.length ? hit : cs.filter(c => c.image).slice(0, 1)).map(c => ({ src: c.image!, url: c.url }))
+              return (
+                <div key={sp.brand} className="sp-i">
+                  <div className="sp-imgs">{imgs.length ? imgs.map(m => <a key={m.src} href={m.url ?? m.src} target="_blank" rel="noreferrer"><img className="sp-img" src={m.src} alt={sp.product} loading="lazy" /></a>) : <span className="sp-img none">?</span>}</div>
+                  <div>
+                    <div className="sp-t"><span className="br">{sp.brand}</span><b>{sp.product}</b></div>
+                    <ul>{sp.points.map((t, i) => <li key={i} className={t.startsWith('(참고)') ? 'ref' : undefined}>{t}</li>)}</ul>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
       )}
     </div>
   )
